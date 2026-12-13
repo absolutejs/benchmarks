@@ -21,10 +21,13 @@ use the same Elysia handler. AbsoluteJS uses prepare() with empty config and
 an empty asset manifest. These measurements cover a small dynamic API with
 no database, SSR, TLS, request validation or external network.
 
-The client and server use separate logical CPUs from different physical cores,
-chosen once at startup. A 768 MiB cgroup limits the whole run with no swap and
-two CPUs of aggregate time. The runner stops below 3 GiB available before
-launch or 2 GiB during sampling. It warms for 800 ms and measures for 2.5 s
+The server and load generator use different physical cores chosen once at startup.
+The local default is a single client. With `--clients 2`, two processes split the
+eight connections across separate logical CPUs. The clients may share a physical
+core with each other. They target the same start time, merge histogram counts
+and use the higher client CPU percentage for the saturation check. A 768 MiB cgroup limits the whole run with no swap and
+two CPUs of aggregate time locally. GitHub uses three CPUs and two clients. The runner stops below 3 GiB available before
+launch or 2 GiB during sampling. It targets a one-second warm-up including launch and measures for 2.5 s
 per sample. Four blocks alternate forward and reverse order. A smoke run has
 one 350 ms block and always reports accepted=false.
 

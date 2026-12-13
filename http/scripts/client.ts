@@ -3,7 +3,7 @@ import { createConnection } from "node:net";
 const port = Number(process.argv[2]);
 const concurrency = Number(process.argv[3]);
 const duration = Number(process.argv[4]);
-const warmup = Number(process.argv[5]);
+const startAt = Number(process.argv[5]);
 const requests = Array.from({ length: 1000 }, (_, id) => ({
   text:
     "GET /hello?id=" +
@@ -87,28 +87,23 @@ function connection(initial: number) {
     });
   });
 }
-const ready = performance.now() + warmup;
+const ready = performance.now() + startAt - Date.now();
+if (ready - performance.now() < 500) fail("Too little warm-up time");
 await Promise.all(
   Array.from({ length: concurrency }, (_, i) => connection(i)),
 ).catch(fail);
 const used = process.cpuUsage(cpu);
-function percentile(p: number) {
-  let sum = 0;
-  for (let i = 0; i < histogram.length; i++) {
-    sum += histogram[i]!;
-    if (sum >= count * p) return i;
-  }
-  throw Error("empty histogram");
-}
 if (!count) throw Error("no measured requests");
-console.log(
+const bins: Record<number, number> = {};
+histogram.forEach((n, i) => {
+  if (n) bins[i] = n;
+});
+await Bun.write(
+  "client-" + process.pid + ".json",
   JSON.stringify({
     count,
     ms: finish - started,
-    rps: Math.round((count * 1000) / (finish - started)),
-    p50us: percentile(0.5),
-    p95us: percentile(0.95),
-    p99us: percentile(0.99),
+    bins,
     clientCpuMs: (used.system + used.user) / 1000,
   }),
 );

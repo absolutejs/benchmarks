@@ -23,8 +23,8 @@ jobs:
         run: |
           sudo systemd-run --quiet --pipe --wait --collect --working-directory="$PWD" \
             --uid="$(id -u)" --gid="$(id -g)" --setenv="PATH=$PATH" --setenv="HOME=$HOME" \
-            -p MemoryMax=768M -p MemorySwapMax=0 -p CPUQuota=200% -p TasksMax=96 \
-            nice -n 15 timeout 240 python3 -B scripts/bench.py --profile > result.json
+            -p MemoryMax=768M -p MemorySwapMax=0 -p CPUQuota=300% -p TasksMax=96 \
+            nice -n 15 timeout 240 python3 -B scripts/bench.py --profile --clients 2 > result.json
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:

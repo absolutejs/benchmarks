@@ -9,6 +9,7 @@ import subprocess as sp
 import sys
 import tempfile
 import time
+from collections import Counter
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -43,19 +44,30 @@ def cpu_sample():
     return result
 
 
-def cores():
+def cores(clients):
     before = cpu_sample()
     time.sleep(0.5)
     after = cpu_sample()
     best = {}
+    groups = {}
     for cpu in sorted(os.sched_getaffinity(0), key=lambda c: after[c] - before[c]):
         group = Path(
             f"/sys/devices/system/cpu/cpu{cpu}/topology/thread_siblings_list"
         ).read_text()
         best.setdefault(group, cpu)
+        groups[cpu] = group
     if len(best) < 2:
         raise RuntimeError("Need two physical cores")
-    return list(best.values())[:2]
+    selected = list(best.values())[: clients + 1]
+    if len(selected) < clients + 1:
+        selected.extend(
+            cpu
+            for cpu in groups
+            if groups[cpu] != groups[selected[0]] and cpu not in selected
+        )
+    if len(selected) < clients + 1:
+        raise RuntimeError("Insufficient client CPUs")
+    return selected[: clients + 1]
 
 
 def tree(pid):
@@ -102,6 +114,28 @@ def launch(cpu, script, cwd, *args):
     )
 
 
+def combine(records):
+    hist = Counter()
+    for record in records:
+        hist.update({int(k): v for k, v in record["bins"].items()})
+    count = sum(r["count"] for r in records)
+    if not count or count != sum(hist.values()):
+        raise RuntimeError("Bad histogram")
+    result = {
+        "count": count,
+        "ms": max(r["ms"] for r in records),
+        "clientCpuMs": [r["clientCpuMs"] for r in records],
+    }
+    result["rps"] = round(1000 * count / result["ms"])
+    total = 0
+    for us in sorted(hist):
+        total += hist[us]
+        for p in (50, 95, 99):
+            if total * 100 >= p * count:
+                result.setdefault(f"p{p}us", us)
+    return result
+
+
 def run(mode, cpus, cwd, duration):
     if host()["availableMiB"] < 3072:
         raise RuntimeError("Less than 3 GiB available before launch")
@@ -110,26 +144,44 @@ def run(mode, cpus, cwd, duration):
         line = server.stdout.readline().strip()
         if not line.startswith("PORT="):
             raise RuntimeError(f"{mode} startup: {line}")
-        client = launch(cpus[1], "client.ts", cwd, int(line[5:]), 8, duration, 800)
+        clients = []
+        start_at = round(time.time() * 1000) + 1000
         try:
-            if client.stdout.readline().strip() != "MEASURE":
+            for cpu in cpus[1:]:
+                clients.append(
+                    launch(
+                        cpu,
+                        "client.ts",
+                        cwd,
+                        int(line[5:]),
+                        8 // (len(cpus) - 1),
+                        duration,
+                        start_at,
+                    )
+                )
+            if any(c.stdout.readline().strip() != "MEASURE" for c in clients):
                 raise RuntimeError("Client failed during warm-up")
             start = host()
             busy = cpu_sample()
             peak, ticks = tree(server.pid)
             client_peak = 0
-            while client.poll() is None:
+            while any(c.poll() is None for c in clients):
                 peak = max(peak, tree(server.pid)[0])
-                client_peak = max(client_peak, tree(client.pid)[0])
+                client_peak = max(client_peak, sum(tree(c.pid)[0] for c in clients))
                 if host()["availableMiB"] < 2048:
                     raise RuntimeError("Less than 2 GiB available during measurement")
                 time.sleep(0.05)
             end = host()
             _, final = tree(server.pid)
             done = cpu_sample()
-            if client.returncode or server.poll() is not None:
+            if any(c.returncode for c in clients) or server.poll() is not None:
                 raise RuntimeError("Unexpected process exit")
-            row = json.load(client.stdout)
+            row = combine(
+                [
+                    json.loads((cwd / f"client-{c.pid}.json").read_text())
+                    for c in clients
+                ]
+            )
             ms = row["ms"]
             server_ms = (final - ticks) * 1000 / TICKS
             return dict(
@@ -137,7 +189,7 @@ def run(mode, cpus, cwd, duration):
                 **row,
                 serverCpuMs=server_ms,
                 serverUsPerRequest=round(server_ms * 1000 / row["count"], 3),
-                clientCpuPct=round(100 * row["clientCpuMs"] / ms, 1),
+                clientCpuPct=round(100 * max(row["clientCpuMs"]) / ms, 1),
                 serverCpuPct=round(100 * server_ms / ms, 1),
                 serverPeakMiB=round(peak / 2**20, 1),
                 clientPeakMiB=round(client_peak / 2**20, 1),
@@ -147,7 +199,7 @@ def run(mode, cpus, cwd, duration):
                     round(
                         max(0, (done[c] - busy[c]) * 1000 / TICKS - used) * 100 / ms, 1
                     )
-                    for c, used in zip(cpus, [server_ms, row["clientCpuMs"]])
+                    for c, used in zip(cpus, [server_ms, *row["clientCpuMs"]])
                 ],
                 cpuPressurePct=round((end["cpu"] - start["cpu"]) / (ms * 10), 2),
                 memoryPressurePct=round(
@@ -155,7 +207,8 @@ def run(mode, cpus, cwd, duration):
                 ),
             )
         finally:
-            stop(client)
+            for client in clients:
+                stop(client)
     finally:
         stop(server)
 
@@ -213,6 +266,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--profile", action="store_true")
     parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--clients", type=int, choices=[1, 2], default=1)
     args = parser.parse_args()
     if (
         not (GROUP / "memory.max").exists()
@@ -221,7 +275,7 @@ def main():
     ):
         raise RuntimeError("Run through scripts/run.sh with its memory cap")
     modes = MODES + (PROFILE if args.profile else [])
-    cpus = cores()
+    cpus = cores(args.clients)
     rows = []
     duration = 350 if args.smoke else 2500
     versions = {
@@ -267,7 +321,8 @@ def main():
                 cpus=cpus,
                 versions=versions,
                 concurrency=8,
-                warmupMs=800,
+                warmupTargetMs=1000,
+                clients=args.clients,
                 durationMs=duration,
                 **result,
                 rows=rows,

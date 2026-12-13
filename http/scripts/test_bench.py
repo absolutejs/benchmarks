@@ -1,6 +1,6 @@
 import unittest
 
-from bench import pairs, summarize
+from bench import combine, pairs, summarize
 
 
 class Gates(unittest.TestCase):
@@ -40,3 +40,21 @@ class Gates(unittest.TestCase):
 
     def test_short(self):
         self.assertFalse(summarize(self.rows[:-1])["accepted"])
+
+
+class Histogram(unittest.TestCase):
+    def test_weighted(self):
+        row = combine(
+            [
+                {"count": 90, "bins": {"20": 90}, "ms": 1000, "clientCpuMs": 1},
+                {
+                    "count": 10,
+                    "bins": {"50": 9, "100": 1},
+                    "ms": 1000,
+                    "clientCpuMs": 2,
+                },
+            ]
+        )
+        self.assertEqual(
+            (row["p50us"], row["p95us"], row["p99us"], row["rps"]), (20, 50, 50, 100)
+        )
