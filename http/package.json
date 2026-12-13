@@ -1,0 +1,19 @@
+{
+  "name": "@absolutejs/http-benchmarks",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "bench": "bash scripts/run.sh",
+    "test": "python3 -B -m unittest discover -s scripts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@absolutejs/absolute": "0.20.0-beta.498",
+    "elysia": "2.0.0-rc.1"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.2",
+    "typescript": "5.9.3"
+  }
+}

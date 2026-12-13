@@ -1,5 +1,7 @@
 node_modules/
 benchmark-results/
+http/result.json
+http/scripts/__pycache__/
 **/your-vapi-metrics.json
 .env
 .env.local
