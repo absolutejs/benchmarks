@@ -51,3 +51,24 @@ exceeded the throughput spread limit on two modes. These are retained for
 audit and excluded from the tables. The accepted two-client rerun used
 identical code and thresholds on a fresh VM. One accepted host provides
 a starting point for follow-up measurements.
+
+## Response hooks in 0.20.0-beta.499
+
+[Candidate dd741e4](https://github.com/absolutejs/absolutejs/commit/dd741e49c87e993616bdef5df7a79f09c0c4f626)
+keeps ordinary cache-tag handling synchronous and skips empty cookie queues.
+[Harness 05d780c](https://github.com/absolutejs/benchmarks/commit/05d780c)
+compared the packed candidate with npm beta.498 on each VM. Both used all
+middleware, Bun 1.4.4, Elysia 2.0.0-rc.1, two clients and eight connections.
+
+| CPU and raw samples | beta.498 req/s | beta.499 req/s | Change | Paired CPU saved in µs/req (median, range) | Median peak MiB before → after |
+|---|---:|---:|---:|---:|---:|
+| [EPYC 9V74](results/49164580244.json) | 75,825 | 78,843 | +4.0% | 0.49 (0.27–1.03) | 75.55 → 75.50 |
+| [EPYC 7763](results/49164808357.json) | 46,526 | 50,196 | +7.9% | 1.28 (0.61–2.17) | 70.9 → 70.8 |
+
+[First run](https://github.com/absolutejs/benchmarks/actions/runs/49164580244)
+and [replication](https://github.com/absolutejs/benchmarks/actions/runs/49164808357)
+passed the same acceptance checks. CPU cost fell in all 16 pairs. Compare
+throughput medians within each row. The earlier bare Elysia run used a
+different host, so these results cannot quantify the remaining gap. This
+tiny JSON route measures framework overhead and makes no prediction about
+database queries, rendering or worker workloads.
