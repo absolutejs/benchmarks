@@ -1,10 +1,17 @@
 name: HTTP benchmark
 on:
   workflow_dispatch:
+    inputs:
+      candidate:
+        description: "Optional full absolutejs/absolutejs commit SHA to compare against the pinned release"
+        type: string
+        required: false
 permissions:
   contents: read
 jobs:
   profile:
+    env:
+      CANDIDATE: ${{ inputs.candidate }}
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     defaults:
@@ -19,12 +26,35 @@ jobs:
           bun-version: 1.4.4
       - run: bun install --frozen-lockfile --ignore-scripts
       - run: bun run test && bun run typecheck
+      - if: inputs.candidate != ''
+        run: '[[ "$CANDIDATE" =~ ^[a-f0-9]{40}$ ]]'
+      - if: inputs.candidate != ''
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: absolutejs/absolutejs
+          ref: ${{ inputs.candidate }}
+          path: candidate-src
+          persist-credentials: false
+      - if: inputs.candidate != ''
+        name: Pack candidate alongside the pinned release
+        working-directory: candidate-src
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          bun install --frozen-lockfile
+          bash .github/scripts/link-self.sh
+          bun run build
+          bun pm pack --ignore-scripts --filename "$RUNNER_TEMP/candidate.tgz"
+          dest=../http/node_modules/@absolutejs/candidate
+          mkdir "$dest"
+          tar -xzf "$RUNNER_TEMP/candidate.tgz" -C "$dest" --strip-components=1
       - name: Measure on an isolated runner
         run: |
+          args=(--profile)
+          if [[ -n "$CANDIDATE" ]]; then args=(--candidate "$CANDIDATE"); fi
           sudo systemd-run --quiet --pipe --wait --collect --working-directory="$PWD" \
             --uid="$(id -u)" --gid="$(id -g)" --setenv="PATH=$PATH" --setenv="HOME=$HOME" \
             -p MemoryMax=768M -p MemorySwapMax=0 -p CPUQuota=300% -p TasksMax=96 \
-            nice -n 15 timeout 240 python3 -B scripts/bench.py --profile --clients 2 > result.json
+            nice -n 15 timeout 240 python3 -B scripts/bench.py "${args[@]}" --clients 2 > result.json
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:

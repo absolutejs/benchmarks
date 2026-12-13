@@ -59,3 +59,13 @@ means the sign was inconsistent. Effects can interact and should not be summed.
 `python3 -B scripts/report.py results/49162362101.json`. The report checks
 the sample order, recomputes medians and paired differences and refuses
 rejected data.
+
+### Compare a framework commit with the pinned release
+
+Supply a reviewed full commit SHA from absolutejs/absolutejs as the optional
+`candidate` input to the HTTP benchmark workflow. The runner builds and packs
+that commit and loads it alongside the pinned release with the same installed
+dependencies. Use this comparison for changes compatible with that dependency
+set. Each of eight blocks measures both full stacks, reversing order each block.
+Positive paired CPU deltas mean the candidate saved server CPU per request.
+The same noise checks apply. Leave the input empty for the middleware profile.

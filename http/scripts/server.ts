@@ -20,7 +20,11 @@ async function serve() {
     });
   const app = new Elysia();
   if (mode !== "elysia") {
-    const { prepare } = await import("@absolutejs/absolute");
+    const pkg =
+      mode === "candidate" ? "@absolutejs/candidate" : "@absolutejs/absolute";
+    const { prepare } = (await import(
+      pkg
+    )) as typeof import("@absolutejs/absolute");
     // Diagnostic only. Intercept registration in this disposable process,
     // restore the original method before listening, and require one match.
     const skip = mode?.startsWith("omit-")

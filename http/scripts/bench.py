@@ -264,7 +264,9 @@ def pairs(rows):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--profile", action="store_true")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--candidate", metavar="SHA")
+    group.add_argument("--profile", action="store_true")
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--clients", type=int, choices=[1, 2], default=1)
     args = parser.parse_args()
@@ -275,6 +277,8 @@ def main():
     ):
         raise RuntimeError("Run through scripts/run.sh with its memory cap")
     modes = MODES + (PROFILE if args.profile else [])
+    if args.candidate:
+        modes = ["absolute", "candidate"]
     cpus = cores(args.clients)
     rows = []
     duration = 350 if args.smoke else 2500
@@ -284,13 +288,18 @@ def main():
         ]
         for name in ["elysia", "@absolutejs/absolute", "@absolutejs/compute"]
     }
+    if args.candidate:
+        pkg = ROOT / "node_modules/@absolutejs/candidate/package.json"
+        versions["candidate"] = json.loads(pkg.read_text())["version"]
+        versions["candidateSha"] = args.candidate
     versions["bun"] = sp.check_output(["bun", "--version"], text=True).strip()
     with tempfile.TemporaryDirectory(prefix="abs-http-", dir="/tmp") as temp:
         cwd = Path(temp)
         (cwd / "build").mkdir()
         (cwd / "build/manifest.json").write_text("{}")
         (cwd / "absolute.config.ts").write_text("export default {}")
-        for i in range(1 if args.smoke else 4):
+        blocks = 8 if args.candidate else 4
+        for i in range(1 if args.smoke else blocks):
             for mode in modes if i % 2 == 0 else reversed(modes):
                 row = run(mode, cpus, cwd, duration)
                 rows.append(dict(block=i + 1, **row))

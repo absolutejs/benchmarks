@@ -11,10 +11,13 @@ def report(data):
     modes = MODES + (
         PROFILE if any(row["mode"] in PROFILE for row in data["rows"]) else []
     )
+    candidate = "candidateSha" in data.get("versions", {})
+    if candidate:
+        modes = ["absolute", "candidate"]
     rows = data["rows"]
     order = [
         (i + 1, mode)
-        for i in range(4)
+        for i in range(8 if candidate else 4)
         for mode in (modes if i % 2 == 0 else reversed(modes))
     ]
     if [(r["block"], r["mode"]) for r in rows] != order:
@@ -36,7 +39,7 @@ def report(data):
         print(
             f"| {mode} | {m['rps']:,.0f} | {m['p50us']:g} | {m['p95us']:g} | {m['p99us']:g} | {m['serverUsPerRequest']:.2f} | {m['serverPeakMiB']:.1f} |"
         )
-    print("\n| AbsoluteJS minus variant | Median CPU µs/req | Four-block range |")
+    print("\n| AbsoluteJS minus variant | Median CPU µs/req | Block range |")
     print("|---|---:|---:|")
     for mode, d in pairs(rows).items():
         low, high = d["rangeUs"]

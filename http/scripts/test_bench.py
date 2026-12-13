@@ -89,6 +89,24 @@ class Reports(unittest.TestCase):
         with redirect_stdout(StringIO()) as output:
             report(data)
         self.assertIn("absolute", output.getvalue())
+        modes = ["absolute", "candidate"]
+        paired = [
+            dict(rows[0], block=i + 1, mode=mode)
+            for i in range(8)
+            for mode in (modes if i % 2 == 0 else reversed(modes))
+        ]
+        comparison = {
+            **summarize(paired),
+            "rows": paired,
+            "versions": {"candidateSha": "a" * 40},
+            "absoluteMinusVariantCpu": pairs(paired),
+        }
+        with redirect_stdout(StringIO()) as output:
+            report(comparison)
+        self.assertIn("candidate", output.getvalue())
+        paired.reverse()
+        with self.assertRaisesRegex(ValueError, "Incomplete"):
+            report(comparison)
         rows[0]["clientCpuPct"] = 99
         with self.assertRaisesRegex(ValueError, "saturation"):
             report(data)
