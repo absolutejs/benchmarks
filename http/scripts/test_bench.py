@@ -58,3 +58,40 @@ class Histogram(unittest.TestCase):
         self.assertEqual(
             (row["p50us"], row["p95us"], row["p99us"], row["rps"]), (20, 50, 50, 100)
         )
+
+
+class Reports(unittest.TestCase):
+    def test_report_checks_the_raw_measurements(self):
+        from contextlib import redirect_stdout
+        from io import StringIO
+
+        from bench import MODES
+        from report import report
+
+        rows = [
+            {
+                "block": i + 1,
+                "mode": mode,
+                "rps": 10000,
+                "clientCpuPct": 50,
+                "otherBusyPct": [1, 1],
+                "memoryPressurePct": 0,
+                "p50us": 100,
+                "p95us": 200,
+                "p99us": 300,
+                "serverUsPerRequest": 10,
+                "serverPeakMiB": 40,
+            }
+            for i in range(4)
+            for mode in (MODES if i % 2 == 0 else reversed(MODES))
+        ]
+        data = {**summarize(rows), "rows": rows, "absoluteMinusVariantCpu": pairs(rows)}
+        with redirect_stdout(StringIO()) as output:
+            report(data)
+        self.assertIn("absolute", output.getvalue())
+        rows[0]["clientCpuPct"] = 99
+        with self.assertRaisesRegex(ValueError, "saturation"):
+            report(data)
+        rows.pop()
+        with self.assertRaisesRegex(ValueError, "Incomplete"):
+            report(data)

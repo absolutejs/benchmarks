@@ -54,3 +54,8 @@ form action handling. These variants deliberately lack framework behavior.
 Never deploy them. Each CPU delta subtracts the variant from full AbsoluteJS
 within the same block. Positive values suggest a cost. A range crossing zero
 means the sign was inconsistent. Effects can interact and should not be summed.
+
+[Recorded baseline and exclusions](RESULTS.md). Rebuild its tables with
+`python3 -B scripts/report.py results/49162362101.json`. The report checks
+the sample order, recomputes medians and paired differences and refuses
+rejected data.
