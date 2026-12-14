@@ -112,3 +112,27 @@ and [replication](https://github.com/absolutejs/benchmarks/actions/runs/49286908
 passed all checks. CPU cost fell in every pair. This measures the combined
 change on a simple JSON API. A build with compressed assets still installs
 the lookup hook. Use a fresh profile to compare beta.502 with bare Elysia.
+
+## Published beta.502 versus Elysia
+
+[Accepted profile](https://github.com/absolutejs/benchmarks/actions/runs/49290576590)
+using [40275b4](https://github.com/absolutejs/benchmarks/commit/40275b4),
+the npm package, Bun 1.4.4, Elysia 2.0.0-rc.1, a Xeon 6975P-C, two clients
+and eight connections. [Raw samples](results/49290576590.json).
+
+| Stack | Median req/s | p95 µs | Server CPU µs/req | Median peak MiB |
+|---|---:|---:|---:|---:|
+| Bun | 157,002 | 86.5 | 6.35 | 45.2 |
+| Elysia | 162,975 | 83 | 6.12 | 45.8 |
+| AbsoluteJS | 135,562 | 98 | 7.35 | 74.4 |
+
+The remaining throughput gap was 16.8% on this JSON handler. The paired
+median CPU difference was 1.25 µs per request (1.23–1.87). Omitting request
+context, cache tags and form action handling individually saved a median
++0.01, +0.01 and −0.02 µs respectively. Each range crossed zero.
+Use the paired package comparisons above for the release effect because
+separate profiles ran on different VMs. The
+[first attempt](results/49289781955.rejected.json) exceeded the 20% spread
+limit for the form action omission and the
+[second attempt](results/49290179868.rejected.json) exceeded it for Bun and
+the cache tag omission. Both runs were excluded in full.
