@@ -9,3 +9,4 @@ http/scripts/__pycache__/
 !.env.example
 *.log
 .DS_Store
+compute/result.json
