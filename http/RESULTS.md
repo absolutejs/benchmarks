@@ -72,3 +72,23 @@ throughput medians within each row. The earlier bare Elysia run used a
 different host, so these results cannot quantify the remaining gap. This
 tiny JSON route measures framework overhead and makes no prediction about
 database queries, rendering or worker workloads.
+
+## December 14 baseline on 0.20.0-beta.501
+
+[Run 49285263042](https://github.com/absolutejs/benchmarks/actions/runs/49285263042)
+used [371c5c9](https://github.com/absolutejs/benchmarks/commit/371c5c9) on a
+Xeon 6975P-C with Bun 1.4.4, Elysia 2.0.0-rc.1, two clients and eight
+connections. [Raw data](results/49285263042.json) passed all checks.
+The [earlier run](results/49284886384.rejected.json) exceeded the 20%
+throughput spread limit for Elysia and was excluded.
+
+| Configuration | Median req/s | p95 µs | Server CPU µs/req | Median peak MiB |
+|---|---:|---:|---:|---:|
+| Bun | 153,092.5 | 89.5 | 6.50 | 45.2 |
+| Elysia | 160,824 | 84 | 6.19 | 45.8 |
+| AbsoluteJS | 123,548 | 108 | 8.04 | 75.7 |
+
+AbsoluteJS served 23.2% fewer requests per second than Elysia. The paired
+median additional CPU cost was 1.86 µs per request (1.70–3.11 µs). Removing
+request context, cache tags or form actions individually produced mixed
+signs across blocks. These measurements do not isolate a single cause.

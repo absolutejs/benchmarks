@@ -1,0 +1,778 @@
+{
+  "utc": "2026-12-14T12:22:31.803565+00:00",
+  "kernel": "7.0.0-1020-azure",
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "cpus": [
+    0,
+    2,
+    3
+  ],
+  "versions": {
+    "elysia": "2.0.0-rc.1",
+    "@absolutejs/absolute": "0.20.0-beta.501",
+    "@absolutejs/compute": "0.1.0",
+    "bun": "1.4.4"
+  },
+  "concurrency": 8,
+  "warmupTargetMs": 1000,
+  "clients": 2,
+  "durationMs": 2500,
+  "accepted": false,
+  "reasons": [
+    "elysia: throughput spread >20%"
+  ],
+  "medians": {
+    "bun": {
+      "rps": 76729.0,
+      "p50us": 86.0,
+      "p95us": 180.5,
+      "p99us": 303.0,
+      "serverUsPerRequest": 12.9455,
+      "serverPeakMiB": 45.0,
+      "clientCpuPct": 81.65
+    },
+    "elysia": {
+      "rps": 78846.5,
+      "p50us": 83.5,
+      "p95us": 176.0,
+      "p99us": 290.5,
+      "serverUsPerRequest": 12.5975,
+      "serverPeakMiB": 45.8,
+      "clientCpuPct": 82.44999999999999
+    },
+    "absolute": {
+      "rps": 51523.0,
+      "p50us": 119.5,
+      "p95us": 274.5,
+      "p99us": 553.5,
+      "serverUsPerRequest": 19.316499999999998,
+      "serverPeakMiB": 70.75,
+      "clientCpuPct": 60.9
+    },
+    "omit-request-context": {
+      "rps": 53730.5,
+      "p50us": 116.0,
+      "p95us": 262.0,
+      "p99us": 528.0,
+      "serverUsPerRequest": 18.549999999999997,
+      "serverPeakMiB": 70.0,
+      "clientCpuPct": 62.85
+    },
+    "omit-cache-tags": {
+      "rps": 53516.5,
+      "p50us": 116.0,
+      "p95us": 263.5,
+      "p99us": 534.5,
+      "serverUsPerRequest": 18.6715,
+      "serverPeakMiB": 70.35,
+      "clientCpuPct": 62.85
+    },
+    "omit-form-action-runtime": {
+      "rps": 51811.0,
+      "p50us": 118.0,
+      "p95us": 272.0,
+      "p99us": 562.5,
+      "serverUsPerRequest": 19.2365,
+      "serverPeakMiB": 70.35,
+      "clientCpuPct": 61.35
+    }
+  },
+  "rows": [
+    {
+      "block": 1,
+      "mode": "bun",
+      "count": 189679,
+      "ms": 2501.87591,
+      "clientCpuMs": [
+        1999.522,
+        2036.363
+      ],
+      "rps": 75815,
+      "p50us": 86,
+      "p95us": 184,
+      "p99us": 307,
+      "serverCpuMs": 2490.0,
+      "serverUsPerRequest": 13.127,
+      "clientCpuPct": 81.4,
+      "serverCpuPct": 99.5,
+      "serverPeakMiB": 45.1,
+      "clientPeakMiB": 105.6,
+      "load": 0.26123046875,
+      "availableMiB": 14869,
+      "otherBusyPct": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cpuPressurePct": 3.25,
+      "memoryPressurePct": 0.0
+    },
+    {
+      "block": 1,
+      "mode": "elysia",
+      "count": 166275,
+      "ms": 2503.747169,
+      "clientCpuMs": [
+        1725.616,
+        1793.147
+      ],
+      "rps": 66410,
+      "p50us": 100,
+      "p95us": 219,
+      "p99us": 344,
+      "serverCpuMs": 2470.0,
+      "serverUsPerRequest": 14.855,
+      "clientCpuPct": 71.6,
+      "serverCpuPct": 98.7,
+      "serverPeakMiB": 45.8,
+      "clientPeakMiB": 94.6,
+      "load": 0.26123046875,
+      "availableMiB": 14877,
+      "otherBusyPct": [
+        0.0,
+        9.4,
+        6.7
+      ],
+      "cpuPressurePct": 9.09,
+      "memoryPressurePct": 0.0
+    },
+    {
+      "block": 1,
+      "mode": "absolute",
+      "count": 116486,
+      "ms": 2502.80603,
+      "clientCpuMs": [
+        1315.984,
+        1304.219
+      ],
+      "rps": 46542,
+      "p50us": 146,
+      "p95us": 315,
+      "p99us": 775,
+      "serverCpuMs": 2470.0,
+      "serverUsPerRequest": 21.204,
+      "clientCpuPct": 52.6,
+      "serverCpuPct": 98.7,
+      "serverPeakMiB": 70.4,
+      "clientPeakMiB": 105.6,
+      "load": 0.48095703125,
+      "availableMiB": 14909,
+      "otherBusyPct": [
+        0.0,
+        8.2,
+        7.8
+      ],
+      "cpuPressurePct": 7.38,
+      "memoryPressurePct": 0.0
+    },
+    {
+      "block": 1,
+      "mode": "omit-request-context",
+      "count": 133808,
+      "ms": 2501.937716,
+      "clientCpuMs": [
+        1547.301,
+        1576.837
+      ],
+      "rps": 53482,
+      "p50us": 116,
+      "p95us": 262,
+      "p99us": 528,
+      "serverCpuMs": 2490.0,
+      "serverUsPerRequest": 18.609,
+      "clientCpuPct": 63.0,
+      "serverCpuPct": 99.5,
+      "serverPeakMiB": 74.2,
+      "clientPeakMiB": 105.3,
+      "load": 0.76318359375,
+      "availableMiB": 14953,
+      "otherBusyPct": [
+        0.4,
+        0.0,
+        0.0
+      ],
+      "cpuPressurePct": 3.35,
+      "memoryPressurePct": 0.0
+    },
+    {
+      "block": 1,
+      "mode": "omit-cache-tags",
+      "count": 131397,
+      "ms": 2501.933537,
+      "clientCpuMs": [
+        1553.268,
+        1543.566
+      ],
+      "rps": 52518,
+      "p50us": 118,
+      "p95us": 266,
+      "p99us": 536,
+      "serverCpuMs": 2490.0,
+      "serverUsPerRequest": 18.95,
+      "clientCpuPct": 62.1,
+      "serverCpuPct": 99.5,
+      "serverPeakMiB": 70.5,
+      "clientPeakMiB": 105.4,
+      "load": 0.9423828125,
+      "availableMiB": 14984,
+      "otherBusyPct": [
+        0.8,
+        0.0,
+        0.0
+      ],
+      "cpuPressurePct": 3.1,
+      "memoryPressurePct": 0.0
+    },
+    {
+      "block": 1,
+      "mode": "omit-form-action-runtime",
+      "count": 128749,
+      "ms": 2501.8011450000004,
+      "clientCpuMs": [
+        1515.579,
+        1493.784
+      ],
+      "rps": 51463,
+      "p50us": 117,
+      "p95us": 278,
+      "p99us": 625,
+      "serverCpuMs": 2490.0,
+      "serverUsPerRequest": 19.34,
+      "clientCpuPct": 60.6,
+      "serverCpuPct": 99.5,
+      "serverPeakMiB": 70.5,
+      "clientPeakMiB": 105.0,
+      "load": 0.9423828125,
+      "availableMiB": 14981,
+      "otherBusyPct": [
+        0.0,
+        0.0,
+        1.8
+      ],
+      "cpuPressurePct": 4.07,
+      "memoryPressurePct": 0.0
+    },
+    {
+      "block": 2,
+      "mode": "omit-form-action-runtime",
+      "count": 130142,
+      "ms": 2502.0042789999998,
+      "clientCpuMs": [
+        1528.746,
+        1522.614
+      ],
+      "rps": 52015,
+      "p50us": 119,
+      "p95us": 271,
+      "p99us": 554,
+      "serverCpuMs": 2490.0,
+      "serverUsPerRequest": 19.133,
+      "clientCpuPct": 61.1,
+      "serverCpuPct": 99.5,
+      "serverPeakMiB": 70.2,
+      "clientPeakMiB": 107.6,
+      "load": 1.107421875,
+      "availableMiB": 14979,
+      "otherBusyPct": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cpuPressurePct": 3.4,
+      "memoryPressurePct": 0.0
+    },
+    {
+      "block": 2,
+      "mode": "omit-cache-tags",
+      "count": 133813,
+      "ms": 2501.979926,
+      "clientCpuMs": [
+        1568.089,
+        1563.143
+      ],
+      "rps": 53483,
+      "p50us": 116,
+      "p95us": 263,
+      "p99us": 533,
+      "serverCpuMs": 2500.0,
+      "serverUsPerRequest": 18.683,
+      "clientCpuPct": 62.7,
+      "serverCpuPct": 99.9,
+      "serverPeakMiB": 70.3,
+      "clientPeakMiB": 95.6,
+      "load": 1.17919921875,
+      "availableMiB": 14988,
+      "otherBusyPct": [
+        0.4,
+        0.0,
+        0.0
+      ],
+      "cpuPressurePct": 3.38,
+      "memoryPressurePct": 0.0
+    },
+    {
+      "block": 2,
+      "mode": "omit-request-context",
+      "count": 134612,
+      "ms": 2501.8140970000004,
+      "clientCpuMs": [
+        1554.817,
+        1568.965
+      ],
+      "rps": 53806,
+      "p50us": 116,
+      "p95us": 262,
+      "p99us": 525,
+      "serverCpuMs": 2500.0,
+      "serverUsPerRequest": 18.572,
+      "clientCpuPct": 62.7,
+      "serverCpuPct": 99.9,
+      "serverPeakMiB": 69.9,
+      "clientPeakMiB": 98.6,
+      "load": 1.16455078125,
+      "availableMiB": 14987,
+      "otherBusyPct": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cpuPressurePct": 3.16,
+      "memoryPressurePct": 0.0
+    },
+    {
+      "block": 2,
+      "mode": "absolute",
+      "count": 129310,
+      "ms": 2502.0459020000003,
+      "clientCpuMs": [
+        1518.991,
+        1533.449
+      ],
+      "rps": 51682,
+      "p50us": 120,
+      "p95us": 273,
+      "p99us": 551,
+      "serverCpuMs": 2490.0,
+      "serverUsPerRequest": 19.256,
+      "clientCpuPct": 61.3,
+      "serverCpuPct": 99.5,
+      "serverPeakMiB": 70.9,
+      "clientPeakMiB": 96.0,
+      "load": 1.47216796875,
+      "availableMiB": 14981,
+      "otherBusyPct": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cpuPressurePct": 3.3,
+      "memoryPressurePct": 0.0
+    },
+    {
+      "block": 2,
+      "mode": "elysia",
+      "count": 196796,
+      "ms": 2501.954957,
+      "clientCpuMs": [
+        2058.055,
+        2050.089
+      ],
+      "rps": 78657,
+      "p50us": 84,
+      "p95us": 177,
+      "p99us": 296,
+      "serverCpuMs": 2490.0,
+      "serverUsPerRequest": 12.653,
+      "clientCpuPct": 82.3,
+      "serverCpuPct": 99.5,
+      "serverPeakMiB": 45.7,
+      "clientPeakMiB": 98.4,
+      "load": 1.47216796875,
+      "availableMiB": 14989,
+      "otherBusyPct": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cpuPressurePct": 3.34,
+      "memoryPressurePct": 0.0
+    },
+    {
+      "block": 2,
+      "mode": "bun",
+      "count": 193445,
+      "ms": 2501.81588,
+      "clientCpuMs": [
+        2056.93,
+        2037.603
+      ],
+      "rps": 77322,
+      "p50us": 86,
+      "p95us": 180,
+      "p99us": 309,
+      "serverCpuMs": 2480.0,
+      "serverUsPerRequest": 12.82,
+      "clientCpuPct": 82.2,
+      "serverCpuPct": 99.1,
+      "serverPeakMiB": 45.1,
+      "clientPeakMiB": 103.8,
+      "load": 1.5146484375,
+      "availableMiB": 14985,
+      "otherBusyPct": [
+        0.4,
+        0.0,
+        0.0
+      ],
+      "cpuPressurePct": 3.46,
+      "memoryPressurePct": 0.0
+    },
+    {
+      "block": 3,
+      "mode": "bun",
+      "count": 191021,
+      "ms": 2501.822304,
+      "clientCpuMs": [
+        2029.655,
+        2035.215
+      ],
+      "rps": 76353,
+      "p50us": 86,
+      "p95us": 181,
+      "p99us": 299,
+      "serverCpuMs": 2480.0,
+      "serverUsPerRequest": 12.983,
+      "clientCpuPct": 81.3,
+      "serverCpuPct": 99.1,
+      "serverPeakMiB": 44.9,
+      "clientPeakMiB": 99.5,
+      "load": 1.7138671875,
+      "availableMiB": 14988,
+      "otherBusyPct": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cpuPressurePct": 3.15,
+      "memoryPressurePct": 0.0
+    },
+    {
+      "block": 3,
+      "mode": "elysia",
+      "count": 197743,
+      "ms": 2501.9453300000005,
+      "clientCpuMs": [
+        2054.931,
+        2065.481
+      ],
+      "rps": 79036,
+      "p50us": 83,
+      "p95us": 175,
+      "p99us": 285,
+      "serverCpuMs": 2480.0,
+      "serverUsPerRequest": 12.542,
+      "clientCpuPct": 82.6,
+      "serverCpuPct": 99.1,
+      "serverPeakMiB": 45.9,
+      "clientPeakMiB": 98.4,
+      "load": 1.7138671875,
+      "availableMiB": 14979,
+      "otherBusyPct": [
+        0.4,
+        0.0,
+        1.0
+      ],
+      "cpuPressurePct": 3.62,
+      "memoryPressurePct": 0.0
+    },
+    {
+      "block": 3,
+      "mode": "absolute",
+      "count": 131656,
+      "ms": 2501.9625929999997,
+      "clientCpuMs": [
+        1539.286,
+        1539.173
+      ],
+      "rps": 52621,
+      "p50us": 118,
+      "p95us": 267,
+      "p99us": 535,
+      "serverCpuMs": 2500.0,
+      "serverUsPerRequest": 18.989,
+      "clientCpuPct": 61.5,
+      "serverCpuPct": 99.9,
+      "serverPeakMiB": 70.6,
+      "clientPeakMiB": 94.5,
+      "load": 1.81689453125,
+      "availableMiB": 14976,
+      "otherBusyPct": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cpuPressurePct": 3.19,
+      "memoryPressurePct": 0.0
+    },
+    {
+      "block": 3,
+      "mode": "omit-request-context",
+      "count": 134389,
+      "ms": 2501.8700340000005,
+      "clientCpuMs": [
+        1572.443,
+        1581.441
+      ],
+      "rps": 53715,
+      "p50us": 116,
+      "p95us": 263,
+      "p99us": 534,
+      "serverCpuMs": 2490.0,
+      "serverUsPerRequest": 18.528,
+      "clientCpuPct": 63.2,
+      "serverCpuPct": 99.5,
+      "serverPeakMiB": 70.1,
+      "clientPeakMiB": 102.9,
+      "load": 1.912109375,
+      "availableMiB": 14980,
+      "otherBusyPct": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cpuPressurePct": 3.41,
+      "memoryPressurePct": 0.0
+    },
+    {
+      "block": 3,
+      "mode": "omit-cache-tags",
+      "count": 133977,
+      "ms": 2501.918855,
+      "clientCpuMs": [
+        1582.721,
+        1575.6
+      ],
+      "rps": 53550,
+      "p50us": 116,
+      "p95us": 264,
+      "p99us": 538,
+      "serverCpuMs": 2500.0,
+      "serverUsPerRequest": 18.66,
+      "clientCpuPct": 63.3,
+      "serverCpuPct": 99.9,
+      "serverPeakMiB": 70.4,
+      "clientPeakMiB": 104.7,
+      "load": 1.8388671875,
+      "availableMiB": 14979,
+      "otherBusyPct": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cpuPressurePct": 3.28,
+      "memoryPressurePct": 0.0
+    },
+    {
+      "block": 3,
+      "mode": "omit-form-action-runtime",
+      "count": 129118,
+      "ms": 2501.969486,
+      "clientCpuMs": [
+        1526.831,
+        1541.671
+      ],
+      "rps": 51607,
+      "p50us": 119,
+      "p95us": 273,
+      "p99us": 571,
+      "serverCpuMs": 2500.0,
+      "serverUsPerRequest": 19.362,
+      "clientCpuPct": 61.6,
+      "serverCpuPct": 99.9,
+      "serverPeakMiB": 69.9,
+      "clientPeakMiB": 105.6,
+      "load": 1.8388671875,
+      "availableMiB": 14987,
+      "otherBusyPct": [
+        0.0,
+        0.0,
+        1.1
+      ],
+      "cpuPressurePct": 3.92,
+      "memoryPressurePct": 0.0
+    },
+    {
+      "block": 4,
+      "mode": "omit-form-action-runtime",
+      "count": 133386,
+      "ms": 2501.812546,
+      "clientCpuMs": [
+        1551.332,
+        1561.412
+      ],
+      "rps": 53316,
+      "p50us": 117,
+      "p95us": 264,
+      "p99us": 531,
+      "serverCpuMs": 2500.0,
+      "serverUsPerRequest": 18.743,
+      "clientCpuPct": 62.4,
+      "serverCpuPct": 99.9,
+      "serverPeakMiB": 71.0,
+      "clientPeakMiB": 105.6,
+      "load": 1.85205078125,
+      "availableMiB": 14972,
+      "otherBusyPct": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cpuPressurePct": 3.4,
+      "memoryPressurePct": 0.0
+    },
+    {
+      "block": 4,
+      "mode": "omit-cache-tags",
+      "count": 134668,
+      "ms": 2503.207454,
+      "clientCpuMs": [
+        1576.32,
+        1575.269
+      ],
+      "rps": 53798,
+      "p50us": 116,
+      "p95us": 262,
+      "p99us": 532,
+      "serverCpuMs": 2490.0,
+      "serverUsPerRequest": 18.49,
+      "clientCpuPct": 63.0,
+      "serverCpuPct": 99.5,
+      "serverPeakMiB": 70.2,
+      "clientPeakMiB": 105.4,
+      "load": 1.8642578125,
+      "availableMiB": 14972,
+      "otherBusyPct": [
+        0.4,
+        0.1,
+        0.0
+      ],
+      "cpuPressurePct": 3.2,
+      "memoryPressurePct": 0.0
+    },
+    {
+      "block": 4,
+      "mode": "omit-request-context",
+      "count": 134463,
+      "ms": 2501.807076,
+      "clientCpuMs": [
+        1543.71,
+        1541.674
+      ],
+      "rps": 53746,
+      "p50us": 116,
+      "p95us": 262,
+      "p99us": 528,
+      "serverCpuMs": 2490.0,
+      "serverUsPerRequest": 18.518,
+      "clientCpuPct": 61.7,
+      "serverCpuPct": 99.5,
+      "serverPeakMiB": 69.9,
+      "clientPeakMiB": 104.3,
+      "load": 1.95556640625,
+      "availableMiB": 14982,
+      "otherBusyPct": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cpuPressurePct": 3.16,
+      "memoryPressurePct": 0.0
+    },
+    {
+      "block": 4,
+      "mode": "absolute",
+      "count": 128504,
+      "ms": 2501.8242969999997,
+      "clientCpuMs": [
+        1513.972,
+        1511.806
+      ],
+      "rps": 51364,
+      "p50us": 119,
+      "p95us": 276,
+      "p99us": 556,
+      "serverCpuMs": 2490.0,
+      "serverUsPerRequest": 19.377,
+      "clientCpuPct": 60.5,
+      "serverCpuPct": 99.5,
+      "serverPeakMiB": 70.9,
+      "clientPeakMiB": 104.7,
+      "load": 2.19970703125,
+      "availableMiB": 14983,
+      "otherBusyPct": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cpuPressurePct": 3.86,
+      "memoryPressurePct": 0.0
+    },
+    {
+      "block": 4,
+      "mode": "elysia",
+      "count": 200602,
+      "ms": 2501.841727,
+      "clientCpuMs": [
+        2069.491,
+        2065.967
+      ],
+      "rps": 80182,
+      "p50us": 83,
+      "p95us": 173,
+      "p99us": 274,
+      "serverCpuMs": 2480.0,
+      "serverUsPerRequest": 12.363,
+      "clientCpuPct": 82.7,
+      "serverCpuPct": 99.1,
+      "serverPeakMiB": 45.8,
+      "clientPeakMiB": 95.9,
+      "load": 2.19970703125,
+      "availableMiB": 14997,
+      "otherBusyPct": [
+        0.8,
+        0.0,
+        0.0
+      ],
+      "cpuPressurePct": 3.04,
+      "memoryPressurePct": 0.0
+    },
+    {
+      "block": 4,
+      "mode": "bun",
+      "count": 192906,
+      "ms": 2501.869262,
+      "clientCpuMs": [
+        2048.07,
+        2035.088
+      ],
+      "rps": 77105,
+      "p50us": 85,
+      "p95us": 179,
+      "p99us": 297,
+      "serverCpuMs": 2490.0,
+      "serverUsPerRequest": 12.908,
+      "clientCpuPct": 81.9,
+      "serverCpuPct": 99.5,
+      "serverPeakMiB": 44.9,
+      "clientPeakMiB": 109.0,
+      "load": 2.18359375,
+      "availableMiB": 14989,
+      "otherBusyPct": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cpuPressurePct": 3.31,
+      "memoryPressurePct": 0.0
+    }
+  ]
+}
