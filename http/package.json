@@ -9,7 +9,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@absolutejs/absolute": "0.20.0-beta.498",
+    "@absolutejs/absolute": "0.20.0-beta.501",
     "elysia": "2.0.0-rc.1"
   },
   "devDependencies": {
