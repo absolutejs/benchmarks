@@ -92,3 +92,23 @@ AbsoluteJS served 23.2% fewer requests per second than Elysia. The paired
 median additional CPU cost was 1.86 µs per request (1.70–3.11 µs). Removing
 request context, cache tags or form actions individually produced mixed
 signs across blocks. These measurements do not isolate a single cause.
+
+## Asset handling and request storage in 0.20.0-beta.502
+
+[Candidate 26d75e1](https://github.com/absolutejs/absolutejs/commit/26d75e16bc4cc4539806eb0b3e934a4b8a5cdeef)
+skips URL parsing for plain responses without a cache policy, omits an
+empty precompressed file lookup and reuses the shared request storage.
+Both runners used the full stack with Bun 1.4.4 and Elysia 2.0.0-rc.1,
+two clients and eight connections. The asset manifest was empty.
+Each row compares eight pairs on the same VM.
+
+| CPU and samples | beta.501 req/s | beta.502 req/s | Change | Paired CPU saved in µs/req (median and range) | p95 µs before → after |
+|---|---:|---:|---:|---:|---:|
+| [Xeon 6975P-C](results/49286518265.json) | 128,292 | 136,692 | +6.5% | 0.49 (0.45–0.62) | 103.5 → 96.5 |
+| [EPYC 7763](results/49286908410.json) | 50,961 | 55,546 | +9.0% | 1.64 (1.05–2.17) | 277.5 → 253 |
+
+[First run](https://github.com/absolutejs/benchmarks/actions/runs/49286518265)
+and [replication](https://github.com/absolutejs/benchmarks/actions/runs/49286908410)
+passed all checks. CPU cost fell in every pair. This measures the combined
+change on a simple JSON API. A build with compressed assets still installs
+the lookup hook. Use a fresh profile to compare beta.502 with bare Elysia.
