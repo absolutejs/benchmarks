@@ -11,7 +11,7 @@ def validate(data):
     legacy = "dataset" not in data and "compute" not in data
     expected = {"dashboard": [47631], "noise": [1550014, 1550570, 1548838, 1548830]}
     dataset = "noise" if legacy else data["dataset"]
-    if not legacy and data["compute"] != "0.3.0":
+    if not legacy and data["compute"] not in ("0.3.0", "0.4.0"):
         raise ValueError("Unexpected Compute version")
     if data["smoke"] or data["expected"] != expected[dataset]:
         raise ValueError("Smoke run or unexpected edge counts")

@@ -9,9 +9,10 @@
     "bench": "bash run.sh"
   },
   "dependencies": {
-    "@absolutejs/compute": "0.3.0"
+    "@absolutejs/compute": "0.4.0"
   },
   "devDependencies": {
+    "@absolutejs/absolute": "0.20.0-beta.505",
     "@absolutejs/queue": "0.10.4",
     "@elysia/eden": "2.0.0-rc.0",
     "@types/bun": "1.4.2",

@@ -4,14 +4,18 @@ const port = Number(process.argv[2]);
 const concurrency = Number(process.argv[3]);
 const duration = Number(process.argv[4]);
 const startAt = Number(process.argv[5]);
+const edges = process.argv[6] === "edges";
+const frame =
+  edges && process.argv[7]
+    ? Bun.gunzipSync(await Bun.file(process.argv[7]).bytes())
+    : undefined;
+const prefix = frame ? "POST /edges" : edges ? "GET /edges" : "GET /hello";
+const headers = frame
+  ? `Content-Type: application/octet-stream\r\nContent-Length: ${frame.length}\r\n`
+  : "";
 const requests = Array.from({ length: 1000 }, (_, id) => ({
-  text:
-    "GET /hello?id=" +
-    id +
-    " HTTP/1.1\r\nHost: 127.0.0.1:" +
-    port +
-    "\r\nConnection: keep-alive\r\n\r\n",
-  body: JSON.stringify({ id, ok: true }),
+  text: `${prefix}?id=${id} HTTP/1.1\r\nHost: 127.0.0.1:${port}\r\n${headers}Connection: keep-alive\r\n\r\n`,
+  body: JSON.stringify(edges ? { id, edges: 47631 } : { id, ok: true }),
 }));
 const histogram = new Uint32Array(1_000_001);
 let count = 0;
@@ -32,6 +36,7 @@ function connection(initial: number) {
     function send() {
       sent = performance.now();
       socket.write(requests[seq]!.text);
+      if (frame) socket.write(frame);
     }
     socket.setNoDelay(true);
     socket.setTimeout(2500, () => fail("response timeout"));

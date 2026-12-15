@@ -1,3 +1,4 @@
+import { dashboardFrame } from "./frame";
 import { bindTask, createPool } from "@absolutejs/compute";
 import task, { reference, size, type Mode } from "./task";
 import { readFileSync } from "node:fs";
@@ -18,9 +19,7 @@ const dashboard = process.argv.includes("--dashboard");
 const frames = dashboard
   ? [
       {
-        data: Bun.gunzipSync(
-          readFileSync(new URL("../dashboard.gray.gz", import.meta.url)),
-        ),
+        data: dashboardFrame(),
         expected: 47631,
       },
     ]
@@ -32,13 +31,6 @@ const frames = dashboard
       }
       return { data, expected: reference(data) };
     });
-if (
-  dashboard &&
-  (frames[0]!.data.length !== size ||
-    new Bun.CryptoHasher("sha256").update(frames[0]!.data).digest("hex") !==
-      "cedc26e659b5d7b5b26e4fe4a87159fbe4e084435c66700f57f608f57d70a103")
-)
-  throw Error("Dashboard fixture changed");
 const rows = [];
 try {
   for (let block = 0; block < (smoke ? 1 : modes.length * 2); block++) {

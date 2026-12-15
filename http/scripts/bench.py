@@ -136,10 +136,20 @@ def combine(records):
     return result
 
 
-def run(mode, cpus, cwd, duration):
+def run(
+    mode,
+    cpus,
+    cwd,
+    duration,
+    *,
+    server_script="server.ts",
+    server_args=None,
+    connections=8,
+    client_args=(),
+):
     if host()["availableMiB"] < 3072:
         raise RuntimeError("Less than 3 GiB available before launch")
-    server = launch(cpus[0], "server.ts", cwd, mode)
+    server = launch(cpus[0], server_script, cwd, *(server_args or (mode,)))
     try:
         line = server.stdout.readline().strip()
         if not line.startswith("PORT="):
@@ -154,9 +164,10 @@ def run(mode, cpus, cwd, duration):
                         "client.ts",
                         cwd,
                         int(line[5:]),
-                        8 // (len(cpus) - 1),
+                        connections // (len(cpus) - 1),
                         duration,
                         start_at,
+                        *client_args,
                     )
                 )
             if any(c.stdout.readline().strip() != "MEASURE" for c in clients):

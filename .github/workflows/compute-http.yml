@@ -1,0 +1,41 @@
+name: Compute HTTP
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        repeat: [1, 2]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    defaults:
+      run:
+        working-directory: compute
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: 1.4.4
+      - run: |
+          bun install --frozen-lockfile --ignore-scripts
+          bun run typecheck
+          python3 -B -m unittest discover -s ../http/scripts
+          python3 -B -m unittest test_http_bench
+          mkdir -m 700 "$RUNNER_TEMP/kernels"
+          rustc -O --crate-type cdylib kernel.rs -o "$RUNNER_TEMP/kernels/rust.so"
+      - run: |
+          sudo systemd-run --quiet --pipe --wait --collect --working-directory="$PWD" \
+            --uid="$(id -u)" --gid="$(id -g)" --setenv="PATH=$PATH" --setenv="HOME=$HOME" \
+            --setenv="KERNEL_DIR=$RUNNER_TEMP/kernels" \
+            -p MemoryMax=768M -p MemorySwapMax=0 -p CPUQuota=200% -p TasksMax=96 \
+            nice -n 15 timeout 660 python3 -B http_bench.py > http.json
+          python3 -B http_bench.py --report http.json
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: compute-http-${{ matrix.repeat }}
+          path: compute/http.json
