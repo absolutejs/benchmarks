@@ -2,13 +2,14 @@ import { defineTask } from "@absolutejs/compute";
 import { dlopen, ptr } from "bun:ffi";
 export const width = 1920,
   size = width * 1080;
-export type Mode = "ts" | "rust" | "wasm" | "go";
+export type Mode = "ts" | "rust" | "wasm" | "go" | "napi";
 const dir = process.env.KERNEL_DIR;
 const native = (mode: "go" | "rust") =>
   dlopen(`${dir}/${mode}.so`, {
     edges: { args: ["ptr", "u32"], returns: "u32" },
   });
 const libs: Partial<Record<"go" | "rust", ReturnType<typeof native>>> = {};
+let addon: { edges(data: Uint8Array): number } | undefined;
 let wasm: WebAssembly.Instance | undefined;
 
 export function reference(data: Uint8Array) {
@@ -33,6 +34,10 @@ export default defineTask(
     if (!(data instanceof Uint8Array) || data.byteLength !== size)
       throw new RangeError("Expected one 1080p grayscale frame");
     if (mode === "ts") return reference(data);
+    if (mode === "napi") {
+      const api = (addon ??= require(`${dir}/edges.node`));
+      return api.edges(data);
+    }
     if (mode === "wasm") {
       wasm ??= new WebAssembly.Instance(
         new WebAssembly.Module(
