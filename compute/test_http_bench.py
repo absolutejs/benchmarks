@@ -59,3 +59,19 @@ class ReportTests(TestCase):
         self.assertRaises(ValueError, self.render)
         rows.pop()
         self.assertRaises(ValueError, self.render)
+
+    def test_ratios_pair_modes_by_block_and_use_unrounded_rates(self):
+        from http_bench import ratios
+
+        rows = self.data["cases"][0]["rows"]
+        for row in rows:
+            if row["mode"] == "rust-process":
+                row["count"] += row["block"] + 1
+                row["rps"] = round(row["count"] * 1000 / row["ms"])
+        for actual, expected in zip(
+            ratios(rows, "rust-process", "ts-thread"),
+            [1.004, 1.008, 1.012, 1.016],
+            strict=True,
+        ):
+            self.assertAlmostEqual(actual, expected)
+        self.assertIn("rust-process/ts-thread 1.010x [1.004, 1.016]", self.render())

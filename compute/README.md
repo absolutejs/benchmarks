@@ -1,5 +1,7 @@
 # Compute worker comparison
 
+See [Compute over HTTP](HTTP.md) for child processes, concurrency and binary uploads.
+
 Use the manual Compute benchmark workflow or run locally on Linux with Bun,
 Rust (including wasm32-unknown-unknown), Go, GCC and systemd user scopes.
 

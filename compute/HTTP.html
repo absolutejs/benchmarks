@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Compute over HTTP · AbsoluteJS</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #f5f6f3;
+      color: #13262d;
+      font:
+        16px/1.55 system-ui,
+        sans-serif;
+      margin: 0;
+    }
+    main {
+      max-width: 950px;
+      margin: auto;
+      padding: clamp(20px, 5vw, 66px) 20px;
+    }
+    small,
+    label {
+      font:
+        600 12px/1.6 ui-monospace,
+        monospace;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #42606a;
+    }
+    h1 {
+      font-size: clamp(34px, 6vw, 56px);
+      line-height: 1.1;
+      letter-spacing: -0.055em;
+      margin: 14px 0;
+    }
+    p {
+      color: #47606a;
+      margin: 8px 0 23px;
+      max-width: 76ch;
+    }
+    form {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 13px;
+    }
+    select {
+      background: white;
+      color: #152931;
+      border: 1px solid #c6d1ce;
+      border-radius: 7px;
+      font: 500 15px system-ui;
+      display: block;
+      margin-top: 5px;
+      padding: 11px;
+      width: 100%;
+    }
+    article {
+      background: white;
+      border-radius: 14px;
+      padding: clamp(16px, 4vw, 35px);
+      margin: 20px 0;
+      border: 1px solid #dae1de;
+    }
+    h2 {
+      font-size: 22px;
+      letter-spacing: -0.035em;
+      margin: 0;
+    }
+    #bars {
+      display: grid;
+      gap: 22px;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 170px 1fr 90px;
+      align-items: center;
+      gap: 16px;
+      font-size: 15px;
+    }
+    strong {
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+    .track {
+      background: #eff2f1;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .fill {
+      background: #455d85;
+      height: 26px;
+    }
+    .rust {
+      background: #047765;
+    }
+    .status {
+      border-top: 1px solid #dce2df;
+      margin: 28px 0 0;
+      padding-top: 15px;
+      color: #506672;
+      font-size: 14px;
+    }
+    [hidden] {
+      display: none;
+    }
+    @media (max-width: 700px) {
+      form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .row {
+        grid-template-columns: 1fr auto;
+        gap: 6px;
+      }
+      .track {
+        grid-row: 2;
+        grid-column: 1/-1;
+      }
+      .fill {
+        height: 19px;
+      }
+    }
+  </style>
+  <main>
+    <small>AbsoluteJS / Performance</small>
+    <h1>Compute over HTTP</h1>
+    <p>
+      One CPU for the server and its worker. One CPU for the client. Each
+      request counts edges in a 1920 × 1080 grayscale frame and returns JSON.
+    </p>
+    <form>
+      <label>Runner<select id="run"></select></label>
+      <label
+        >Frame source<select id="source">
+          <option>Worker cache</option>
+          <option>Server copy</option>
+          <option selected>HTTP upload</option>
+        </select></label
+      >
+      <label
+        >Concurrency<select id="load">
+          <option>1 request</option>
+          <option selected>8 requests</option>
+        </select></label
+      >
+      <label>Metric<select id="metric"></select></label>
+    </form>
+    <article aria-live="polite">
+      <h2 id="title"></h2>
+      <p id="detail"></p>
+      <div id="bars"></div>
+      <p class="status" id="status"></p>
+    </article>
+    <p id="cpu"></p>
+    <small>How to read the chart</small>
+    <p>
+      The worker cache holds the input only. The server copy adds a
+      2,073,600-byte worker message. Upload also sends those bytes over HTTP.
+      Both thread and process modes use the same bounded pool settings.
+    </p>
+    <p>
+      Each bar shows the median across four blocks. Latency is the median of
+      each block’s client percentile. RSS is sampled every 50 ms across the
+      server process tree, so it can double-count shared pages. Cases outside
+      the measurement limits have no bars.
+    </p>
+  </main>
+  <!-- prettier-ignore -->
+  <script id="data" type="application/json">[{"cpu":"AMD EPYC 9V45 96-Core Processor","date":"2026-12-15","cases":[{"values":{"ts-thread":{"rps":349.0,"p50us":2786.5,"p95us":3315.5,"p99us":4087.5,"serverUsPerRequest":2837.57,"serverPeakMiB":74.9,"clientCpuPct":1.5},"rust-thread":{"rps":1404.5,"p50us":692.5,"p95us":764.5,"p99us":1200.0,"serverUsPerRequest":697.725,"serverPeakMiB":80.05,"clientCpuPct":2.95},"rust-process":{"rps":1390.0,"p50us":702.0,"p95us":778.0,"p99us":1116.0,"serverUsPerRequest":707.7215,"serverPeakMiB":108.44999999999999,"clientCpuPct":2.95},"ts-process":{"rps":350.0,"p50us":2797.5,"p95us":3229.0,"p99us":3928.0,"serverUsPerRequest":2819.7915000000003,"serverPeakMiB":101.8,"clientCpuPct":1.5}},"paired":3.9463558531604956},{"values":{"ts-thread":{"rps":349.0,"p50us":22357.0,"p95us":24536.5,"p99us":27560.5,"serverUsPerRequest":2866.894,"serverPeakMiB":76.7,"clientCpuPct":1.6},"rust-thread":{"rps":1427.5,"p50us":5459.5,"p95us":6375.5,"p99us":7544.0,"serverUsPerRequest":700.2215,"serverPeakMiB":82.5,"clientCpuPct":2.95},"rust-process":{"rps":1398.0,"p50us":5532.0,"p95us":6468.5,"p99us":7887.5,"serverUsPerRequest":715.5155,"serverPeakMiB":107.4,"clientCpuPct":2.95},"ts-process":{"rps":349.0,"p50us":22524.5,"p95us":24115.0,"p99us":26773.0,"serverUsPerRequest":2862.812,"serverPeakMiB":102.8,"clientCpuPct":1.6}},"paired":4.006444757206625},{"reasons":["rust-thread: throughput spread >20%"]},{"values":{"ts-thread":{"rps":236.0,"p50us":32786.5,"p95us":41043.5,"p99us":46509.0,"serverUsPerRequest":4233.036,"serverPeakMiB":336.15,"clientCpuPct":1.3},"rust-thread":{"rps":545.5,"p50us":13581.0,"p95us":21470.0,"p99us":25337.0,"serverUsPerRequest":1834.278,"serverPeakMiB":270.04999999999995,"clientCpuPct":2.1},"rust-process":{"rps":466.5,"p50us":15624.5,"p95us":24449.5,"p99us":27325.0,"serverUsPerRequest":2142.724,"serverPeakMiB":261.3,"clientCpuPct":2.0},"ts-process":{"rps":214.5,"p50us":35909.5,"p95us":44486.0,"p99us":52051.5,"serverUsPerRequest":4659.341,"serverPeakMiB":284.65,"clientCpuPct":1.25}},"paired":1.9830805734246337},{"values":{"ts-thread":{"rps":235.5,"p50us":3927.5,"p95us":6383.0,"p99us":8520.0,"serverUsPerRequest":4175.137,"serverPeakMiB":142.75,"clientCpuPct":9.850000000000001},"rust-thread":{"rps":522.0,"p50us":1518.5,"p95us":3605.0,"p99us":6157.0,"serverUsPerRequest":1862.0865,"serverPeakMiB":142.4,"clientCpuPct":18.9},"rust-process":{"rps":365.0,"p50us":2161.5,"p95us":6688.0,"p99us":7476.5,"serverUsPerRequest":2649.201,"serverPeakMiB":172.35000000000002,"clientCpuPct":15.4},"ts-process":{"rps":190.5,"p50us":4596.0,"p95us":9715.5,"p99us":11341.0,"serverUsPerRequest":5159.465,"serverPeakMiB":177.25,"clientCpuPct":9.25}},"paired":1.5505050629203552},{"values":{"ts-thread":{"rps":202.0,"p50us":38419.0,"p95us":49229.5,"p99us":61250.0,"serverUsPerRequest":4971.9635,"serverPeakMiB":314.15,"clientCpuPct":8.649999999999999},"rust-thread":{"rps":408.5,"p50us":18442.5,"p95us":27563.5,"p99us":31134.5,"serverUsPerRequest":2451.873,"serverPeakMiB":280.9,"clientCpuPct":17.2},"rust-process":{"rps":392.0,"p50us":18836.0,"p95us":27538.5,"p99us":30889.5,"serverUsPerRequest":2556.0475,"serverPeakMiB":292.15,"clientCpuPct":16.5},"ts-process":{"rps":188.5,"p50us":42308.0,"p95us":50867.0,"p99us":59897.0,"serverUsPerRequest":5314.467000000001,"serverPeakMiB":302.95000000000005,"clientCpuPct":8.850000000000001}},"paired":1.950148357905763}]},{"cpu":"AMD EPYC 9V45 96-Core Processor","date":"2026-12-15","cases":[{"values":{"ts-thread":{"rps":368.0,"p50us":2688.5,"p95us":2968.5,"p99us":3484.5,"serverUsPerRequest":2698.2635,"serverPeakMiB":74.75,"clientCpuPct":1.2},"rust-thread":{"rps":1454.0,"p50us":670.0,"p95us":764.5,"p99us":1084.0,"serverUsPerRequest":675.3805,"serverPeakMiB":79.7,"clientCpuPct":2.6500000000000004},"rust-process":{"rps":1425.0,"p50us":673.5,"p95us":832.5,"p99us":1403.5,"serverUsPerRequest":687.6305,"serverPeakMiB":107.8,"clientCpuPct":2.7},"ts-process":{"rps":365.0,"p50us":2706.0,"p95us":3067.0,"p99us":3604.0,"serverUsPerRequest":2721.9080000000004,"serverPeakMiB":101.4,"clientCpuPct":1.25}},"paired":3.8701891501244234},{"values":{"ts-thread":{"rps":365.5,"p50us":21551.5,"p95us":23174.5,"p99us":24634.5,"serverUsPerRequest":2737.6499999999996,"serverPeakMiB":77.0,"clientCpuPct":1.25},"rust-thread":{"rps":1444.5,"p50us":5393.5,"p95us":6010.5,"p99us":7290.5,"serverUsPerRequest":692.1880000000001,"serverPeakMiB":83.9,"clientCpuPct":2.6500000000000004},"rust-process":{"rps":1455.0,"p50us":5382.5,"p95us":6017.5,"p99us":7264.0,"serverUsPerRequest":685.7775,"serverPeakMiB":108.0,"clientCpuPct":2.6500000000000004},"ts-process":{"rps":360.5,"p50us":21819.5,"p95us":23654.0,"p99us":28504.5,"serverUsPerRequest":2780.8625,"serverPeakMiB":102.85,"clientCpuPct":1.25}},"paired":4.0050686577726236},{"values":{"ts-thread":{"rps":319.0,"p50us":2972.5,"p95us":3755.0,"p99us":4407.5,"serverUsPerRequest":3121.1295,"serverPeakMiB":103.25,"clientCpuPct":1.15},"rust-thread":{"rps":949.0,"p50us":913.0,"p95us":1476.0,"p99us":1851.0,"serverUsPerRequest":1042.9879999999998,"serverPeakMiB":108.35,"clientCpuPct":2.25},"rust-process":{"rps":581.0,"p50us":1441.5,"p95us":3148.0,"p99us":4858.0,"serverUsPerRequest":1706.2240000000002,"serverPeakMiB":161.5,"clientCpuPct":1.85},"ts-process":{"rps":255.5,"p50us":3598.5,"p95us":5674.5,"p99us":7462.0,"serverUsPerRequest":3891.3945000000003,"serverPeakMiB":165.5,"clientCpuPct":1.05}},"paired":1.819266088138478},{"values":{"ts-thread":{"rps":251.0,"p50us":30404.5,"p95us":39473.0,"p99us":52910.5,"serverUsPerRequest":3987.3815,"serverPeakMiB":321.95,"clientCpuPct":1.2},"rust-thread":{"rps":602.5,"p50us":12169.5,"p95us":19730.5,"p99us":23358.0,"serverUsPerRequest":1657.339,"serverPeakMiB":262.75,"clientCpuPct":1.95},"rust-process":{"rps":543.0,"p50us":13210.5,"p95us":20291.0,"p99us":27368.5,"serverUsPerRequest":1844.516,"serverPeakMiB":268.15,"clientCpuPct":1.95},"ts-process":{"rps":241.5,"p50us":32006.0,"p95us":39900.0,"p99us":45951.0,"serverUsPerRequest":4155.7625,"serverPeakMiB":232.35,"clientCpuPct":1.15}},"paired":2.160982527814282},{"values":{"ts-thread":{"rps":250.5,"p50us":3708.5,"p95us":6241.5,"p99us":8656.0,"serverUsPerRequest":3934.7245000000003,"serverPeakMiB":137.9,"clientCpuPct":9.4},"rust-thread":{"rps":575.5,"p50us":1423.0,"p95us":3310.0,"p99us":5283.0,"serverUsPerRequest":1691.8215,"serverPeakMiB":144.75,"clientCpuPct":18.5},"rust-process":{"rps":403.0,"p50us":1917.5,"p95us":5986.0,"p99us":6795.0,"serverUsPerRequest":2412.5275,"serverPeakMiB":173.25,"clientCpuPct":14.55},"ts-process":{"rps":219.5,"p50us":4088.0,"p95us":7968.0,"p99us":8906.5,"serverUsPerRequest":4490.271500000001,"serverPeakMiB":176.60000000000002,"clientCpuPct":8.350000000000001}},"paired":1.6173500478968517},{"values":{"ts-thread":{"rps":208.5,"p50us":36998.5,"p95us":48034.5,"p99us":60310.0,"serverUsPerRequest":4810.728499999999,"serverPeakMiB":293.4,"clientCpuPct":7.9},"rust-thread":{"rps":489.0,"p50us":15332.0,"p95us":22958.5,"p99us":26462.0,"serverUsPerRequest":2046.414,"serverPeakMiB":288.4,"clientCpuPct":16.1},"rust-process":{"rps":421.5,"p50us":17557.0,"p95us":26117.5,"p99us":29747.0,"serverUsPerRequest":2366.8875,"serverPeakMiB":303.9,"clientCpuPct":15.55},"ts-process":{"rps":203.5,"p50us":39190.5,"p95us":47301.5,"p99us":51819.5,"serverUsPerRequest":4908.103,"serverPeakMiB":299.54999999999995,"clientCpuPct":8.149999999999999}},"paired":2.0003531603683493}]}]</script>
+  <script>
+    const el = (id) => document.getElementById(id),
+      runs = JSON.parse(el("data").textContent);
+    const metrics = [
+      ["rps", "Throughput", "requests/s", 1],
+      ["p50us", "p50 latency", "ms", 1000],
+      ["p95us", "p95 latency", "ms", 1000],
+      ["p99us", "p99 latency", "ms", 1000],
+      ["serverUsPerRequest", "CPU per request", "ms", 1000],
+      ["serverPeakMiB", "Peak RSS", "MiB", 1],
+    ];
+    const modes = ["ts-thread", "ts-process", "rust-thread", "rust-process"];
+    const labels = [
+      "TypeScript · thread",
+      "TypeScript · process",
+      "Rust · thread",
+      "Rust · process",
+    ];
+    runs.forEach((_, i) => el("run").add(new Option("Run " + (i + 1))));
+    metrics.forEach(([, label]) => el("metric").add(new Option(label)));
+    function render() {
+      const run = runs[el("run").selectedIndex];
+      const entry =
+        run.cases[2 * el("source").selectedIndex + el("load").selectedIndex];
+      const [key, label, unit, divisor] = metrics[el("metric").selectedIndex];
+      el("cpu").textContent = run.cpu + " · " + run.date + " UTC";
+      el("title").textContent = label + " (" + unit + ")";
+      el("bars").replaceChildren();
+      if (!entry.values) {
+        el("detail").textContent = "Measurement excluded";
+        el("status").textContent = entry.reasons.join(" · ");
+        return;
+      }
+      el("detail").textContent =
+        key === "rps" ? "Higher is better" : "Lower is better";
+      const values = modes.map((m) => entry.values[m][key] / divisor);
+      values.forEach((v, i) => {
+        const row = document.createElement("div");
+        row.className = "row";
+        const text = document.createElement("span");
+        text.textContent = labels[i];
+        const track = document.createElement("div");
+        track.className = "track";
+        const fill = document.createElement("div");
+        fill.className = i > 1 ? "fill rust" : "fill";
+        fill.style.width = (v / Math.max(...values)) * 100 + "%";
+        track.append(fill);
+        const num = document.createElement("strong");
+        num.textContent = v.toFixed(divisor === 1 ? 1 : 2);
+        row.append(text, track, num);
+        el("bars").append(row);
+      });
+      el("status").textContent =
+        key === "rps"
+          ? "Rust in a child process handled " +
+            entry.paired.toFixed(2) +
+            "× as many requests per second as TypeScript in a thread (median of four paired ratios)."
+          : "Rust in a child process had " +
+            (values[3] / values[0]).toFixed(2) +
+            "× the " +
+            label.toLowerCase() +
+            " of TypeScript in a thread (ratio of bar medians).";
+    }
+    document.querySelector("form").addEventListener("change", render);
+    render();
+  </script>
+</html>

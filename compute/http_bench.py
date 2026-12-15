@@ -21,7 +21,7 @@ ORDER = [[0, 1, 3, 2], [1, 2, 0, 3], [2, 3, 1, 0], [3, 0, 2, 1]]
 DURATION = 2500
 
 
-def report(data):
+def validated(data):
     expected = [(i, MODES[k]) for i, order in enumerate(ORDER) for k in order]
     if data["smoke"] or data["duration"] != DURATION:
         raise ValueError("Smoke or short run")
@@ -39,7 +39,17 @@ def report(data):
                 and 0 < row["p50us"] <= row["p95us"] <= row["p99us"]
             ):
                 raise ValueError("Invalid HTTP measurement")
-        summary = bench.summarize(rows)
+    return [(case, bench.summarize(case["rows"])) for case in data["cases"]]
+
+
+def ratios(rows, num, den):
+    rates = {(r["block"], r["mode"]): r["count"] / r["ms"] for r in rows}
+    return [rates[i, num] / rates[i, den] for i in range(4)]
+
+
+def report(data):
+    for case, summary in validated(data):
+        rows = case["rows"]
         print(case["source"], case["connections"], "connections")
         if not summary["accepted"]:
             print("REJECTED", *summary["reasons"])
@@ -54,14 +64,13 @@ def report(data):
                 values["serverPeakMiB"],
                 "MiB",
             )
-        rates = {(r["block"], r["mode"]): r["count"] / r["ms"] for r in rows}
         for num, den in [
             ("rust-process", "ts-thread"),
             ("rust-process", "rust-thread"),
             ("rust-process", "ts-process"),
             ("ts-process", "ts-thread"),
         ]:
-            paired = [rates[i, num] / rates[i, den] for i in range(4)]
+            paired = ratios(rows, num, den)
             print(
                 f"{num}/{den} {median(paired):.3f}x [{min(paired):.3f}, {max(paired):.3f}]"
             )
@@ -71,7 +80,43 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--report", type=Path)
+    parser.add_argument("--html", nargs="+", type=Path)
     args = parser.parse_args()
+    if args.html:
+        runs = []
+        for path in args.html:
+            data = json.loads(path.read_text())
+            runs.append(
+                {
+                    "cpu": data["cpu"],
+                    "date": data["utc"][:10],
+                    "cases": [
+                        {
+                            "values": summary["medians"],
+                            "paired": median(
+                                ratios(case["rows"], "rust-process", "ts-thread")
+                            ),
+                        }
+                        if summary["accepted"]
+                        else {"reasons": summary["reasons"]}
+                        for case, summary in validated(data)
+                    ],
+                }
+            )
+        # The checked-in offline report doubles as its own layout.
+        template = (ROOT / "HTTP.html").read_text()
+        before, body = template.split('<script id="data" type="application/json">')
+        _, after = body.split("</script>", 1)
+        encoded = json.dumps(runs, separators=(",", ":")).replace("<", r"\u003c")
+        print(
+            before
+            + '<script id="data" type="application/json">'
+            + encoded
+            + "</script>"
+            + after,
+            end="",
+        )
+        return
     if args.report:
         report(json.loads(args.report.read_text()))
         return

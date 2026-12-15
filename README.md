@@ -7,4 +7,4 @@ a standalone project that consumes the published packages.
 - [`sync/`](./sync) — `@absolutejs/sync` shared-counter latency/throughput vs. Zero and Convex.
 - [`dev-server/`](./dev-server) — how long `absolute dev` makes a developer wait on a real app: time to first byte, to ready, and to the first real page.
 - [`http/`](./http) — JSON API throughput, latency and CPU cost across Bun, Elysia and AbsoluteJS, with an optional middleware profile.
-- [`compute/`](./compute) — compare TypeScript, native Rust, Rust WebAssembly and native Go inside one Bun worker.
+- [`compute/`](./compute) — compare TypeScript, native Rust, Rust WebAssembly and native Go inside one Bun worker. [Compute over HTTP](./compute/HTTP.md) compares threads and child processes.
