@@ -59,6 +59,50 @@ Keep the library and function choices fixed by application code. Native code
 shares the process and a worker cannot guarantee interruption of a native call.
 Never accept a module path or library from an HTTP request.
 
+## Native bindings on December 15, 2026
+
+We measured the same Rust function through two bindings in the
+[Compute 0.3.0 harness](https://github.com/absolutejs/benchmarks/commit/ada856b).
+The two hosted runs used Bun 1.4.4, Rust 1.100.1 and Go 1.26.11.
+Each cell gives median frames per second, the median paired throughput
+ratio to TypeScript, and median p95 round-trip latency in milliseconds.
+
+| Implementation | [6975P-C dashboard](results/49468969273/dashboard.json) | [8573C dashboard](results/49468999082/dashboard.json) | [6975P-C noise](results/49468969273/noise.json) | [8573C noise](results/49468999082/noise.json) |
+|---|---:|---:|---:|---:|
+| TypeScript | 215 / 1.00× / 5.32 | 209 / 1.00× / 5.36 | 213 / 1.00× / 5.45 | 208 / 1.00× / 5.34 |
+| Rust via Bun FFI | 585 / 2.66× / 2.29 | 617 / 2.94× / 2.10 | 574 / 2.70× / 2.34 | 615 / 2.95× / 2.08 |
+| Rust via Node-API | 568 / 2.59× / 2.36 | 617 / 2.93× / 2.11 | 574 / 2.71× / 2.29 | 617 / 2.95× / 2.10 |
+| Go via Bun FFI | 350 / 1.62× / 3.48 | 319 / 1.54× / 3.86 | 350 / 1.64× / 3.52 | 324 / 1.56× / 3.75 |
+| Rust via Wasm | 293 / 1.36× / 4.04 | 283 / 1.36× / 4.06 | 295 / 1.37× / 4.07 | 285 / 1.37× / 4.04 |
+
+[First workflow](https://github.com/absolutejs/benchmarks/actions/runs/49468969273)
+and [replication](https://github.com/absolutejs/benchmarks/actions/runs/49468999082).
+Both Rust bindings were within 3.1% of each other in median throughput on
+each hosted workload. This measures one call per frame. Small, frequent
+native calls could have very different overhead.
+
+A [third run](https://github.com/absolutejs/benchmarks/actions/runs/49469358189)
+on [the typed addon revision](https://github.com/absolutejs/benchmarks/commit/aeeb5d2)
+passed Eden and Queue checks before timing. Rust via FFI and Node-API
+respectively reached 2.68× and 2.72× on the [dashboard](results/49469358189/dashboard.json)
+and 2.65× and 2.64× on [noise](results/49469358189/noise.json).
+
+The [local dashboard run](results/dashboard-local-20261215.json) used a
+Core Ultra 7 155U, a one-CPU quota, Bun 1.4.5+absolute.2, Rust 1.94.0
+and Go 1.22.2. Peak process RSS was 119.3 MiB. Rust reached 2.69× via FFI
+and 2.74× via Node-API. Go reached 1.00× and Wasm reached 1.23×.
+Several variables changed together, so these differences cannot be
+attributed to hardware or compiler version alone.
+
+For this image operation, a trusted Rust implementation inside a typed
+Compute task is worth testing on the target host. Use an existing addon
+when available or bind a library's C interface directly. A new server
+runtime would add deployment work without addressing the measured loop.
+Keep the Elysia contract and Queue handler in TypeScript. Test packaging,
+worker restarts and failure isolation before deploying native dependencies.
+This benchmark measures neither application throughput nor the cost of
+multiple simultaneous requests.
+
 ## Results on December 14, 2026
 
 Two GitHub runners reported the same Xeon Platinum 8573C model. Both used
