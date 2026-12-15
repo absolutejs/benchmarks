@@ -30,6 +30,7 @@ jobs:
             -p MemoryMax=768M -p MemorySwapMax=0 -p CPUQuota=200% -p TasksMax=96 \
             nice -n 15 timeout 150 bash run.sh "$@"
           }
+          KERNEL_DIR="$RUNNER_TEMP/kernels" bun test scripts/integration.test.ts
           compare --dashboard > dashboard.json
           compare > noise.json
           python3 report.py dashboard.json

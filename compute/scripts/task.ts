@@ -35,8 +35,8 @@ export default defineTask(
       throw new RangeError("Expected one 1080p grayscale frame");
     if (mode === "ts") return reference(data);
     if (mode === "napi") {
-      const api = (addon ??= require(`${dir}/edges.node`));
-      return api.edges(data);
+      addon ??= require(`${dir}/edges.node`) as NonNullable<typeof addon>;
+      return addon.edges(data);
     }
     if (mode === "wasm") {
       wasm ??= new WebAssembly.Instance(

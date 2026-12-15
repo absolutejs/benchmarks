@@ -8,22 +8,31 @@ cd compute
 export KERNEL_DIR=$(mktemp -d /tmp/abs-kernels-XXXXXX)
 systemd-run --user --scope -p MemoryMax=768M -p MemorySwapMax=0 -p CPUQuota=100% -p TasksMax=96 nice -n 15 timeout 240 bash -c '
   bun install --ignore-scripts --frozen-lockfile &&
-  bun run typecheck && bun run build && bash run.sh --smoke'
+  bun run typecheck && bun run build && bun test scripts/integration.test.ts &&
+  bash run.sh --smoke && bash run.sh --smoke --dashboard'
 ```
 
 Run full comparisons on a quiet runner without `--smoke`. GitHub permits two
 CPUs under the same memory cap. Each sample requires 3 GiB free on the host.
-Only load libraries you built yourself in a private directory. All four
+Only load libraries you built yourself in a private directory. All five
 implementations count high-contrast pixels using a four-neighbor Laplacian
-on the same seeded 1920×1080 grayscale noise frames. All counts are checked.
+on 1920×1080 grayscale frames. The default uses four seeded noise frames.
+Use `--dashboard` for one decoded frame of UI content from the
+[desktop and phone screenshots](https://github.com/absolutejs/metrics/tree/a0187b6/docs)
+of Compute with synthetic jobs. This fixture takes the first 1080 rows of
+both images side by side and pads the right edge with black. The harness
+checks the decompressed bytes against SHA-256 before sampling. All counts are checked.
 Each call copies a frame through Compute's structured clone. Rust and Go
-read that copy via Bun FFI. Wasm copies it again into linear memory.
+read that copy via Bun FFI. A C Node-API addon calls the very same Rust
+shared library on the typed array view. Both bindings read synchronously. Wasm copies it again into linear memory.
 One worker handles one call at a time and keeps modules loaded throughout.
 
-Each of eight blocks rotates or reverses order. Each sample warms up for
+Each of ten blocks rotates or reverses order. Each sample warms up for
 eight frames and measures at least 1.2 seconds. Run `python3 report.py FILE`
 to check completeness, reject smoke runs or median absolute deviation above
-10% of median throughput, and calculate within-block ratios against TypeScript.
+10% of median throughput, and calculate within-block ratios against TypeScript. Each sample also
+records the nearest-rank p95 for a single awaited call including the result
+check. The report shows the median of those p95s.
 This compares warm end-to-end execution for one synthetic kernel. It excludes
 compilation, startup, image decoding, HTTP and deployment costs. Peak RSS is
 for the combined process. None of these libraries are required in AbsoluteJS.
@@ -38,7 +47,13 @@ for the combined process. None of these libraries are required in AbsoluteJS.
 | A report that must survive restarts | Queue with a persistent store and a bound Compute handler | Queue owns the lease and retries. Save the result idempotently under the job ID. |
 | A measured numerical bottleneck | Compare optimized TS, Wasm and a trusted native library inside that task | Include copies, conversion and packaging costs for the actual payload. |
 
-The FFI examples use local Linux shared objects. Portability, release signing,
+The [integration test](scripts/integration.test.ts) binds the native task
+once and calls it through Eden and a Queue handler. It checks the inferred
+response type, validates both completion counters and verifies rejection of
+malformed native inputs. Only the server selects the binding. A fixture ID
+identifies a fixed fixture so the queue payload stays small.
+
+The FFI and Node-API examples use local Linux shared objects. Portability, release signing,
 and runtime loading need separate validation for each deployment target.
 Keep the library and function choices fixed by application code. Native code
 shares the process and a worker cannot guarantee interruption of a native call.
