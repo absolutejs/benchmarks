@@ -44,3 +44,26 @@ BUN_JSC_logAOTPhaseTimes=1 BUN_AOT_VERBOSE=1 bun node_modules/@absolutejs/absolu
 ```
 
 For the optional split diagnostic, run `python3 -B /path/to/compiled-startup/split.py node_modules/@absolutejs/absolute/dist node_modules/@absolutejs/absolute/split` from the same CRM directory, then repeat with `split/cli/index.js` in place of `dist/cli/index.js`. Investigate a reduced compiler reproduction before promoting AOT.
+
+## Follow-up with the signed framework package
+
+[AbsoluteJS a76df54d](https://github.com/absolutejs/absolutejs/commit/a76df54d27a64f06efdc1badfd66a6ca8d815a77) stages AOT payloads under distinct opaque names, reuses directory creation while extracting, omits dependency declarations, declaration maps and TypeScript build info, and reads startup SHA-256 inputs in 1 MiB blocks. The verified package digest is pinned in [build.sh](build.sh). The local executable hashes in the data identify benchmark inputs. The signed package receipt only authenticates the framework archive.
+
+All 50 uninstrumented starts passed the same dynamic response checks on the same Linux candidate and CPU pair. Medians in milliseconds over five rounds, with ordinary OS caching. Fresh means an empty extraction directory. The second JIT launch reused it. Direct shared launches skip verification and are for measurement only.
+
+| Workload | Fresh JIT | Restart JIT | Standalone AOT | Direct shared | Verified shared |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Mixed islands](results/mixed-followup.json) | 2010 | 909 | 134 | 157 | 398 |
+| [CRM contacts](results/crm-followup.json) | 4094 | 1774 | 128 | 109 | 426 |
+
+The mixed extraction tree held 10,011 files and CRM held 30,353, about a quarter fewer in each case. Fresh JIT first response fell 14% and 22% respectively. Median fresh JIT RSS sampled 200 ms after the response went from 330 to 320 MiB and 441 to 415 MiB. Restart RSS increased from 212 to 223 MiB and 240 to 244 MiB. These are process samples, not peak memory.
+
+Mixed standalone and direct shared medians rose 15 and 23 ms. Investigate before changing defaults. These are separate runs and the new mixed fixture includes two additional static files. The comparison cannot isolate the effect of each compiler change. Static discovery remains unchanged.
+
+The [three-file reproduction](bun-repro/README.md) triggers the Load panic on stock and patched Bun. The control succeeds on both. Isolating only JavaScript in CRM exposed a second problem with the inferred types of raw HTML and JSON. Isolating every embedded payload fixed both. In isolated containers all three mixed formats passed SSR, browser interaction and hydration, raw HTML and JSON checks, a native addon, WASM, streaming and WebSockets. The verified launcher rejected missing or substituted runtimes, the wrong pin and a modified program, then switched releases and rolled back.
+
+The CRM measurement uses the unchanged 4353fe87 example with the dependency substitutions above. Its six page routes returned 200 on standalone AOT, but its HTMX script was missing and its HTML and HTMX stylesheets referenced a stale URL. The timed contacts endpoint does not exercise those assets. Keep any corrected example results separate.
+
+### Alternating launchers on identical artifacts
+
+In a separate 20-launch comparison, the two signed package CLIs took turns starting the same program with the same pinned manifest and runtime. The new launcher improved first response in all five pairs on each workload. [Mixed](results/mixed-launchers.json) medians fell from 603 to 432 ms and [CRM](results/crm-launchers.json) from 534 to 345 ms. Use these within-run differences to assess launch verification. Absolute times vary between runs. The launcher reads synchronously before starting the server. This does not evaluate concurrent launches in a long-lived host.

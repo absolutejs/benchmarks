@@ -30,3 +30,19 @@ The first pass rotates launch order for five rounds. Each JIT launch with a fres
 - `verify0` and `verify1` use instrumented copies of the signed CLI. Each checks the pinned manifest, runtime, program and ABI. The second changes only the SHA-256 read loop to synchronous reads into a reusable 1 MiB buffer per file. The runtime and program columns include file checks. The probe column covers runtime metadata validation. CLI initialization and exec also contribute to first response.
 
 Instrumentation is specific to the pinned distribution. The scripts require a unique match for each edit. Experimental copies are unsigned and stay outside the original package. Do not deploy them.
+
+## Follow-up on the signed package
+
+The [Bun reproduction](bun-repro/README.md) is independent of the framework. To repeat the follow-up with the same prerequisites and unchanged CRM source, use the commands below. Keep each invocation on the same pair of CPUs and run the two measurements sequentially. The extra JSON and HTML files in the updated mixed fixture test raw asset responses. The follow-up uses uninstrumented CLIs throughout. Its launcher digest comes from the local manifest for benchmarking only.
+
+```bash
+work=$(mktemp -d)
+archive="$HOME/abs/absolutejs/.git/local-receipts/a76df54d27a64f06efdc1badfd66a6ca8d815a77/absolutejs-absolute-0.20.0-beta.631.tgz"
+taskset -c 0,2 bash build.sh "$work/build" ~/abs/absolutejs ~/abs/examples "$archive" ~/.bvm/versions/1.4.4/bun followup
+cli="$work/build/app/dist/cli/index.js"
+taskset -c 0,2 python3 -B followup.py mixed "$work/build/mixed" "$cli" >"$work/mixed.json"
+taskset -c 0,2 python3 -B followup.py crm "$work/build/crm-output" "$cli" >"$work/crm.json"
+python3 -B report.py "$work/mixed.json" "$work/crm.json"
+```
+
+To compare startup verifiers in isolation, add `--compare-launcher /path/to/previous/dist/cli/index.js` to either followup.py invocation. Use the original signed package from 393efd1d and the same dependencies as the new package. Each pair alternates launch order and uses one manifest, runtime and program. The output records both CLI entry hashes. Use the signed archive checksums in build.sh to verify the complete packages.
