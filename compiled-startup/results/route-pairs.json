@@ -1,0 +1,1653 @@
+{
+  "artifacts": {
+    "jit": {
+      "binary": "95824f94732e9fc403f8731062f581607ac6bc607eca2013b7bbb5e71b65a31b",
+      "bytes": 229144944,
+      "source": "b472b220ee214ec23da39c267de272bc0710ed204111e41538063f1cdbfbdfa8"
+    },
+    "ordinary": {
+      "binary": "30c74ab2ed0904d4e5db70f9bca4e5d5b3a0bd7db016b1ea06ca1dc97e058fb7",
+      "bytes": 243730800,
+      "source": "0f12d571b811158febc5e78cdb40f27c43a1726bfc4af63c2658ec271080a7c3",
+      "program": "616a6a7dd69cb2d427186a317a9ff03dda6419a90f93bdaf571849294863496b",
+      "program_bytes": 84758013
+    },
+    "captured": {
+      "binary": "84b97d59bb2594767e1fa6fe76d769d698315d13ad50a7a7e20a7f5d7d4bf011",
+      "bytes": 245336432,
+      "source": "693f685b70f6dde886383be2da6a064a801a9288a0e4db02bd05d241de526eec",
+      "program": "d577e1d36eb42e831fbe1b0b4ebd8cc69c7319233390448cd2a54017afc27382",
+      "program_bytes": 86363645
+    }
+  },
+  "client": "fbd35d676e903c74cf848d21be7a97f8844becd4f34b0ef1a03b651793264a2a",
+  "replay": [
+    "/api/recent-contacts",
+    "/react",
+    "/vue",
+    "/svelte",
+    "/angular"
+  ],
+  "rows": [
+    {
+      "key": [
+        0,
+        "api",
+        "jit"
+      ],
+      "result": {
+        "all": {
+          "count": 47818,
+          "p50_us": 464,
+          "p95_us": 821,
+          "p99_us": 1056
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 47818,
+            "p50_us": 464,
+            "p95_us": 821,
+            "p99_us": 1056
+          }
+        },
+        "rps": 15938.29389624583,
+        "seconds": 3.000195649,
+        "server_cpu_ms": 1580,
+        "client_cpu_ms": 1860,
+        "peak_sample_kib": 286192,
+        "end": {
+          "rss": 266980,
+          "anon": 142644,
+          "pss": 264634,
+          "binary": 122012,
+          "peak": 287344
+        },
+        "cpu_pressure_us": 283889
+      }
+    },
+    {
+      "key": [
+        0,
+        "api",
+        "ordinary"
+      ],
+      "result": {
+        "all": {
+          "count": 45490,
+          "p50_us": 490,
+          "p95_us": 814,
+          "p99_us": 1113
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 45490,
+            "p50_us": 490,
+            "p95_us": 814,
+            "p99_us": 1113
+          }
+        },
+        "rps": 15159.364737972972,
+        "seconds": 3.000785375,
+        "server_cpu_ms": 1900,
+        "client_cpu_ms": 1980,
+        "peak_sample_kib": 113172,
+        "end": {
+          "rss": 108188,
+          "anon": 19804,
+          "pss": 105621,
+          "binary": 85844,
+          "peak": 113060
+        },
+        "cpu_pressure_us": 290124
+      }
+    },
+    {
+      "key": [
+        0,
+        "api",
+        "captured"
+      ],
+      "result": {
+        "all": {
+          "count": 23545,
+          "p50_us": 886,
+          "p95_us": 2001,
+          "p99_us": 2956
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 23545,
+            "p50_us": 886,
+            "p95_us": 2001,
+            "p99_us": 2956
+          }
+        },
+        "rps": 7845.8082514820235,
+        "seconds": 3.000965515,
+        "server_cpu_ms": 2130,
+        "client_cpu_ms": 1910,
+        "peak_sample_kib": 108036,
+        "end": {
+          "rss": 104128,
+          "anon": 19020,
+          "pss": 101657,
+          "binary": 82656,
+          "peak": 109368
+        },
+        "cpu_pressure_us": 414629
+      }
+    },
+    {
+      "key": [
+        0,
+        "ssr",
+        "jit"
+      ],
+      "result": {
+        "all": {
+          "count": 5441,
+          "p50_us": 6616,
+          "p95_us": 14800,
+          "p99_us": 21299
+        },
+        "routes": {
+          "/angular": {
+            "count": 1359,
+            "p50_us": 6528,
+            "p95_us": 14981,
+            "p99_us": 19487
+          },
+          "/react": {
+            "count": 1362,
+            "p50_us": 4663,
+            "p95_us": 11305,
+            "p99_us": 15047
+          },
+          "/svelte": {
+            "count": 1360,
+            "p50_us": 7702,
+            "p95_us": 15537,
+            "p99_us": 23199
+          },
+          "/vue": {
+            "count": 1360,
+            "p50_us": 7586,
+            "p95_us": 15945,
+            "p99_us": 22622
+          }
+        },
+        "rps": 1087.0588623507767,
+        "seconds": 5.005248739,
+        "server_cpu_ms": 7010,
+        "client_cpu_ms": 780,
+        "peak_sample_kib": 398556,
+        "end": {
+          "rss": 348144,
+          "anon": 221780,
+          "pss": 345769,
+          "binary": 124008,
+          "peak": 398448
+        },
+        "cpu_pressure_us": 356035
+      }
+    },
+    {
+      "key": [
+        0,
+        "ssr",
+        "ordinary"
+      ],
+      "result": {
+        "all": {
+          "count": 6471,
+          "p50_us": 5545,
+          "p95_us": 12626,
+          "p99_us": 16256
+        },
+        "routes": {
+          "/angular": {
+            "count": 1616,
+            "p50_us": 6103,
+            "p95_us": 12992,
+            "p99_us": 16390
+          },
+          "/react": {
+            "count": 1617,
+            "p50_us": 4005,
+            "p95_us": 10439,
+            "p99_us": 14385
+          },
+          "/svelte": {
+            "count": 1617,
+            "p50_us": 6137,
+            "p95_us": 13539,
+            "p99_us": 16454
+          },
+          "/vue": {
+            "count": 1621,
+            "p50_us": 6233,
+            "p95_us": 12693,
+            "p99_us": 16307
+          }
+        },
+        "rps": 1293.6942770541186,
+        "seconds": 5.001954569,
+        "server_cpu_ms": 5280,
+        "client_cpu_ms": 850,
+        "peak_sample_kib": 128904,
+        "end": {
+          "rss": 128896,
+          "anon": 35052,
+          "pss": 126349,
+          "binary": 91396,
+          "peak": 128896
+        },
+        "cpu_pressure_us": 61019
+      }
+    },
+    {
+      "key": [
+        0,
+        "ssr",
+        "captured"
+      ],
+      "result": {
+        "all": {
+          "count": 9518,
+          "p50_us": 3859,
+          "p95_us": 8530,
+          "p99_us": 10812
+        },
+        "routes": {
+          "/angular": {
+            "count": 2379,
+            "p50_us": 4485,
+            "p95_us": 9047,
+            "p99_us": 11060
+          },
+          "/react": {
+            "count": 2379,
+            "p50_us": 2845,
+            "p95_us": 7201,
+            "p99_us": 9386
+          },
+          "/svelte": {
+            "count": 2380,
+            "p50_us": 3954,
+            "p95_us": 8520,
+            "p99_us": 10506
+          },
+          "/vue": {
+            "count": 2380,
+            "p50_us": 4106,
+            "p95_us": 8898,
+            "p99_us": 11285
+          }
+        },
+        "rps": 1902.5731378988085,
+        "seconds": 5.002698614,
+        "server_cpu_ms": 5300,
+        "client_cpu_ms": 920,
+        "peak_sample_kib": 125932,
+        "end": {
+          "rss": 125896,
+          "anon": 35540,
+          "pss": 123470,
+          "binary": 87940,
+          "peak": 125896
+        },
+        "cpu_pressure_us": 68241
+      }
+    },
+    {
+      "key": [
+        1,
+        "ssr",
+        "jit"
+      ],
+      "result": {
+        "all": {
+          "count": 8203,
+          "p50_us": 4264,
+          "p95_us": 10154,
+          "p99_us": 15224
+        },
+        "routes": {
+          "/angular": {
+            "count": 2051,
+            "p50_us": 4743,
+            "p95_us": 10597,
+            "p99_us": 14517
+          },
+          "/react": {
+            "count": 2050,
+            "p50_us": 3131,
+            "p95_us": 7754,
+            "p99_us": 11347
+          },
+          "/svelte": {
+            "count": 2052,
+            "p50_us": 4481,
+            "p95_us": 10375,
+            "p99_us": 17250
+          },
+          "/vue": {
+            "count": 2050,
+            "p50_us": 4877,
+            "p95_us": 11077,
+            "p99_us": 15931
+          }
+        },
+        "rps": 1639.4249385685462,
+        "seconds": 5.003583761,
+        "server_cpu_ms": 6650,
+        "client_cpu_ms": 860,
+        "peak_sample_kib": 402580,
+        "end": {
+          "rss": 345808,
+          "anon": 219464,
+          "pss": 343484,
+          "binary": 124044,
+          "peak": 402464
+        },
+        "cpu_pressure_us": 289231
+      }
+    },
+    {
+      "key": [
+        1,
+        "ssr",
+        "captured"
+      ],
+      "result": {
+        "all": {
+          "count": 7996,
+          "p50_us": 4530,
+          "p95_us": 9958,
+          "p99_us": 12180
+        },
+        "routes": {
+          "/angular": {
+            "count": 1999,
+            "p50_us": 5342,
+            "p95_us": 10889,
+            "p99_us": 13398
+          },
+          "/react": {
+            "count": 1999,
+            "p50_us": 3549,
+            "p95_us": 8665,
+            "p99_us": 11529
+          },
+          "/svelte": {
+            "count": 1997,
+            "p50_us": 4619,
+            "p95_us": 10042,
+            "p99_us": 11955
+          },
+          "/vue": {
+            "count": 2001,
+            "p50_us": 4724,
+            "p95_us": 9796,
+            "p99_us": 11766
+          }
+        },
+        "rps": 1598.4684283150257,
+        "seconds": 5.002288352,
+        "server_cpu_ms": 5280,
+        "client_cpu_ms": 890,
+        "peak_sample_kib": 124788,
+        "end": {
+          "rss": 124556,
+          "anon": 33828,
+          "pss": 122130,
+          "binary": 88312,
+          "peak": 124800
+        },
+        "cpu_pressure_us": 49456
+      }
+    },
+    {
+      "key": [
+        1,
+        "ssr",
+        "ordinary"
+      ],
+      "result": {
+        "all": {
+          "count": 8909,
+          "p50_us": 4073,
+          "p95_us": 8947,
+          "p99_us": 11395
+        },
+        "routes": {
+          "/angular": {
+            "count": 2225,
+            "p50_us": 4704,
+            "p95_us": 9659,
+            "p99_us": 11831
+          },
+          "/react": {
+            "count": 2229,
+            "p50_us": 3009,
+            "p95_us": 7905,
+            "p99_us": 10306
+          },
+          "/svelte": {
+            "count": 2227,
+            "p50_us": 4208,
+            "p95_us": 8949,
+            "p99_us": 11759
+          },
+          "/vue": {
+            "count": 2228,
+            "p50_us": 4411,
+            "p95_us": 8895,
+            "p99_us": 11317
+          }
+        },
+        "rps": 1780.6176292960654,
+        "seconds": 5.003320114,
+        "server_cpu_ms": 5280,
+        "client_cpu_ms": 830,
+        "peak_sample_kib": 126936,
+        "end": {
+          "rss": 126600,
+          "anon": 34036,
+          "pss": 124037,
+          "binary": 90028,
+          "peak": 126820
+        },
+        "cpu_pressure_us": 40856
+      }
+    },
+    {
+      "key": [
+        1,
+        "api",
+        "jit"
+      ],
+      "result": {
+        "all": {
+          "count": 47481,
+          "p50_us": 461,
+          "p95_us": 738,
+          "p99_us": 1035
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 47481,
+            "p50_us": 461,
+            "p95_us": 738,
+            "p99_us": 1035
+          }
+        },
+        "rps": 15824.906570584497,
+        "seconds": 3.000396861,
+        "server_cpu_ms": 1710,
+        "client_cpu_ms": 1850,
+        "peak_sample_kib": 280880,
+        "end": {
+          "rss": 264856,
+          "anon": 140052,
+          "pss": 262481,
+          "binary": 122448,
+          "peak": 281416
+        },
+        "cpu_pressure_us": 266792
+      }
+    },
+    {
+      "key": [
+        1,
+        "api",
+        "captured"
+      ],
+      "result": {
+        "all": {
+          "count": 41369,
+          "p50_us": 544,
+          "p95_us": 914,
+          "p99_us": 1198
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 41369,
+            "p50_us": 544,
+            "p95_us": 914,
+            "p99_us": 1198
+          }
+        },
+        "rps": 13773.143004049469,
+        "seconds": 3.003599105,
+        "server_cpu_ms": 1650,
+        "client_cpu_ms": 1800,
+        "peak_sample_kib": 108864,
+        "end": {
+          "rss": 105228,
+          "anon": 19884,
+          "pss": 102769,
+          "binary": 82892,
+          "peak": 110792
+        },
+        "cpu_pressure_us": 266283
+      }
+    },
+    {
+      "key": [
+        1,
+        "api",
+        "ordinary"
+      ],
+      "result": {
+        "all": {
+          "count": 35003,
+          "p50_us": 665,
+          "p95_us": 1075,
+          "p99_us": 1378
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 35003,
+            "p50_us": 665,
+            "p95_us": 1075,
+            "p99_us": 1378
+          }
+        },
+        "rps": 11665.075818332187,
+        "seconds": 3.000666309,
+        "server_cpu_ms": 1690,
+        "client_cpu_ms": 1660,
+        "peak_sample_kib": 111800,
+        "end": {
+          "rss": 106592,
+          "anon": 19272,
+          "pss": 104041,
+          "binary": 84868,
+          "peak": 111776
+        },
+        "cpu_pressure_us": 233687
+      }
+    },
+    {
+      "key": [
+        2,
+        "api",
+        "ordinary"
+      ],
+      "result": {
+        "all": {
+          "count": 44823,
+          "p50_us": 495,
+          "p95_us": 847,
+          "p99_us": 1160
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 44823,
+            "p50_us": 495,
+            "p95_us": 847,
+            "p99_us": 1160
+          }
+        },
+        "rps": 14939.271874827093,
+        "seconds": 3.00034703,
+        "server_cpu_ms": 1770,
+        "client_cpu_ms": 1790,
+        "peak_sample_kib": 110232,
+        "end": {
+          "rss": 106328,
+          "anon": 19296,
+          "pss": 103828,
+          "binary": 84628,
+          "peak": 111480
+        },
+        "cpu_pressure_us": 279948
+      }
+    },
+    {
+      "key": [
+        2,
+        "api",
+        "jit"
+      ],
+      "result": {
+        "all": {
+          "count": 49775,
+          "p50_us": 451,
+          "p95_us": 705,
+          "p99_us": 935
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 49775,
+            "p50_us": 451,
+            "p95_us": 705,
+            "p99_us": 935
+          }
+        },
+        "rps": 16590.14040139997,
+        "seconds": 3.000275995,
+        "server_cpu_ms": 1740,
+        "client_cpu_ms": 1950,
+        "peak_sample_kib": 283832,
+        "end": {
+          "rss": 262048,
+          "anon": 137244,
+          "pss": 259672,
+          "binary": 122448,
+          "peak": 287924
+        },
+        "cpu_pressure_us": 292943
+      }
+    },
+    {
+      "key": [
+        2,
+        "api",
+        "captured"
+      ],
+      "result": {
+        "all": {
+          "count": 49738,
+          "p50_us": 449,
+          "p95_us": 729,
+          "p99_us": 950
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 49738,
+            "p50_us": 449,
+            "p95_us": 729,
+            "p99_us": 950
+          }
+        },
+        "rps": 16572.335217334763,
+        "seconds": 3.001266831,
+        "server_cpu_ms": 1750,
+        "client_cpu_ms": 1820,
+        "peak_sample_kib": 109060,
+        "end": {
+          "rss": 104916,
+          "anon": 19624,
+          "pss": 102455,
+          "binary": 82784,
+          "peak": 109796
+        },
+        "cpu_pressure_us": 247947
+      }
+    },
+    {
+      "key": [
+        2,
+        "ssr",
+        "ordinary"
+      ],
+      "result": {
+        "all": {
+          "count": 9383,
+          "p50_us": 3892,
+          "p95_us": 8451,
+          "p99_us": 10871
+        },
+        "routes": {
+          "/angular": {
+            "count": 2346,
+            "p50_us": 4572,
+            "p95_us": 9182,
+            "p99_us": 11587
+          },
+          "/react": {
+            "count": 2344,
+            "p50_us": 2995,
+            "p95_us": 7269,
+            "p99_us": 9609
+          },
+          "/svelte": {
+            "count": 2347,
+            "p50_us": 3879,
+            "p95_us": 8456,
+            "p99_us": 10894
+          },
+          "/vue": {
+            "count": 2346,
+            "p50_us": 4099,
+            "p95_us": 8432,
+            "p99_us": 10824
+          }
+        },
+        "rps": 1874.8020753086705,
+        "seconds": 5.004794972,
+        "server_cpu_ms": 5270,
+        "client_cpu_ms": 890,
+        "peak_sample_kib": 126992,
+        "end": {
+          "rss": 126904,
+          "anon": 34816,
+          "pss": 124369,
+          "binary": 89640,
+          "peak": 126964
+        },
+        "cpu_pressure_us": 48559
+      }
+    },
+    {
+      "key": [
+        2,
+        "ssr",
+        "jit"
+      ],
+      "result": {
+        "all": {
+          "count": 5724,
+          "p50_us": 6152,
+          "p95_us": 14344,
+          "p99_us": 19200
+        },
+        "routes": {
+          "/angular": {
+            "count": 1431,
+            "p50_us": 6130,
+            "p95_us": 14402,
+            "p99_us": 18827
+          },
+          "/react": {
+            "count": 1432,
+            "p50_us": 4345,
+            "p95_us": 12143,
+            "p99_us": 16370
+          },
+          "/svelte": {
+            "count": 1431,
+            "p50_us": 7046,
+            "p95_us": 14879,
+            "p99_us": 20758
+          },
+          "/vue": {
+            "count": 1430,
+            "p50_us": 7258,
+            "p95_us": 14853,
+            "p99_us": 21864
+          }
+        },
+        "rps": 1143.4660181355712,
+        "seconds": 5.005833063,
+        "server_cpu_ms": 6700,
+        "client_cpu_ms": 790,
+        "peak_sample_kib": 392408,
+        "end": {
+          "rss": 372888,
+          "anon": 246540,
+          "pss": 370539,
+          "binary": 124048,
+          "peak": 392340
+        },
+        "cpu_pressure_us": 300797
+      }
+    },
+    {
+      "key": [
+        2,
+        "ssr",
+        "captured"
+      ],
+      "result": {
+        "all": {
+          "count": 6907,
+          "p50_us": 5186,
+          "p95_us": 11704,
+          "p99_us": 15432
+        },
+        "routes": {
+          "/angular": {
+            "count": 1728,
+            "p50_us": 5816,
+            "p95_us": 12609,
+            "p99_us": 16356
+          },
+          "/react": {
+            "count": 1727,
+            "p50_us": 3611,
+            "p95_us": 9290,
+            "p99_us": 13606
+          },
+          "/svelte": {
+            "count": 1726,
+            "p50_us": 5816,
+            "p95_us": 11717,
+            "p99_us": 15199
+          },
+          "/vue": {
+            "count": 1726,
+            "p50_us": 5895,
+            "p95_us": 12124,
+            "p99_us": 15294
+          }
+        },
+        "rps": 1378.7099144331605,
+        "seconds": 5.009755807,
+        "server_cpu_ms": 5290,
+        "client_cpu_ms": 870,
+        "peak_sample_kib": 124576,
+        "end": {
+          "rss": 124436,
+          "anon": 34272,
+          "pss": 121959,
+          "binary": 87716,
+          "peak": 124436
+        },
+        "cpu_pressure_us": 114137
+      }
+    },
+    {
+      "key": [
+        3,
+        "ssr",
+        "ordinary"
+      ],
+      "result": {
+        "all": {
+          "count": 6312,
+          "p50_us": 5627,
+          "p95_us": 13332,
+          "p99_us": 17126
+        },
+        "routes": {
+          "/angular": {
+            "count": 1577,
+            "p50_us": 6276,
+            "p95_us": 13849,
+            "p99_us": 18583
+          },
+          "/react": {
+            "count": 1579,
+            "p50_us": 4078,
+            "p95_us": 10545,
+            "p99_us": 14202
+          },
+          "/svelte": {
+            "count": 1578,
+            "p50_us": 5985,
+            "p95_us": 13837,
+            "p99_us": 16627
+          },
+          "/vue": {
+            "count": 1578,
+            "p50_us": 6499,
+            "p95_us": 13596,
+            "p99_us": 18048
+          }
+        },
+        "rps": 1261.5402356032478,
+        "seconds": 5.003407598,
+        "server_cpu_ms": 5280,
+        "client_cpu_ms": 800,
+        "peak_sample_kib": 126320,
+        "end": {
+          "rss": 126064,
+          "anon": 34088,
+          "pss": 123567,
+          "binary": 89588,
+          "peak": 126064
+        },
+        "cpu_pressure_us": 105688
+      }
+    },
+    {
+      "key": [
+        3,
+        "ssr",
+        "captured"
+      ],
+      "result": {
+        "all": {
+          "count": 7746,
+          "p50_us": 4717,
+          "p95_us": 10522,
+          "p99_us": 13548
+        },
+        "routes": {
+          "/angular": {
+            "count": 1935,
+            "p50_us": 5489,
+            "p95_us": 11139,
+            "p99_us": 14104
+          },
+          "/react": {
+            "count": 1936,
+            "p50_us": 3544,
+            "p95_us": 8931,
+            "p99_us": 11500
+          },
+          "/svelte": {
+            "count": 1938,
+            "p50_us": 4739,
+            "p95_us": 10669,
+            "p99_us": 13596
+          },
+          "/vue": {
+            "count": 1937,
+            "p50_us": 5103,
+            "p95_us": 10584,
+            "p99_us": 13689
+          }
+        },
+        "rps": 1548.526212397682,
+        "seconds": 5.002175577,
+        "server_cpu_ms": 5280,
+        "client_cpu_ms": 900,
+        "peak_sample_kib": 124700,
+        "end": {
+          "rss": 124592,
+          "anon": 34132,
+          "pss": 122143,
+          "binary": 88036,
+          "peak": 124592
+        },
+        "cpu_pressure_us": 97291
+      }
+    },
+    {
+      "key": [
+        3,
+        "ssr",
+        "jit"
+      ],
+      "result": {
+        "all": {
+          "count": 6983,
+          "p50_us": 4878,
+          "p95_us": 12509,
+          "p99_us": 18388
+        },
+        "routes": {
+          "/angular": {
+            "count": 1746,
+            "p50_us": 5197,
+            "p95_us": 12228,
+            "p99_us": 16207
+          },
+          "/react": {
+            "count": 1747,
+            "p50_us": 3504,
+            "p95_us": 9348,
+            "p99_us": 13751
+          },
+          "/svelte": {
+            "count": 1745,
+            "p50_us": 5212,
+            "p95_us": 13394,
+            "p99_us": 19064
+          },
+          "/vue": {
+            "count": 1745,
+            "p50_us": 5708,
+            "p95_us": 14166,
+            "p99_us": 20118
+          }
+        },
+        "rps": 1395.1827044867566,
+        "seconds": 5.005079247,
+        "server_cpu_ms": 6770,
+        "client_cpu_ms": 760,
+        "peak_sample_kib": 397124,
+        "end": {
+          "rss": 358136,
+          "anon": 231772,
+          "pss": 355768,
+          "binary": 124048,
+          "peak": 396856
+        },
+        "cpu_pressure_us": 323490
+      }
+    },
+    {
+      "key": [
+        3,
+        "api",
+        "ordinary"
+      ],
+      "result": {
+        "all": {
+          "count": 39531,
+          "p50_us": 562,
+          "p95_us": 916,
+          "p99_us": 1283
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 39531,
+            "p50_us": 562,
+            "p95_us": 916,
+            "p99_us": 1283
+          }
+        },
+        "rps": 13175.285908478592,
+        "seconds": 3.000390297,
+        "server_cpu_ms": 1930,
+        "client_cpu_ms": 1720,
+        "peak_sample_kib": 111532,
+        "end": {
+          "rss": 106296,
+          "anon": 19532,
+          "pss": 103760,
+          "binary": 84340,
+          "peak": 111916
+        },
+        "cpu_pressure_us": 263775
+      }
+    },
+    {
+      "key": [
+        3,
+        "api",
+        "captured"
+      ],
+      "result": {
+        "all": {
+          "count": 43827,
+          "p50_us": 518,
+          "p95_us": 804,
+          "p99_us": 1058
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 43827,
+            "p50_us": 518,
+            "p95_us": 804,
+            "p99_us": 1058
+          }
+        },
+        "rps": 14605.909754643662,
+        "seconds": 3.000634725,
+        "server_cpu_ms": 1850,
+        "client_cpu_ms": 1930,
+        "peak_sample_kib": 107748,
+        "end": {
+          "rss": 104268,
+          "anon": 19464,
+          "pss": 101787,
+          "binary": 82352,
+          "peak": 109892
+        },
+        "cpu_pressure_us": 208071
+      }
+    },
+    {
+      "key": [
+        3,
+        "api",
+        "jit"
+      ],
+      "result": {
+        "all": {
+          "count": 44215,
+          "p50_us": 509,
+          "p95_us": 783,
+          "p99_us": 1083
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 44215,
+            "p50_us": 509,
+            "p95_us": 783,
+            "p99_us": 1083
+          }
+        },
+        "rps": 14733.338220920716,
+        "seconds": 3.001017104,
+        "server_cpu_ms": 1750,
+        "client_cpu_ms": 1860,
+        "peak_sample_kib": 286068,
+        "end": {
+          "rss": 275768,
+          "anon": 151048,
+          "pss": 273406,
+          "binary": 122412,
+          "peak": 299140
+        },
+        "cpu_pressure_us": 237556
+      }
+    },
+    {
+      "key": [
+        4,
+        "api",
+        "captured"
+      ],
+      "result": {
+        "all": {
+          "count": 41846,
+          "p50_us": 542,
+          "p95_us": 836,
+          "p99_us": 1177
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 41846,
+            "p50_us": 542,
+            "p95_us": 836,
+            "p99_us": 1177
+          }
+        },
+        "rps": 13945.481253784157,
+        "seconds": 3.000685257,
+        "server_cpu_ms": 1670,
+        "client_cpu_ms": 1600,
+        "peak_sample_kib": 108460,
+        "end": {
+          "rss": 104344,
+          "anon": 19484,
+          "pss": 101858,
+          "binary": 82352,
+          "peak": 110260
+        },
+        "cpu_pressure_us": 181806
+      }
+    },
+    {
+      "key": [
+        4,
+        "api",
+        "jit"
+      ],
+      "result": {
+        "all": {
+          "count": 42548,
+          "p50_us": 534,
+          "p95_us": 804,
+          "p99_us": 1114
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 42548,
+            "p50_us": 534,
+            "p95_us": 804,
+            "p99_us": 1114
+          }
+        },
+        "rps": 14180.371686952109,
+        "seconds": 3.000485526,
+        "server_cpu_ms": 1660,
+        "client_cpu_ms": 1820,
+        "peak_sample_kib": 287260,
+        "end": {
+          "rss": 261356,
+          "anon": 136644,
+          "pss": 258959,
+          "binary": 122356,
+          "peak": 296596
+        },
+        "cpu_pressure_us": 272003
+      }
+    },
+    {
+      "key": [
+        4,
+        "api",
+        "ordinary"
+      ],
+      "result": {
+        "all": {
+          "count": 39963,
+          "p50_us": 565,
+          "p95_us": 881,
+          "p99_us": 1207
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 39963,
+            "p50_us": 565,
+            "p95_us": 881,
+            "p99_us": 1207
+          }
+        },
+        "rps": 13319.765897050105,
+        "seconds": 3.000277956,
+        "server_cpu_ms": 1900,
+        "client_cpu_ms": 1690,
+        "peak_sample_kib": 111512,
+        "end": {
+          "rss": 106444,
+          "anon": 19624,
+          "pss": 103883,
+          "binary": 84368,
+          "peak": 111340
+        },
+        "cpu_pressure_us": 207095
+      }
+    },
+    {
+      "key": [
+        4,
+        "ssr",
+        "captured"
+      ],
+      "result": {
+        "all": {
+          "count": 7676,
+          "p50_us": 4672,
+          "p95_us": 10430,
+          "p99_us": 13030
+        },
+        "routes": {
+          "/angular": {
+            "count": 1920,
+            "p50_us": 5323,
+            "p95_us": 10769,
+            "p99_us": 13852
+          },
+          "/react": {
+            "count": 1922,
+            "p50_us": 3437,
+            "p95_us": 8974,
+            "p99_us": 11725
+          },
+          "/svelte": {
+            "count": 1916,
+            "p50_us": 4871,
+            "p95_us": 10640,
+            "p99_us": 12950
+          },
+          "/vue": {
+            "count": 1918,
+            "p50_us": 5170,
+            "p95_us": 10707,
+            "p99_us": 13021
+          }
+        },
+        "rps": 1534.4637241022263,
+        "seconds": 5.002399131,
+        "server_cpu_ms": 5300,
+        "client_cpu_ms": 910,
+        "peak_sample_kib": 124996,
+        "end": {
+          "rss": 124948,
+          "anon": 34452,
+          "pss": 122471,
+          "binary": 88048,
+          "peak": 124948
+        },
+        "cpu_pressure_us": 51494
+      }
+    },
+    {
+      "key": [
+        4,
+        "ssr",
+        "jit"
+      ],
+      "result": {
+        "all": {
+          "count": 6508,
+          "p50_us": 5376,
+          "p95_us": 13137,
+          "p99_us": 19735
+        },
+        "routes": {
+          "/angular": {
+            "count": 1627,
+            "p50_us": 5548,
+            "p95_us": 13015,
+            "p99_us": 17657
+          },
+          "/react": {
+            "count": 1627,
+            "p50_us": 3725,
+            "p95_us": 9810,
+            "p99_us": 14330
+          },
+          "/svelte": {
+            "count": 1627,
+            "p50_us": 6097,
+            "p95_us": 13844,
+            "p99_us": 19818
+          },
+          "/vue": {
+            "count": 1627,
+            "p50_us": 6198,
+            "p95_us": 14923,
+            "p99_us": 21481
+          }
+        },
+        "rps": 1300.7144829451552,
+        "seconds": 5.003403964,
+        "server_cpu_ms": 6670,
+        "client_cpu_ms": 800,
+        "peak_sample_kib": 394848,
+        "end": {
+          "rss": 372508,
+          "anon": 246300,
+          "pss": 370111,
+          "binary": 123852,
+          "peak": 394848
+        },
+        "cpu_pressure_us": 335261
+      }
+    },
+    {
+      "key": [
+        4,
+        "ssr",
+        "ordinary"
+      ],
+      "result": {
+        "all": {
+          "count": 6758,
+          "p50_us": 5114,
+          "p95_us": 12807,
+          "p99_us": 18110
+        },
+        "routes": {
+          "/angular": {
+            "count": 1691,
+            "p50_us": 5522,
+            "p95_us": 12524,
+            "p99_us": 18173
+          },
+          "/react": {
+            "count": 1688,
+            "p50_us": 3733,
+            "p95_us": 9889,
+            "p99_us": 13968
+          },
+          "/svelte": {
+            "count": 1690,
+            "p50_us": 5247,
+            "p95_us": 13666,
+            "p99_us": 18819
+          },
+          "/vue": {
+            "count": 1689,
+            "p50_us": 5927,
+            "p95_us": 13492,
+            "p99_us": 18739
+          }
+        },
+        "rps": 1348.8924577360456,
+        "seconds": 5.010036168,
+        "server_cpu_ms": 5280,
+        "client_cpu_ms": 800,
+        "peak_sample_kib": 126156,
+        "end": {
+          "rss": 125716,
+          "anon": 33700,
+          "pss": 123175,
+          "binary": 89592,
+          "peak": 126108
+        },
+        "cpu_pressure_us": 134838
+      }
+    },
+    {
+      "key": [
+        5,
+        "ssr",
+        "captured"
+      ],
+      "result": {
+        "all": {
+          "count": 8050,
+          "p50_us": 4505,
+          "p95_us": 10169,
+          "p99_us": 12890
+        },
+        "routes": {
+          "/angular": {
+            "count": 2012,
+            "p50_us": 5381,
+            "p95_us": 10947,
+            "p99_us": 13506
+          },
+          "/react": {
+            "count": 2012,
+            "p50_us": 3310,
+            "p95_us": 8668,
+            "p99_us": 12051
+          },
+          "/svelte": {
+            "count": 2012,
+            "p50_us": 4524,
+            "p95_us": 10410,
+            "p99_us": 13573
+          },
+          "/vue": {
+            "count": 2014,
+            "p50_us": 4798,
+            "p95_us": 10022,
+            "p99_us": 12702
+          }
+        },
+        "rps": 1608.2541378484023,
+        "seconds": 5.005427818,
+        "server_cpu_ms": 5290,
+        "client_cpu_ms": 960,
+        "peak_sample_kib": 124804,
+        "end": {
+          "rss": 124208,
+          "anon": 33812,
+          "pss": 121731,
+          "binary": 87948,
+          "peak": 124632
+        },
+        "cpu_pressure_us": 74435
+      }
+    },
+    {
+      "key": [
+        5,
+        "ssr",
+        "ordinary"
+      ],
+      "result": {
+        "all": {
+          "count": 7392,
+          "p50_us": 4916,
+          "p95_us": 10941,
+          "p99_us": 15436
+        },
+        "routes": {
+          "/angular": {
+            "count": 1851,
+            "p50_us": 5374,
+            "p95_us": 11561,
+            "p99_us": 15642
+          },
+          "/react": {
+            "count": 1848,
+            "p50_us": 3447,
+            "p95_us": 8942,
+            "p99_us": 13052
+          },
+          "/svelte": {
+            "count": 1846,
+            "p50_us": 5252,
+            "p95_us": 11445,
+            "p99_us": 16178
+          },
+          "/vue": {
+            "count": 1847,
+            "p50_us": 5387,
+            "p95_us": 11053,
+            "p99_us": 15978
+          }
+        },
+        "rps": 1476.023372111255,
+        "seconds": 5.00805078,
+        "server_cpu_ms": 5300,
+        "client_cpu_ms": 880,
+        "peak_sample_kib": 125884,
+        "end": {
+          "rss": 125820,
+          "anon": 33888,
+          "pss": 123298,
+          "binary": 89532,
+          "peak": 125820
+        },
+        "cpu_pressure_us": 117575
+      }
+    },
+    {
+      "key": [
+        5,
+        "ssr",
+        "jit"
+      ],
+      "result": {
+        "all": {
+          "count": 6536,
+          "p50_us": 5304,
+          "p95_us": 13148,
+          "p99_us": 18346
+        },
+        "routes": {
+          "/angular": {
+            "count": 1633,
+            "p50_us": 5559,
+            "p95_us": 13238,
+            "p99_us": 18152
+          },
+          "/react": {
+            "count": 1635,
+            "p50_us": 3850,
+            "p95_us": 10269,
+            "p99_us": 16238
+          },
+          "/svelte": {
+            "count": 1634,
+            "p50_us": 5800,
+            "p95_us": 13888,
+            "p99_us": 19997
+          },
+          "/vue": {
+            "count": 1634,
+            "p50_us": 6215,
+            "p95_us": 14038,
+            "p99_us": 19292
+          }
+        },
+        "rps": 1306.03376983144,
+        "seconds": 5.004464778,
+        "server_cpu_ms": 6730,
+        "client_cpu_ms": 770,
+        "peak_sample_kib": 392560,
+        "end": {
+          "rss": 362372,
+          "anon": 236032,
+          "pss": 359979,
+          "binary": 123988,
+          "peak": 392396
+        },
+        "cpu_pressure_us": 275653
+      }
+    },
+    {
+      "key": [
+        5,
+        "api",
+        "captured"
+      ],
+      "result": {
+        "all": {
+          "count": 38602,
+          "p50_us": 582,
+          "p95_us": 921,
+          "p99_us": 1380
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 38602,
+            "p50_us": 582,
+            "p95_us": 921,
+            "p99_us": 1380
+          }
+        },
+        "rps": 12865.665891571121,
+        "seconds": 3.000388812,
+        "server_cpu_ms": 2010,
+        "client_cpu_ms": 1870,
+        "peak_sample_kib": 107516,
+        "end": {
+          "rss": 103880,
+          "anon": 19736,
+          "pss": 101456,
+          "binary": 81736,
+          "peak": 108912
+        },
+        "cpu_pressure_us": 223740
+      }
+    },
+    {
+      "key": [
+        5,
+        "api",
+        "ordinary"
+      ],
+      "result": {
+        "all": {
+          "count": 49349,
+          "p50_us": 444,
+          "p95_us": 768,
+          "p99_us": 1076
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 49349,
+            "p50_us": 444,
+            "p95_us": 768,
+            "p99_us": 1076
+          }
+        },
+        "rps": 16445.25106741931,
+        "seconds": 3.000805509,
+        "server_cpu_ms": 1790,
+        "client_cpu_ms": 1820,
+        "peak_sample_kib": 104576,
+        "end": {
+          "rss": 99488,
+          "anon": 19584,
+          "pss": 97110,
+          "binary": 77492,
+          "peak": 111808
+        },
+        "cpu_pressure_us": 294653
+      }
+    },
+    {
+      "key": [
+        5,
+        "api",
+        "jit"
+      ],
+      "result": {
+        "all": {
+          "count": 48109,
+          "p50_us": 458,
+          "p95_us": 754,
+          "p99_us": 1144
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 48109,
+            "p50_us": 458,
+            "p95_us": 754,
+            "p99_us": 1144
+          }
+        },
+        "rps": 16033.391751082328,
+        "seconds": 3.000550398,
+        "server_cpu_ms": 1720,
+        "client_cpu_ms": 1950,
+        "peak_sample_kib": 283664,
+        "end": {
+          "rss": 256256,
+          "anon": 131520,
+          "pss": 253914,
+          "binary": 122420,
+          "peak": 289840
+        },
+        "cpu_pressure_us": 327526
+      }
+    }
+  ]
+}

@@ -958,3 +958,63 @@ upgrade from rc.1. No production code uses these diagnostic substitutions.
 The next test is Elysia's shipped `elysia/plugin/aot/bun` with an explicit
 entry, verifying build-time capture, runtime route matching, fallback on
 drift, and real CRM HTTP and SSR traffic before changing defaults.
+
+## Elysia route capture on Linux CRM
+
+[Compiler 0372f51f](https://github.com/absolutejs/absolutejs/commit/0372f51fc5e7341842529b0e368dbf5d47989072)
+adds opt-in `compile.elysiaAot` to the paired AOT build. The baseline
+uses [c71b1f74](https://github.com/absolutejs/absolutejs/commit/c71b1f74abce88a3d38254a6535370bd3c9ca2da)
+for ordinary AOT and JIT. The two verified packages use Elysia
+2.0.0-rc.13 and the same dependency lock outside AbsoluteJS. Both use
+patched Linux x64 Bun 1.5.0+absolute.1 on this WSL2 machine.
+
+[Raw measurements](results/route-pairs.json) and
+[reproduction steps](README.md#elysia-route-capture-on-crm-http-and-ssr).
+A disposable prebundle probe verified Elysia reconstructed the API and
+all four SSR handlers. A separate test changed the hook list and checked
+that Elysia warned and served the updated response. The deployed code
+retains the runtime compiler. The actual load test used untouched
+standalone binaries, separate server and client CPU sets, eight persistent
+connections and one workload per process. The API ran for three measured
+seconds and mixed React, Vue, Svelte and Angular SSR for five, each after
+1.5 seconds of warm-up. The client checked every measured response. The
+harness rejects Elysia fallback warnings during the timed runs.
+
+The CRM root rendered on demand. The JIT build with the option present
+contained no registration module. All 18 browser workflows passed with
+the candidate across JIT, standalone AOT and shared AOT. Shared AOT was
+checked for functionality only.
+The timed servers completed 905,545 requests. Each of the six rounds used
+a different permutation of the three builds. Each build ran first,
+second and last twice per workload. Values are medians. Changes are
+median paired percentage changes with the full range of six changes
+in brackets. That range gives a 96.875% sign interval under independent
+continuous sampling. Contention on this shared host can correlate runs.
+
+| Workload | Metric | JIT | AOT | With capture | vs AOT | vs JIT |
+|---|---|---:|---:|---:|---:|---:|
+| API | req/s | 15,881.6 | 14,129.5 | 13,859.3 | +7.8% [-48.2, +18.1] | -7.3% [-50.8, -0.1] |
+| API | CPU µs/req | 35.9 | 44.7 | 41.1 | -12.2% [-17.4, +116.6] | +8.7% [+0.6, +173.8] |
+| API | p95 µs | 768.5 | 864.0 | 875.0 | -8.7% [-15.0, +145.8] | +13.1% [+2.7, +143.7] |
+| API | Peak RSS MiB | 282.1 | 109.2 | 107.3 | -1.7% [-3.3, -0.9] | -62.2% [-63.3, -60.6] |
+| SSR | req/s | 1,303.4 | 1,412.5 | 1,573.5 | +11.4% [-26.5, +47.1] | +19.3% [-2.5, +75.0] |
+| SSR | CPU µs/req | 1,027.3 | 749.1 | 671.0 | -10.0% [-31.8, +36.4] | -33.6% [-56.8, -18.5] |
+| SSR | p95 µs | 13,142.5 | 11,783.5 | 10,299.5 | -12.8% [-32.4, +38.5] | -19.5% [-42.4, -1.9] |
+| SSR | Peak RSS MiB | 386.6 | 123.5 | 121.8 | -1.4% [-2.3, -0.9] | -68.4% [-69.0, -68.2] |
+
+The standalone grew from 232.44 to 233.97 MiB.
+The shared program grew from 80.83 to 82.36 MiB.
+
+Capture improved throughput in four of six pairs for each workload
+against ordinary AOT. The changes varied enough to include substantial
+regressions. For the API the median of paired changes is positive even
+though the median of all captured rates is lower. This is possible
+because the two summaries pair observations differently. The earlier
+31.7% direct dispatch reduction does not establish a site speedup.
+
+Peak RSS fell slightly in all six pairs for both workloads against
+ordinary AOT. Most of the savings versus JIT were already present with
+ordinary AOT. Captured AOT served fewer API requests per second than
+JIT in every round, while SSR process CPU per request and p95 latency
+were lower in every round. Keep capture opt-in and repeat the comparison
+on a dedicated machine before making a default decision.

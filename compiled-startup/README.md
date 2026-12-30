@@ -578,3 +578,47 @@ checks exact generated source equality at binding time. The dynamic
 factory is still constructed during warm-up in both cases. The results
 therefore concern warmed execution, excluding factory creation cost.
 Empty callbacks are test controls only. Never deploy these binaries.
+
+### Elysia route capture on CRM HTTP and SSR
+
+Use the same patched Bun, checkout and local signed receipts as in the
+matched dispatch experiment above. Run these commands in this directory.
+The `routes` preset enables `compile.elysiaAot` in a disposable example.
+No source in the examples repository is edited.
+
+```bash
+set -euo pipefail
+bench=$PWD
+work=$(mktemp -d)
+export TELEMETRY_OFF=1 ABSOLUTE_BUILD_WORKERS=2
+limits=(--user --scope -p MemoryHigh=3G -p MemoryMax=4G -p MemorySwapMax=1G)
+go build -o "$work/client" crm-load.go
+cd "$work"
+for revision in old new; do
+  mkdir "$revision"
+  (
+    cd "$revision"
+    ln -s ../client
+    git -C "$examples" archive be13ab9574ec20b685b433862b3e23967d026728 crm | tar x
+    args=("$receipts"/c71b1f74*/*.tgz dispatch)
+    if [[ $revision == new ]]; then args=("$receipts"/0372f51f*/*.tgz routes); fi
+    systemd-run "${limits[@]}" taskset -c 0,2,4,6 bash "$bench/api-build.sh" "${args[@]}"
+  )
+done
+systemd-run "${limits[@]}" taskset -c 0,2,4,6 python3 -B "$bench/route_pairs.py" . >measured.json
+cd "$bench"
+python3 -B -c 'import json,sys,route_pairs as p; print(*p.summary(json.load(sys.stdin)),sep="\n")' <"$work/measured.json"
+python3 -B route_pairs.py
+python3 -B -m unittest
+```
+
+The last two commands read committed data. The output gives the case,
+metric, reference build, reference and captured medians, median paired
+percentage change and sign interval endpoints. CPU and p95 use microseconds
+per request, peak uses MiB. The Python harness checks that the dependency
+lock matches outside the framework package, verifies both AOT manifests
+against their binaries, rejects logged Elysia replay failures and compares
+hashes before and after load. A separate diagnostic copy of the prebundle
+records successful handler reconstruction for the measured routes. The
+probe relies on the pinned Elysia implementation. Update the source
+anchor and recheck the dispatch path before changing versions.

@@ -106,7 +106,10 @@ def server(root, mode, archive=None):
         finally:
             stop(proc)
             log.seek(0)
-            if b"Client asset retention unavailable" in log.read():
+            output = log.read()
+            if b"[elysia-aot]" in output:
+                raise ValueError("unexpected Elysia route fallback or replay failure")
+            if b"Client asset retention unavailable" in output:
                 raise ValueError("archive failure")
 
 
