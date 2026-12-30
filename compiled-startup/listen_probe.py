@@ -17,7 +17,7 @@ BUILDS = ("before1","after1","before2","after2")
 ROUNDS = 40
 
 
-def measure(binary, probe, archive=None):
+def measure(binary, probe, archive=None, *, memory=False):
     with socket.socket() as sock:
         sock.bind(("127.0.0.1",0))
         port = sock.getsockname()[1]
@@ -44,6 +44,9 @@ def measure(binary, probe, archive=None):
             response = client.getresponse()
             body = response.read()
             end = time.monotonic_ns()
+            if memory:
+                status = Path(f"/proc/{proc.pid}/status").read_text()
+                peak = int(re.search(r"^VmHWM:\s+(\d+) kB", status, re.M)[1])
             client.close()
             validate("crm",response.status,body)
         finally:
@@ -58,8 +61,11 @@ def measure(binary, probe, archive=None):
         loaded,bound,listening = map(int,marks)
         if not start < loaded < bound <= listening <= end:
             raise ValueError("invalid phase order")
-        return dict(zip(["load","bind","listen","connect","first"],
+        sample = dict(zip(["load","bind","listen","connect","first"],
                         [(t-start)/1e6 for t in (loaded,bound,listening,connected,end)]))
+        if memory:
+            sample["peak_kib"] = peak
+        return sample
 
 
 def main():

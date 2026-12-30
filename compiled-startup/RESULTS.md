@@ -369,3 +369,61 @@ and HTMX). HTTP checks confirmed the expected tagline and form on React, Vue
 and Svelte. CRM rendered on demand with zero prerendered pages. These local
 observations are separate from the signed npm package receipt. See
 [output digests and measurements](results/crm-reuse.json).
+
+## Batched archive writes, 2026-12-30
+
+CRM be13ab95, WSL2 x64, patched Bun 1.5.0+absolute.1, two logical CPUs
+and a 4 GiB cap. One signed package per revision and one standalone build
+per package. Both executables were 243,677,552 bytes. Version 63bf76e5
+created each directory and wrote each file in sequence. Version b291a57f
+let Bun create parents during writes and staged at most four files at a time.
+
+We seeded one retained archive per build, then interleaved 40 pairs per
+archive setting, balancing the order of settings and revisions in blocks of
+four rounds. All 160 timed API responses passed. After each launch, the
+harness verified the graph size and SHA-256 of all 53 files against the same
+reference. Time starts before process launch. First response includes the
+complete body. The Linux process high-water RSS was read immediately afterward.
+Intervals use the paired sign method above.
+
+| Archive | Metric | Before median | After median | Median paired change (interval) |
+| --- | --- | ---: | ---: | ---: |
+| Fresh | Listen, ms | 34.19 | 25.12 | −8.97 (−10.23 to −7.84) |
+| Fresh | First response, ms | 109.66 | 96.49 | −11.58 (−13.65 to −7.70) |
+| Fresh | Peak RSS, KiB | 103552 | 105338 | +1782 (+1672 to +2044) |
+| Retained | Listen, ms | 16.33 | 15.97 | −0.66 (−1.15 to +0.14) |
+| Retained | First response, ms | 85.12 | 83.41 | −1.45 (−4.72 to +1.78) |
+| Retained | Peak RSS, KiB | 103460 | 105488 | +1888 (+1740 to +2292) |
+
+Fresh median time to listen fell by about 27%. Retained timings remain
+inconclusive. The peak RSS increase also appeared when staging was skipped,
+so these builds cannot isolate its cause. This single-host comparison does
+not estimate variation between independent builds or sustained memory use.
+See [launch data](results/archive.json).
+
+## Static pages and a native worker, 2026-12-30
+
+The signed b291a57f package compiled two static HTML pages and a Compute
+worker loading a C library linked to a sibling shared object. Each runtime
+check started in an empty directory with the original project relocated.
+Standalone and direct shared programs served both pages and returned the
+expected native answer. Only the build had access to the content path
+through its environment. The fixture uses a thread worker on Linux glibc.
+It does not cover Rust, process workers or Windows.
+
+| Input | CLI seconds | Peak RSS (KiB) | Native answer | Page text |
+| --- | ---: | ---: | ---: | --- |
+| Initial | 22.67 | 531204 | 49 | first |
+| Unchanged | 2.27 | 222988 | 49 | first |
+| Sibling library changed | 21.20 | 539784 | 50 | first |
+| Content changed outside project | 20.37 | 533604 | 50 | updated |
+| Timed revalidation enabled | 20.96 | 533244 | 50 | updated |
+| Timed revalidation repeated | 20.41 | 539888 | 50 | updated |
+
+One unchanged build reused the standalone, shared program, manifest and
+signature byte for byte. Changing only the native dependency or the rendered
+content caused a miss. With a 60-second revalidation interval, both builds
+kept the page timestamps and the second timestamp advanced. Both rebuilt the
+pair. The test checks timestamp preservation at build time. It does not wait
+for a live page refresh. Timings are single observations per step. See
+[build digests and measurements](results/native-reuse.json).

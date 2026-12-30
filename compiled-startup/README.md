@@ -267,3 +267,30 @@ The probe uses LD_PRELOAD on the local test servers only. The retained run seeds
 one separate archive per build. Run `python3 -B listen_stats.py` in the benchmark
 directory to summarize committed results. Keep the temporary key, builds and raw
 logs local and discard them after collecting results.
+
+## Batched archive writes and prerendered native worker reuse
+
+Use the same capped Linux environment as the CRM socket probe above. Supply
+absolute paths to the signed local package receipts and examples checkout.
+Each script requires a fresh working directory. The worker fixture additionally
+needs a C compiler and glibc. Keep the key and binaries private.
+
+```bash
+bench=$PWD
+export TELEMETRY_OFF=1 ABSOLUTE_BUILD_WORKERS=2
+cd "$(mktemp -d)"
+bash "$bench/archive-build.sh" "$receipts" "$examples"
+gcc -Wall -Wextra -Werror -O2 -fPIC -shared "$bench/listen-probe.c" -o probe.so -ldl
+python3 -B "$bench/archive_probe.py" . >archive.json
+cd "$(mktemp -d)"
+bash "$bench/native-reuse.sh" "$receipts"/b291a57f*/*.tgz
+bash "$bench/timed-reuse.sh"
+python3 -B "$bench/native_results.py" . "$receipts"/b291a57f*/*.tgz >native-reuse.json
+```
+
+Run `python3 -B archive_probe.py` without arguments from this directory for
+the checked-in measurements. The native fixture renames the project out of the
+way for each runtime check. The build reads a local content file outside the
+project to model a changing content service. Only the HTML it renders enters
+the package. The runtime has no content path and would display “runtime” if
+it regenerated either page. Delete the disposable directories after use.
