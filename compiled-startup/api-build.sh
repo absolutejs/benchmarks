@@ -10,16 +10,17 @@ if [[ ${2:-} == dispatch ]]; then
     hash=43a3fac3bc3a48d34ac506477800ddf62e1c753109048553a78fe90b65f0480a
     elysia=2.0.0-rc.13
 fi
-if [[ ${2:-} == routes ]]; then
+if [[ ${2:-} == routes || ${2:-} == process-workers ]]; then
     hash=f95edc7052bed5dace744fe7ab888c8ca6627eae2d623b170ead33aa02f28d07
     elysia=2.0.0-rc.13
+    if [[ $2 == process-workers ]]; then hash=70e1fa409baa420fa640aed5122ce730d08458cd4c7beae26c8a6cebd2286847; fi
     sed -i '/export default defineConfig({/a\  compile: { elysiaAot: true },' crm/absolute.config.ts
     grep -q 'elysiaAot: true' crm/absolute.config.ts
 fi
 echo "$hash  $archive" | sha256sum -c
 export TELEMETRY_OFF=1 ABSOLUTE_BUILD_WORKERS=2
 (cd crm && bun add --ignore-scripts "$archive" "elysia@$elysia")
-if [[ ${2:-} == dispatch || ${2:-} == routes ]]; then
+if [[ ${2:-} == dispatch || ${2:-} == process-workers || ${2:-} == routes ]]; then
     (cd crm && bun -e 'if (require("./node_modules/elysia/package.json").version !== "2.0.0-rc.13") throw Error("unexpected Elysia")')
 fi
 mv crm template

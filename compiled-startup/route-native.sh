@@ -1,9 +1,14 @@
 #!/usr/bin/env bash
-# Use an isolated 0372f51f checkout. The test resolves helpers relative to its file.
+# Use the isolated checkout matching the pinned archive. The test resolves helpers relative to its file.
 set -euo pipefail
 case ${2:-default} in default|trim|worker|jit) ;; *) echo 'Unknown native test mode' >&2; exit 2;; esac
 archive=$(realpath "$1")
-echo "f95edc7052bed5dace744fe7ab888c8ca6627eae2d623b170ead33aa02f28d07  $archive" | sha256sum -c
+case $(git rev-parse HEAD) in
+    0372f51fc5e7341842529b0e368dbf5d47989072) hash=f95edc7052bed5dace744fe7ab888c8ca6627eae2d623b170ead33aa02f28d07 ;;
+    c17bfed5eaef49070814bb38a4a1a9d07a81aba8) hash=70e1fa409baa420fa640aed5122ce730d08458cd4c7beae26c8a6cebd2286847 ;;
+    *) echo 'Unexpected AbsoluteJS revision' >&2; exit 1 ;;
+esac
+echo "$hash  $archive" | sha256sum -c
 fixture=$(mktemp tests/integration/route-native-XXXXXXXX.test.ts)
 trap 'rm -f -- "$fixture"' EXIT
 sed -e '/^export default defineConfig({$/a\    compile: { elysiaAot: true },' \

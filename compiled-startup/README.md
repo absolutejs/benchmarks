@@ -750,3 +750,32 @@ unexpected API results. On this candidate the five disk-trim calls fail.
 The default and late controls expect the disk module to be unavailable.
 A missing module in disk-control or disk-allow is a failure. The unit
 formatter runs last because a missing ICU resource can end the process.
+
+## Bundled Compute process workers
+
+Use the Linux trimmable runtime above, the signed beta package at
+`c17bfed5eaef49070814bb38a4a1a9d07a81aba8` and an isolated checkout
+of that same AbsoluteJS revision. With frozen dependencies installed,
+run these from the checkout. The explicit trim run is diagnostic only.
+The default mode uses the unmodified release CLI.
+
+```bash
+set -eu
+for mode in default jit trim; do
+    bash "$bench/route-native.sh" "$archive" "$mode"
+done
+work=$(mktemp -d)
+cd "$work"
+git -C "$HOME/abs/examples" archive be13ab9574ec20b685b433862b3e23967d026728 crm | tar x
+bash "$bench/api-build.sh" "$archive" process-workers
+ln -s crm-aot/site aot
+ln -s crm-aot/site.aot aot.aot
+ln -s crm-jit/site jit
+python3 -B "$bench/crm_browser.py" . "$HOME/abs/absolutejs"
+stat -c '%n %s' crm-aot/site crm-aot/site.aot
+```
+
+The native fixture compares the worker PID with the server PID, calls a
+native library from a process, checks two Intl operations and rejects an
+attempt to enter the standalone worker without IPC. Retain the earlier
+compatibility instructions for reproducing the pre-fix failure.

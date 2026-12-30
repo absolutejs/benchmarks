@@ -1179,3 +1179,33 @@ specific fixtures. They cannot establish safety for arbitrary worker or
 plugin code. Leave disk loading and explicit trim disabled by default.
 The signed artifacts authenticate the runtime and compiler package. These
 local compatibility results are unsigned.
+
+## Standalone process worker fix
+
+On 2026-12-30 we tested [the bundled process entry](https://github.com/absolutejs/absolutejs/commit/c17bfed5eaef49070814bb38a4a1a9d07a81aba8)
+on Linux x64 using trimmable Bun 1.5.0+absolute.1 (`3e2f1778`) and
+Elysia 2.0.0-rc.13. The signed package SHA-256 was
+`70e1fa409baa420fa640aed5122ce730d08458cd4c7beae26c8a6cebd2286847`.
+[Reproduction steps](README.md#bundled-compute-process-workers) pin the
+CRM source and package. This run used a 4 GiB limit, serial builds and
+two build workers.
+
+The packed test passed 68 assertions across prebuilt, shared and standalone
+AOT and 44 in the JIT run. The process task ran in a separate PID and
+returned the expected native square, segment count and unit formatting.
+The fixture also checked Rust tasks, thread recovery and rejection of a
+modified native library. Standalone worker startup without IPC failed
+as expected. The WebView option was disabled.
+
+CRM passed all 18 Chromium workflows across JIT and the AOT pair.
+Standalone AOT measured 226,716,856 bytes, exactly matching the previous
+trimmable default and retaining the 17.8 MiB saving. The shared program
+measured 86,363,748 bytes, 17 bytes larger than the earlier observation.
+These are local size measurements from separate runs. The package
+signature authenticates the npm archive only.
+
+The diagnostic standalone trim run passed 69 packed assertions, including
+confirmation that Bun reported 21 removals. It used no worker allow list.
+This result covers the bundled worker fixture. The late disk plugin issue
+remains open and explicit trimming stays disabled by default. Windows and
+other targets were outside this Linux run.
