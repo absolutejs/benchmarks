@@ -711,3 +711,42 @@ artifacts, and runs six Chromium workflows per format on each pair. Keep
 the working directory private. Only share the reviewed size summary after
 the command succeeds. The signed runtime record covers the Bun archives.
 The CRM binaries and browser measurements are local observations.
+
+## Native workers and plugin compatibility under trim
+
+Use the verified Linux trimmable candidate and an isolated AbsoluteJS
+checkout at `0372f51fc5e7341842529b0e368dbf5d47989072` with frozen
+dependencies and the signed package dist, as in the route matrix.
+Set `bench` to this directory and `archive` to the verified package.
+Run sequentially in the same 4 GiB scope. Use a fresh private work directory.
+
+```bash
+work=$(mktemp -d)
+bash "$bench/trim-runner.sh"
+python3 -B "$bench/trim-plugins.py" "$work/plugins"
+for mode in jit worker default trim; do
+    status=0
+    bash "$bench/route-native.sh" "$archive" "$mode" >"$work/$mode.log" 2>&1 || status=$?
+    echo "$mode $status"
+done
+```
+
+The default and trim native controls currently fail. Check the first
+failing route and both launch markers. A nonzero exit alone is inconclusive.
+Worker mode retains `run` and `interpreter`. AOT modes launch the shared
+program first and verify its tamper rejection before the standalone.
+JIT uses the same packed fixture without AOT registration capture.
+
+The plugin fixture injects an adapter through `compile.plugins`. Bundled
+mode compiles the adapter implementation into the program. The other
+modes supply the module after the build. Only the three disk modes set
+`aotAllowCodeFromDisk` for the trusted test file. Keep the directory private
+and do not use these preloads for deployment. Each variant launches copies
+of both formats after deleting its source directory. API checks exercise
+actual calls, since a removed feature may still have a visible name.
+
+The plugin probe reports all cases before returning nonzero for any
+unexpected API results. On this candidate the five disk-trim calls fail.
+The default and late controls expect the disk module to be unavailable.
+A missing module in disk-control or disk-allow is a failure. The unit
+formatter runs last because a missing ICU resource can end the process.

@@ -1,0 +1,134 @@
+{
+  "native": {
+    "jit": {
+      "standalone": "passed",
+      "shared": "not built"
+    },
+    "default": {
+      "standalone": "worker CLI removed",
+      "shared": "passed"
+    },
+    "worker": {
+      "standalone": "passed",
+      "shared": "passed"
+    },
+    "trim": {
+      "standalone": "worker CLI removed",
+      "shared": "passed"
+    }
+  },
+  "plugins": {
+    "default": {
+      "standalone": {
+        "ready": "error:ERR_MODULE_NOT_FOUND",
+        "vm": "error:ERR_MODULE_NOT_FOUND",
+        "http2": "error:ERR_MODULE_NOT_FOUND",
+        "segments": "error:ERR_MODULE_NOT_FOUND",
+        "names": "error:ERR_MODULE_NOT_FOUND",
+        "units": "error:ERR_MODULE_NOT_FOUND"
+      },
+      "shared": {
+        "ready": "error:ERR_MODULE_NOT_FOUND",
+        "vm": "error:ERR_MODULE_NOT_FOUND",
+        "http2": "error:ERR_MODULE_NOT_FOUND",
+        "segments": "error:ERR_MODULE_NOT_FOUND",
+        "names": "error:ERR_MODULE_NOT_FOUND",
+        "units": "error:ERR_MODULE_NOT_FOUND"
+      }
+    },
+    "bundled": {
+      "standalone": {
+        "ready": "plugin-ready",
+        "vm": "42",
+        "http2": "6",
+        "segments": "2",
+        "names": "United States",
+        "units": "42 m"
+      },
+      "shared": {
+        "ready": "plugin-ready",
+        "vm": "42",
+        "http2": "6",
+        "segments": "2",
+        "names": "United States",
+        "units": "42 m"
+      }
+    },
+    "late": {
+      "standalone": {
+        "ready": "error:ERR_MODULE_NOT_FOUND",
+        "vm": "error:ERR_MODULE_NOT_FOUND",
+        "http2": "error:ERR_MODULE_NOT_FOUND",
+        "segments": "error:ERR_MODULE_NOT_FOUND",
+        "names": "error:ERR_MODULE_NOT_FOUND",
+        "units": "error:ERR_MODULE_NOT_FOUND"
+      },
+      "shared": {
+        "ready": "error:ERR_MODULE_NOT_FOUND",
+        "vm": "error:ERR_MODULE_NOT_FOUND",
+        "http2": "error:ERR_MODULE_NOT_FOUND",
+        "segments": "error:ERR_MODULE_NOT_FOUND",
+        "names": "error:ERR_MODULE_NOT_FOUND",
+        "units": "error:ERR_MODULE_NOT_FOUND"
+      }
+    },
+    "disk-control": {
+      "standalone": {
+        "ready": "plugin-ready",
+        "vm": "42",
+        "http2": "6",
+        "segments": "2",
+        "names": "United States",
+        "units": "42 m"
+      },
+      "shared": {
+        "ready": "plugin-ready",
+        "vm": "42",
+        "http2": "6",
+        "segments": "2",
+        "names": "United States",
+        "units": "42 m"
+      }
+    },
+    "disk-allow": {
+      "standalone": {
+        "ready": "plugin-ready",
+        "vm": "42",
+        "http2": "6",
+        "segments": "2",
+        "names": "United States",
+        "units": "42 m"
+      },
+      "shared": {
+        "ready": "plugin-ready",
+        "vm": "42",
+        "http2": "6",
+        "segments": "2",
+        "names": "United States",
+        "units": "42 m"
+      }
+    },
+    "disk-trim": {
+      "standalone": {
+        "ready": "plugin-ready",
+        "vm": "error:ERR_MODULE_NOT_FOUND",
+        "http2": "error:ERR_MODULE_NOT_FOUND",
+        "segments": "error:ERR_FEATURE_REMOVED",
+        "names": "error:ERR_FEATURE_REMOVED",
+        "units": "exit:70:removed-units"
+      },
+      "shared": {
+        "ready": "plugin-ready",
+        "vm": "42",
+        "http2": "6",
+        "segments": "2",
+        "names": "United States",
+        "units": "42 m"
+      }
+    }
+  },
+  "stock_matching_plugin_cases": [
+    "disk-allow",
+    "disk-trim"
+  ]
+}

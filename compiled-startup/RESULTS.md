@@ -1139,3 +1139,43 @@ All 36 Chromium workflows passed across three pairs and the six CRM
 frontends. The trim report still lists 169 blockers and 24 removals.
 Keep explicit trimming off pending native, plugin and infrequent API
 coverage. These size comparisons do not measure speed or memory use.
+
+## Native workers and plugin compatibility
+
+On 2026-12-30 we tested the Linux x64 trimmable candidate
+`3e2f1778` using the signed CLI at `0372f51f`, Elysia 2.0.0-rc.13 and
+a 4 GiB memory cap. [Reproduction](README.md#native-workers-and-plugin-compatibility-under-trim)
+and [observations](results/trim-compat.json) cover two independent failures.
+
+**Process workers block the default standalone AOT rollout.** After
+removing the app tree, both default and explicitly trimmed AOT standalones
+returned HTTP 500 on the native sum endpoint. The process worker restarts
+the executable with `BUN_BE_BUN=1`. Its stderr confirmed the Bun command
+line was removed. The [minimal relaunch test](trim-runner.sh) reproduces
+the failure without AbsoluteJS. The earlier non-trimmable Linux build
+masked it. The shared programs passed before both standalone failures.
+JIT passed 42 assertions. Keeping `run` and `interpreter` via the trim
+allow list passed 65 assertions including native calls, worker recovery
+and modified-library rejection. The extra assertion checks trim activity.
+The packed test skips optional WebView coverage.
+
+**Plugin results depend on when the compiler sees the code.** A real
+AbsoluteJS compile plugin injected an adapter. The bundled implementation
+passed all five calls in both formats. Disk imports were denied by default
+in both formats, even without explicit trimming. When explicitly enabled
+for the trusted fixture, all five calls passed without trimming. Explicit
+standalone trimming gave these results on both patched and stock Bun 1.5.0
+(stock Linux x64 SHA-256 prefix `323303f7`).
+
+| Late plugin call | Trimmed result |
+|---|---|
+| VM context and HTTP/2 settings | ERR_MODULE_NOT_FOUND |
+| Segmenter and display names | ERR_FEATURE_REMOVED |
+| Format 42 meters | Process exits 70, missing ICU units.res |
+
+Keeping `node-vm`, `http2`, `intl` and `intl-segmenter` restored all five
+on both runtimes. The shared programs passed. These allow lists cover
+specific fixtures. They cannot establish safety for arbitrary worker or
+plugin code. Leave disk loading and explicit trim disabled by default.
+The signed artifacts authenticate the runtime and compiler package. These
+local compatibility results are unsigned.
