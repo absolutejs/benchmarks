@@ -1,0 +1,3872 @@
+{
+  "artifacts": {
+    "old": {
+      "crm-jit": "96d7ac01e7c490b90adca175d1edd94934075d84816aac4d8fe4ddfe71097cc3",
+      "crm-aot": "ef7a5097b42d073b3f48bf8e19ae6d155f3daa4e71b81c468ced82bff47e5878",
+      "raw-jit": "ac3a3a36a4650844f508813622f76e7e68acd0488f12cdce668a5e0ba8f0a245",
+      "raw-aot": "3362a969c078b3506acd37820df820b655e30ac76b34590174344174ff35548d",
+      "elysia-jit": "6b9487f40bb7448b77acffe4867f97458f294c29677b050783a29f86776e21bf",
+      "elysia-aot": "50065a959c6a846e6a76e8861cb5c7476dab2cb10359dd71992212fe61eaa4da",
+      "absolute-jit": "8f81bd0763631f20b944da02028ef4a52cd0a97e5f5a0de8e2665c4d300cbb37",
+      "absolute-aot": "cfee392b6e02ddb89d94f2a62efee37fab246bb2538ffb203406ea609272e615",
+      "client": "562866cffb9143e0c88e6a79a9582ad160a4ed2f18b589f045ed3117b57c984f",
+      "probe-jit": "5c73029f663a78d0dd7318e0e5088512301e6d47fa89190facae8c60884ed8cf",
+      "probe-aot": "f65165802f689a07a12c68ecf4dd58a6f802cb7bba02e8a47069248e4e628b4a"
+    },
+    "new": {
+      "crm-jit": "84bd3855ad1708154ec79f634cf51877eafab8f816844f15eee2c72b88163e74",
+      "crm-aot": "3e196888f310825b5ac9094d3bb0f1a99d9d766a772af261c247b19924269084",
+      "raw-jit": "ac3a3a36a4650844f508813622f76e7e68acd0488f12cdce668a5e0ba8f0a245",
+      "raw-aot": "3362a969c078b3506acd37820df820b655e30ac76b34590174344174ff35548d",
+      "elysia-jit": "6b9487f40bb7448b77acffe4867f97458f294c29677b050783a29f86776e21bf",
+      "elysia-aot": "50065a959c6a846e6a76e8861cb5c7476dab2cb10359dd71992212fe61eaa4da",
+      "absolute-jit": "84b3468da25c2c436e4ff8e2d2a344d22a4fe7a371dd41ec77e4dc6eaef1eef9",
+      "absolute-aot": "93f35bad62be83107d6d7bfe8439b08d8ddd35a6645b1af7c9c0f3c860e0fdbc",
+      "client": "562866cffb9143e0c88e6a79a9582ad160a4ed2f18b589f045ed3117b57c984f",
+      "probe-jit": "1c1bd3d5f24dee6aca3fe7c312254d7e629dcc4f5f29625d428815f4815f0758",
+      "probe-aot": "b9da385fa526bade7cab201dce3a10e6c26e8cb6b16db48bddea3a64481dda39"
+    }
+  },
+  "rows": [
+    {
+      "key": [
+        0,
+        "full",
+        "jit",
+        "old"
+      ],
+      "result": {
+        "cpu_us": 3.721,
+        "wall_us": 3.44824,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        0,
+        "full",
+        "jit",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 4.065,
+        "wall_us": 3.7966314666666676,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        0,
+        "full",
+        "aot",
+        "old"
+      ],
+      "result": {
+        "cpu_us": 5.157666666666667,
+        "wall_us": 5.158207466666666,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        0,
+        "full",
+        "aot",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 5.24875,
+        "wall_us": 5.249079233333333,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        0,
+        "api",
+        "jit",
+        "old"
+      ],
+      "result": {
+        "all": {
+          "count": 42952,
+          "p50_us": 516,
+          "p95_us": 832,
+          "p99_us": 1282
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 42952,
+            "p50_us": 516,
+            "p95_us": 832,
+            "p99_us": 1282
+          }
+        },
+        "rps": 14315.03491132797,
+        "seconds": 3.00048168,
+        "server_cpu_ms": 1750,
+        "client_cpu_ms": 1950,
+        "peak_sample_kib": 268592,
+        "end": {
+          "rss": 220536,
+          "anon": 126484,
+          "pss": 218119,
+          "binary": 91696,
+          "peak": 275264
+        },
+        "cpu_pressure_us": 352782
+      }
+    },
+    {
+      "key": [
+        0,
+        "api",
+        "jit",
+        "new"
+      ],
+      "result": {
+        "all": {
+          "count": 41566,
+          "p50_us": 526,
+          "p95_us": 868,
+          "p99_us": 1406
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 41566,
+            "p50_us": 526,
+            "p95_us": 868,
+            "p99_us": 1406
+          }
+        },
+        "rps": 13851.928598543454,
+        "seconds": 3.000737385,
+        "server_cpu_ms": 1810,
+        "client_cpu_ms": 1840,
+        "peak_sample_kib": 259804,
+        "end": {
+          "rss": 249772,
+          "anon": 127120,
+          "pss": 247356,
+          "binary": 120296,
+          "peak": 274068
+        },
+        "cpu_pressure_us": 349759
+      }
+    },
+    {
+      "key": [
+        0,
+        "api",
+        "aot",
+        "old"
+      ],
+      "result": {
+        "all": {
+          "count": 38830,
+          "p50_us": 570,
+          "p95_us": 930,
+          "p99_us": 1552
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 38830,
+            "p50_us": 570,
+            "p95_us": 930,
+            "p99_us": 1552
+          }
+        },
+        "rps": 12942.35153517411,
+        "seconds": 3.000227578,
+        "server_cpu_ms": 1850,
+        "client_cpu_ms": 1640,
+        "peak_sample_kib": 107196,
+        "end": {
+          "rss": 103540,
+          "anon": 19596,
+          "pss": 101089,
+          "binary": 81492,
+          "peak": 108816
+        },
+        "cpu_pressure_us": 265443
+      }
+    },
+    {
+      "key": [
+        0,
+        "api",
+        "aot",
+        "new"
+      ],
+      "result": {
+        "all": {
+          "count": 47489,
+          "p50_us": 478,
+          "p95_us": 763,
+          "p99_us": 1023
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 47489,
+            "p50_us": 478,
+            "p95_us": 763,
+            "p99_us": 1023
+          }
+        },
+        "rps": 15826.05247106385,
+        "seconds": 3.00068511,
+        "server_cpu_ms": 1650,
+        "client_cpu_ms": 1740,
+        "peak_sample_kib": 107948,
+        "end": {
+          "rss": 103780,
+          "anon": 19696,
+          "pss": 101329,
+          "binary": 81632,
+          "peak": 109492
+        },
+        "cpu_pressure_us": 244817
+      }
+    },
+    {
+      "key": [
+        0,
+        "off",
+        "jit",
+        "old"
+      ],
+      "result": {
+        "cpu_us": 1.8236333333333334,
+        "wall_us": 1.5445245666666674,
+        "n": 60000,
+        "plugin": false,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        0,
+        "off",
+        "jit",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 1.9464666666666666,
+        "wall_us": 1.6707966499999998,
+        "n": 60000,
+        "plugin": false,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        0,
+        "off",
+        "aot",
+        "old"
+      ],
+      "result": {
+        "cpu_us": 1.4902833333333334,
+        "wall_us": 1.4883980499999998,
+        "n": 60000,
+        "plugin": false,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        0,
+        "off",
+        "aot",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 1.4774666666666667,
+        "wall_us": 1.4759488500000004,
+        "n": 60000,
+        "plugin": false,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        0,
+        "ssr",
+        "jit",
+        "old"
+      ],
+      "result": {
+        "all": {
+          "count": 8276,
+          "p50_us": 4121,
+          "p95_us": 10510,
+          "p99_us": 15438
+        },
+        "routes": {
+          "/angular": {
+            "count": 2070,
+            "p50_us": 4776,
+            "p95_us": 10953,
+            "p99_us": 15571
+          },
+          "/react": {
+            "count": 2066,
+            "p50_us": 3189,
+            "p95_us": 8219,
+            "p99_us": 12972
+          },
+          "/svelte": {
+            "count": 2070,
+            "p50_us": 4139,
+            "p95_us": 11172,
+            "p99_us": 17082
+          },
+          "/vue": {
+            "count": 2070,
+            "p50_us": 4446,
+            "p95_us": 11162,
+            "p99_us": 16730
+          }
+        },
+        "rps": 1653.6199099529629,
+        "seconds": 5.00477767,
+        "server_cpu_ms": 6350,
+        "client_cpu_ms": 790,
+        "peak_sample_kib": 395336,
+        "end": {
+          "rss": 387272,
+          "anon": 262052,
+          "pss": 384873,
+          "binary": 122904,
+          "peak": 395156
+        },
+        "cpu_pressure_us": 267081
+      }
+    },
+    {
+      "key": [
+        0,
+        "ssr",
+        "jit",
+        "new"
+      ],
+      "result": {
+        "all": {
+          "count": 8757,
+          "p50_us": 4004,
+          "p95_us": 9513,
+          "p99_us": 14141
+        },
+        "routes": {
+          "/angular": {
+            "count": 2190,
+            "p50_us": 4438,
+            "p95_us": 9978,
+            "p99_us": 15417
+          },
+          "/react": {
+            "count": 2190,
+            "p50_us": 3087,
+            "p95_us": 7774,
+            "p99_us": 12037
+          },
+          "/svelte": {
+            "count": 2189,
+            "p50_us": 4041,
+            "p95_us": 9682,
+            "p99_us": 14203
+          },
+          "/vue": {
+            "count": 2188,
+            "p50_us": 4363,
+            "p95_us": 9949,
+            "p99_us": 14187
+          }
+        },
+        "rps": 1750.570669946026,
+        "seconds": 5.002368742,
+        "server_cpu_ms": 6330,
+        "client_cpu_ms": 790,
+        "peak_sample_kib": 397736,
+        "end": {
+          "rss": 372660,
+          "anon": 247160,
+          "pss": 370279,
+          "binary": 123196,
+          "peak": 397448
+        },
+        "cpu_pressure_us": 289817
+      }
+    },
+    {
+      "key": [
+        0,
+        "ssr",
+        "aot",
+        "old"
+      ],
+      "result": {
+        "all": {
+          "count": 7002,
+          "p50_us": 5011,
+          "p95_us": 12452,
+          "p99_us": 16694
+        },
+        "routes": {
+          "/angular": {
+            "count": 1749,
+            "p50_us": 5613,
+            "p95_us": 13515,
+            "p99_us": 18136
+          },
+          "/react": {
+            "count": 1751,
+            "p50_us": 3646,
+            "p95_us": 10085,
+            "p99_us": 15616
+          },
+          "/svelte": {
+            "count": 1751,
+            "p50_us": 5320,
+            "p95_us": 12908,
+            "p99_us": 16694
+          },
+          "/vue": {
+            "count": 1751,
+            "p50_us": 5375,
+            "p95_us": 12447,
+            "p99_us": 15965
+          }
+        },
+        "rps": 1399.6429149519445,
+        "seconds": 5.002704565,
+        "server_cpu_ms": 5050,
+        "client_cpu_ms": 770,
+        "peak_sample_kib": 120680,
+        "end": {
+          "rss": 120392,
+          "anon": 30488,
+          "pss": 117934,
+          "binary": 87456,
+          "peak": 120648
+        },
+        "cpu_pressure_us": 141170
+      }
+    },
+    {
+      "key": [
+        0,
+        "ssr",
+        "aot",
+        "new"
+      ],
+      "result": {
+        "all": {
+          "count": 6069,
+          "p50_us": 5884,
+          "p95_us": 13743,
+          "p99_us": 17404
+        },
+        "routes": {
+          "/angular": {
+            "count": 1517,
+            "p50_us": 6453,
+            "p95_us": 14202,
+            "p99_us": 17782
+          },
+          "/react": {
+            "count": 1517,
+            "p50_us": 4114,
+            "p95_us": 10642,
+            "p99_us": 14569
+          },
+          "/svelte": {
+            "count": 1517,
+            "p50_us": 6514,
+            "p95_us": 14554,
+            "p99_us": 17710
+          },
+          "/vue": {
+            "count": 1518,
+            "p50_us": 6767,
+            "p95_us": 14196,
+            "p99_us": 16739
+          }
+        },
+        "rps": 1212.0392649843766,
+        "seconds": 5.007263523,
+        "server_cpu_ms": 5080,
+        "client_cpu_ms": 800,
+        "peak_sample_kib": 122600,
+        "end": {
+          "rss": 122420,
+          "anon": 32372,
+          "pss": 119935,
+          "binary": 87568,
+          "peak": 122420
+        },
+        "cpu_pressure_us": 186818
+      }
+    },
+    {
+      "key": [
+        0,
+        "request-context",
+        "jit",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 3.9907166666666667,
+        "wall_us": 3.8013291833333334,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 1,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        0,
+        "request-context",
+        "aot",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 7.1809,
+        "wall_us": 7.182471016666667,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 1,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        0,
+        "form-action-runtime",
+        "jit",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 4.188233333333334,
+        "wall_us": 4.041313450000001,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 1,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        0,
+        "form-action-runtime",
+        "aot",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 7.54815,
+        "wall_us": 7.552924183333334,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 1,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        0,
+        "asset-cache",
+        "jit",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 4.520366666666667,
+        "wall_us": 4.300600883333334,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 1,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        0,
+        "asset-cache",
+        "aot",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 6.147766666666667,
+        "wall_us": 6.153321,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 1,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        0,
+        "cache-tags",
+        "jit",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 5.56795,
+        "wall_us": 5.570332816666668,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 1,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        0,
+        "cache-tags",
+        "aot",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 7.547183333333333,
+        "wall_us": 7.547028833333333,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 1,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        1,
+        "api",
+        "aot",
+        "new"
+      ],
+      "result": {
+        "all": {
+          "count": 34061,
+          "p50_us": 637,
+          "p95_us": 1104,
+          "p99_us": 1978
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 34061,
+            "p50_us": 637,
+            "p95_us": 1104,
+            "p99_us": 1978
+          }
+        },
+        "rps": 11341.060548617386,
+        "seconds": 3.00333464,
+        "server_cpu_ms": 2090,
+        "client_cpu_ms": 1730,
+        "peak_sample_kib": 106912,
+        "end": {
+          "rss": 103812,
+          "anon": 19304,
+          "pss": 101375,
+          "binary": 82104,
+          "peak": 108760
+        },
+        "cpu_pressure_us": 311685
+      }
+    },
+    {
+      "key": [
+        1,
+        "api",
+        "aot",
+        "old"
+      ],
+      "result": {
+        "all": {
+          "count": 33897,
+          "p50_us": 647,
+          "p95_us": 1094,
+          "p99_us": 1832
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 33897,
+            "p50_us": 647,
+            "p95_us": 1094,
+            "p99_us": 1832
+          }
+        },
+        "rps": 11294.489564416599,
+        "seconds": 3.001198045,
+        "server_cpu_ms": 2040,
+        "client_cpu_ms": 1700,
+        "peak_sample_kib": 108960,
+        "end": {
+          "rss": 103620,
+          "anon": 19012,
+          "pss": 101114,
+          "binary": 82104,
+          "peak": 109504
+        },
+        "cpu_pressure_us": 326830
+      }
+    },
+    {
+      "key": [
+        1,
+        "api",
+        "jit",
+        "new"
+      ],
+      "result": {
+        "all": {
+          "count": 42661,
+          "p50_us": 515,
+          "p95_us": 831,
+          "p99_us": 1473
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 42661,
+            "p50_us": 515,
+            "p95_us": 831,
+            "p99_us": 1473
+          }
+        },
+        "rps": 14216.032140126372,
+        "seconds": 3.000907678,
+        "server_cpu_ms": 1730,
+        "client_cpu_ms": 1800,
+        "peak_sample_kib": 267832,
+        "end": {
+          "rss": 264476,
+          "anon": 140624,
+          "pss": 262047,
+          "binary": 121496,
+          "peak": 267696
+        },
+        "cpu_pressure_us": 342543
+      }
+    },
+    {
+      "key": [
+        1,
+        "api",
+        "jit",
+        "old"
+      ],
+      "result": {
+        "all": {
+          "count": 38447,
+          "p50_us": 558,
+          "p95_us": 952,
+          "p99_us": 2201
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 38447,
+            "p50_us": 558,
+            "p95_us": 952,
+            "p99_us": 2201
+          }
+        },
+        "rps": 12814.203118085941,
+        "seconds": 3.000342639,
+        "server_cpu_ms": 1810,
+        "client_cpu_ms": 1950,
+        "peak_sample_kib": 270296,
+        "end": {
+          "rss": 258964,
+          "anon": 135184,
+          "pss": 256526,
+          "binary": 121424,
+          "peak": 277492
+        },
+        "cpu_pressure_us": 365320
+      }
+    },
+    {
+      "key": [
+        1,
+        "off",
+        "aot",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 3.0033333333333334,
+        "wall_us": 3.003845933333334,
+        "n": 60000,
+        "plugin": false,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        1,
+        "off",
+        "aot",
+        "old"
+      ],
+      "result": {
+        "cpu_us": 2.26595,
+        "wall_us": 2.2848766166666667,
+        "n": 60000,
+        "plugin": false,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        1,
+        "off",
+        "jit",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 3.2208833333333335,
+        "wall_us": 2.8933129666666675,
+        "n": 60000,
+        "plugin": false,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        1,
+        "off",
+        "jit",
+        "old"
+      ],
+      "result": {
+        "cpu_us": 2.788683333333333,
+        "wall_us": 2.3591272500000002,
+        "n": 60000,
+        "plugin": false,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        1,
+        "ssr",
+        "aot",
+        "new"
+      ],
+      "result": {
+        "all": {
+          "count": 5451,
+          "p50_us": 6476,
+          "p95_us": 15527,
+          "p99_us": 20392
+        },
+        "routes": {
+          "/angular": {
+            "count": 1365,
+            "p50_us": 6638,
+            "p95_us": 15856,
+            "p99_us": 20895
+          },
+          "/react": {
+            "count": 1364,
+            "p50_us": 4324,
+            "p95_us": 11880,
+            "p99_us": 18312
+          },
+          "/svelte": {
+            "count": 1361,
+            "p50_us": 7646,
+            "p95_us": 16588,
+            "p99_us": 20723
+          },
+          "/vue": {
+            "count": 1361,
+            "p50_us": 7499,
+            "p95_us": 15790,
+            "p99_us": 19864
+          }
+        },
+        "rps": 1088.68017221428,
+        "seconds": 5.006980139,
+        "server_cpu_ms": 5050,
+        "client_cpu_ms": 730,
+        "peak_sample_kib": 120320,
+        "end": {
+          "rss": 120120,
+          "anon": 30356,
+          "pss": 117638,
+          "binary": 87320,
+          "peak": 120272
+        },
+        "cpu_pressure_us": 332683
+      }
+    },
+    {
+      "key": [
+        1,
+        "ssr",
+        "aot",
+        "old"
+      ],
+      "result": {
+        "all": {
+          "count": 6123,
+          "p50_us": 5799,
+          "p95_us": 13919,
+          "p99_us": 18290
+        },
+        "routes": {
+          "/angular": {
+            "count": 1529,
+            "p50_us": 6172,
+            "p95_us": 13966,
+            "p99_us": 18303
+          },
+          "/react": {
+            "count": 1531,
+            "p50_us": 4253,
+            "p95_us": 10827,
+            "p99_us": 15701
+          },
+          "/svelte": {
+            "count": 1531,
+            "p50_us": 6172,
+            "p95_us": 14996,
+            "p99_us": 19088
+          },
+          "/vue": {
+            "count": 1532,
+            "p50_us": 6735,
+            "p95_us": 14854,
+            "p99_us": 18596
+          }
+        },
+        "rps": 1224.095421746679,
+        "seconds": 5.002061025,
+        "server_cpu_ms": 5080,
+        "client_cpu_ms": 770,
+        "peak_sample_kib": 120144,
+        "end": {
+          "rss": 119696,
+          "anon": 29792,
+          "pss": 117208,
+          "binary": 87456,
+          "peak": 119980
+        },
+        "cpu_pressure_us": 180870
+      }
+    },
+    {
+      "key": [
+        1,
+        "ssr",
+        "jit",
+        "new"
+      ],
+      "result": {
+        "all": {
+          "count": 5656,
+          "p50_us": 6022,
+          "p95_us": 15574,
+          "p99_us": 23936
+        },
+        "routes": {
+          "/angular": {
+            "count": 1415,
+            "p50_us": 5853,
+            "p95_us": 14624,
+            "p99_us": 22696
+          },
+          "/react": {
+            "count": 1413,
+            "p50_us": 4213,
+            "p95_us": 11742,
+            "p99_us": 19368
+          },
+          "/svelte": {
+            "count": 1415,
+            "p50_us": 7136,
+            "p95_us": 17158,
+            "p99_us": 27106
+          },
+          "/vue": {
+            "count": 1413,
+            "p50_us": 7513,
+            "p95_us": 16607,
+            "p99_us": 24554
+          }
+        },
+        "rps": 1129.077562256625,
+        "seconds": 5.00939899,
+        "server_cpu_ms": 6600,
+        "client_cpu_ms": 710,
+        "peak_sample_kib": 378752,
+        "end": {
+          "rss": 370352,
+          "anon": 244780,
+          "pss": 367896,
+          "binary": 123216,
+          "peak": 378360
+        },
+        "cpu_pressure_us": 320664
+      }
+    },
+    {
+      "key": [
+        1,
+        "ssr",
+        "jit",
+        "old"
+      ],
+      "result": {
+        "all": {
+          "count": 5429,
+          "p50_us": 6337,
+          "p95_us": 16209,
+          "p99_us": 22892
+        },
+        "routes": {
+          "/angular": {
+            "count": 1357,
+            "p50_us": 6313,
+            "p95_us": 14818,
+            "p99_us": 21693
+          },
+          "/react": {
+            "count": 1355,
+            "p50_us": 4263,
+            "p95_us": 11285,
+            "p99_us": 17152
+          },
+          "/svelte": {
+            "count": 1357,
+            "p50_us": 7395,
+            "p95_us": 17668,
+            "p99_us": 23927
+          },
+          "/vue": {
+            "count": 1360,
+            "p50_us": 7563,
+            "p95_us": 18051,
+            "p99_us": 23689
+          }
+        },
+        "rps": 1084.4319998764756,
+        "seconds": 5.00630745,
+        "server_cpu_ms": 6520,
+        "client_cpu_ms": 720,
+        "peak_sample_kib": 388940,
+        "end": {
+          "rss": 350020,
+          "anon": 224492,
+          "pss": 347564,
+          "binary": 123172,
+          "peak": 388872
+        },
+        "cpu_pressure_us": 360708
+      }
+    },
+    {
+      "key": [
+        1,
+        "request-context",
+        "aot",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 4.21435,
+        "wall_us": 4.214728333333333,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 1,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        1,
+        "request-context",
+        "jit",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 3.39395,
+        "wall_us": 3.1518267499999997,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 1,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        1,
+        "form-action-runtime",
+        "aot",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 4.85245,
+        "wall_us": 4.853750733333334,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 1,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        1,
+        "form-action-runtime",
+        "jit",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 3.0494666666666665,
+        "wall_us": 2.810756833333333,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 1,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        1,
+        "asset-cache",
+        "aot",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 4.052883333333333,
+        "wall_us": 4.05366085,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 1,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        1,
+        "asset-cache",
+        "jit",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 2.880516666666667,
+        "wall_us": 2.63031105,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 1,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        1,
+        "cache-tags",
+        "aot",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 4.234266666666667,
+        "wall_us": 4.235000650000001,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 1,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        1,
+        "cache-tags",
+        "jit",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 3.1693,
+        "wall_us": 2.919640933333333,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 1,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        1,
+        "full",
+        "aot",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 4.560716666666667,
+        "wall_us": 4.580620866666666,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        1,
+        "full",
+        "aot",
+        "old"
+      ],
+      "result": {
+        "cpu_us": 6.991433333333333,
+        "wall_us": 7.000195283333334,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        1,
+        "full",
+        "jit",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 4.290183333333333,
+        "wall_us": 3.9613427333333338,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        1,
+        "full",
+        "jit",
+        "old"
+      ],
+      "result": {
+        "cpu_us": 5.900783333333333,
+        "wall_us": 5.866434850000001,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        2,
+        "off",
+        "jit",
+        "old"
+      ],
+      "result": {
+        "cpu_us": 2.5829,
+        "wall_us": 2.2425479999999993,
+        "n": 60000,
+        "plugin": false,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        2,
+        "off",
+        "jit",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 2.48665,
+        "wall_us": 2.156601733333334,
+        "n": 60000,
+        "plugin": false,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        2,
+        "off",
+        "aot",
+        "old"
+      ],
+      "result": {
+        "cpu_us": 2.2451833333333333,
+        "wall_us": 2.2486179833333337,
+        "n": 60000,
+        "plugin": false,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        2,
+        "off",
+        "aot",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 1.7787666666666666,
+        "wall_us": 1.77945335,
+        "n": 60000,
+        "plugin": false,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        2,
+        "ssr",
+        "jit",
+        "old"
+      ],
+      "result": {
+        "all": {
+          "count": 4906,
+          "p50_us": 6926,
+          "p95_us": 17918,
+          "p99_us": 27257
+        },
+        "routes": {
+          "/angular": {
+            "count": 1227,
+            "p50_us": 6744,
+            "p95_us": 15738,
+            "p99_us": 24148
+          },
+          "/react": {
+            "count": 1227,
+            "p50_us": 4689,
+            "p95_us": 12468,
+            "p99_us": 19195
+          },
+          "/svelte": {
+            "count": 1226,
+            "p50_us": 8393,
+            "p95_us": 20559,
+            "p99_us": 29934
+          },
+          "/vue": {
+            "count": 1226,
+            "p50_us": 8373,
+            "p95_us": 20083,
+            "p99_us": 29143
+          }
+        },
+        "rps": 980.1005909799994,
+        "seconds": 5.005608654,
+        "server_cpu_ms": 6320,
+        "client_cpu_ms": 690,
+        "peak_sample_kib": 394248,
+        "end": {
+          "rss": 355256,
+          "anon": 229824,
+          "pss": 352802,
+          "binary": 123076,
+          "peak": 394160
+        },
+        "cpu_pressure_us": 547736
+      }
+    },
+    {
+      "key": [
+        2,
+        "ssr",
+        "jit",
+        "new"
+      ],
+      "result": {
+        "all": {
+          "count": 5147,
+          "p50_us": 6779,
+          "p95_us": 16539,
+          "p99_us": 23162
+        },
+        "routes": {
+          "/angular": {
+            "count": 1288,
+            "p50_us": 6716,
+            "p95_us": 15708,
+            "p99_us": 22318
+          },
+          "/react": {
+            "count": 1286,
+            "p50_us": 4755,
+            "p95_us": 12895,
+            "p99_us": 19552
+          },
+          "/svelte": {
+            "count": 1286,
+            "p50_us": 8137,
+            "p95_us": 17518,
+            "p99_us": 27549
+          },
+          "/vue": {
+            "count": 1287,
+            "p50_us": 7797,
+            "p95_us": 17933,
+            "p99_us": 24598
+          }
+        },
+        "rps": 1027.8998656673273,
+        "seconds": 5.007297084,
+        "server_cpu_ms": 6560,
+        "client_cpu_ms": 700,
+        "peak_sample_kib": 395240,
+        "end": {
+          "rss": 350936,
+          "anon": 225412,
+          "pss": 348523,
+          "binary": 123216,
+          "peak": 395080
+        },
+        "cpu_pressure_us": 454925
+      }
+    },
+    {
+      "key": [
+        2,
+        "ssr",
+        "aot",
+        "old"
+      ],
+      "result": {
+        "all": {
+          "count": 6059,
+          "p50_us": 5786,
+          "p95_us": 13820,
+          "p99_us": 18146
+        },
+        "routes": {
+          "/angular": {
+            "count": 1517,
+            "p50_us": 6322,
+            "p95_us": 14250,
+            "p99_us": 17726
+          },
+          "/react": {
+            "count": 1515,
+            "p50_us": 4139,
+            "p95_us": 11045,
+            "p99_us": 14615
+          },
+          "/svelte": {
+            "count": 1513,
+            "p50_us": 6332,
+            "p95_us": 14965,
+            "p99_us": 20223
+          },
+          "/vue": {
+            "count": 1514,
+            "p50_us": 6844,
+            "p95_us": 14087,
+            "p99_us": 18769
+          }
+        },
+        "rps": 1209.3247550588053,
+        "seconds": 5.010233996,
+        "server_cpu_ms": 5080,
+        "client_cpu_ms": 780,
+        "peak_sample_kib": 122536,
+        "end": {
+          "rss": 122196,
+          "anon": 32484,
+          "pss": 119707,
+          "binary": 87264,
+          "peak": 122360
+        },
+        "cpu_pressure_us": 146909
+      }
+    },
+    {
+      "key": [
+        2,
+        "ssr",
+        "aot",
+        "new"
+      ],
+      "result": {
+        "all": {
+          "count": 7986,
+          "p50_us": 4390,
+          "p95_us": 11047,
+          "p99_us": 16255
+        },
+        "routes": {
+          "/angular": {
+            "count": 1997,
+            "p50_us": 4972,
+            "p95_us": 11114,
+            "p99_us": 16426
+          },
+          "/react": {
+            "count": 1996,
+            "p50_us": 3221,
+            "p95_us": 8307,
+            "p99_us": 12630
+          },
+          "/svelte": {
+            "count": 1997,
+            "p50_us": 4558,
+            "p95_us": 12347,
+            "p99_us": 17054
+          },
+          "/vue": {
+            "count": 1996,
+            "p50_us": 4753,
+            "p95_us": 11712,
+            "p99_us": 17885
+          }
+        },
+        "rps": 1594.5960428404364,
+        "seconds": 5.008164943,
+        "server_cpu_ms": 5080,
+        "client_cpu_ms": 790,
+        "peak_sample_kib": 120500,
+        "end": {
+          "rss": 120356,
+          "anon": 30304,
+          "pss": 117899,
+          "binary": 87608,
+          "peak": 120368
+        },
+        "cpu_pressure_us": 168987
+      }
+    },
+    {
+      "key": [
+        2,
+        "request-context",
+        "jit",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 3.612816666666667,
+        "wall_us": 3.4483495166666662,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 1,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        2,
+        "request-context",
+        "aot",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 4.5412,
+        "wall_us": 4.541893366666668,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 1,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        2,
+        "form-action-runtime",
+        "jit",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 3.039616666666667,
+        "wall_us": 2.7977412500000014,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 1,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        2,
+        "form-action-runtime",
+        "aot",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 5.243766666666667,
+        "wall_us": 5.244508950000001,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 1,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        2,
+        "asset-cache",
+        "jit",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 2.9637166666666666,
+        "wall_us": 2.7426717833333347,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 1,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        2,
+        "asset-cache",
+        "aot",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 4.099766666666667,
+        "wall_us": 4.1010856166666665,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 1,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        2,
+        "cache-tags",
+        "jit",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 2.9722333333333335,
+        "wall_us": 2.7597632333333326,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 1,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        2,
+        "cache-tags",
+        "aot",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 4.06175,
+        "wall_us": 4.0623063,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 1,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        2,
+        "full",
+        "jit",
+        "old"
+      ],
+      "result": {
+        "cpu_us": 3.6716333333333333,
+        "wall_us": 3.43971475,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        2,
+        "full",
+        "jit",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 3.0488833333333334,
+        "wall_us": 2.8003565499999996,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        2,
+        "full",
+        "aot",
+        "old"
+      ],
+      "result": {
+        "cpu_us": 4.632416666666667,
+        "wall_us": 4.633151316666666,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        2,
+        "full",
+        "aot",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 4.2187,
+        "wall_us": 4.221658516666667,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        2,
+        "api",
+        "jit",
+        "old"
+      ],
+      "result": {
+        "all": {
+          "count": 52000,
+          "p50_us": 429,
+          "p95_us": 677,
+          "p99_us": 884
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 52000,
+            "p50_us": 429,
+            "p95_us": 677,
+            "p99_us": 884
+          }
+        },
+        "rps": 17331.82434382411,
+        "seconds": 3.000261194,
+        "server_cpu_ms": 1600,
+        "client_cpu_ms": 1830,
+        "peak_sample_kib": 259088,
+        "end": {
+          "rss": 249352,
+          "anon": 125596,
+          "pss": 246940,
+          "binary": 121424,
+          "peak": 261332
+        },
+        "cpu_pressure_us": 277329
+      }
+    },
+    {
+      "key": [
+        2,
+        "api",
+        "jit",
+        "new"
+      ],
+      "result": {
+        "all": {
+          "count": 46384,
+          "p50_us": 474,
+          "p95_us": 780,
+          "p99_us": 1314
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 46384,
+            "p50_us": 474,
+            "p95_us": 780,
+            "p99_us": 1314
+          }
+        },
+        "rps": 15458.816163991472,
+        "seconds": 3.000488492,
+        "server_cpu_ms": 1770,
+        "client_cpu_ms": 1850,
+        "peak_sample_kib": 253612,
+        "end": {
+          "rss": 246392,
+          "anon": 122556,
+          "pss": 243963,
+          "binary": 121480,
+          "peak": 264868
+        },
+        "cpu_pressure_us": 280578
+      }
+    },
+    {
+      "key": [
+        2,
+        "api",
+        "aot",
+        "old"
+      ],
+      "result": {
+        "all": {
+          "count": 41062,
+          "p50_us": 547,
+          "p95_us": 885,
+          "p99_us": 1182
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 41062,
+            "p50_us": 547,
+            "p95_us": 885,
+            "p99_us": 1182
+          }
+        },
+        "rps": 13684.709814806887,
+        "seconds": 3.000575135,
+        "server_cpu_ms": 1820,
+        "client_cpu_ms": 1720,
+        "peak_sample_kib": 104324,
+        "end": {
+          "rss": 104184,
+          "anon": 19576,
+          "pss": 101697,
+          "binary": 82124,
+          "peak": 109380
+        },
+        "cpu_pressure_us": 262371
+      }
+    },
+    {
+      "key": [
+        2,
+        "api",
+        "aot",
+        "new"
+      ],
+      "result": {
+        "all": {
+          "count": 47012,
+          "p50_us": 484,
+          "p95_us": 765,
+          "p99_us": 1032
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 47012,
+            "p50_us": 484,
+            "p95_us": 765,
+            "p99_us": 1032
+          }
+        },
+        "rps": 15664.137963612398,
+        "seconds": 3.001250379,
+        "server_cpu_ms": 1550,
+        "client_cpu_ms": 1670,
+        "peak_sample_kib": 104628,
+        "end": {
+          "rss": 103856,
+          "anon": 19300,
+          "pss": 101391,
+          "binary": 82104,
+          "peak": 109244
+        },
+        "cpu_pressure_us": 259926
+      }
+    },
+    {
+      "key": [
+        3,
+        "ssr",
+        "aot",
+        "new"
+      ],
+      "result": {
+        "all": {
+          "count": 7106,
+          "p50_us": 4909,
+          "p95_us": 12737,
+          "p99_us": 16674
+        },
+        "routes": {
+          "/angular": {
+            "count": 1777,
+            "p50_us": 5333,
+            "p95_us": 12466,
+            "p99_us": 17207
+          },
+          "/react": {
+            "count": 1776,
+            "p50_us": 3481,
+            "p95_us": 9559,
+            "p99_us": 14630
+          },
+          "/svelte": {
+            "count": 1777,
+            "p50_us": 5296,
+            "p95_us": 13817,
+            "p99_us": 18270
+          },
+          "/vue": {
+            "count": 1776,
+            "p50_us": 5440,
+            "p95_us": 12989,
+            "p99_us": 16535
+          }
+        },
+        "rps": 1417.9763575182685,
+        "seconds": 5.011367053,
+        "server_cpu_ms": 5060,
+        "client_cpu_ms": 760,
+        "peak_sample_kib": 120460,
+        "end": {
+          "rss": 120212,
+          "anon": 30448,
+          "pss": 117745,
+          "binary": 87320,
+          "peak": 120348
+        },
+        "cpu_pressure_us": 150861
+      }
+    },
+    {
+      "key": [
+        3,
+        "ssr",
+        "aot",
+        "old"
+      ],
+      "result": {
+        "all": {
+          "count": 6840,
+          "p50_us": 5142,
+          "p95_us": 12161,
+          "p99_us": 15625
+        },
+        "routes": {
+          "/angular": {
+            "count": 1712,
+            "p50_us": 5779,
+            "p95_us": 12944,
+            "p99_us": 16067
+          },
+          "/react": {
+            "count": 1709,
+            "p50_us": 3834,
+            "p95_us": 9932,
+            "p99_us": 13190
+          },
+          "/svelte": {
+            "count": 1709,
+            "p50_us": 5503,
+            "p95_us": 12557,
+            "p99_us": 15840
+          },
+          "/vue": {
+            "count": 1710,
+            "p50_us": 5721,
+            "p95_us": 12642,
+            "p99_us": 15854
+          }
+        },
+        "rps": 1366.0912145698755,
+        "seconds": 5.006986303,
+        "server_cpu_ms": 5090,
+        "client_cpu_ms": 800,
+        "peak_sample_kib": 122024,
+        "end": {
+          "rss": 122020,
+          "anon": 32456,
+          "pss": 119558,
+          "binary": 87116,
+          "peak": 122020
+        },
+        "cpu_pressure_us": 114433
+      }
+    },
+    {
+      "key": [
+        3,
+        "ssr",
+        "jit",
+        "new"
+      ],
+      "result": {
+        "all": {
+          "count": 4918,
+          "p50_us": 7077,
+          "p95_us": 17409,
+          "p99_us": 25475
+        },
+        "routes": {
+          "/angular": {
+            "count": 1229,
+            "p50_us": 6841,
+            "p95_us": 17148,
+            "p99_us": 24397
+          },
+          "/react": {
+            "count": 1229,
+            "p50_us": 4645,
+            "p95_us": 13149,
+            "p99_us": 20458
+          },
+          "/svelte": {
+            "count": 1231,
+            "p50_us": 8554,
+            "p95_us": 18414,
+            "p99_us": 26283
+          },
+          "/vue": {
+            "count": 1229,
+            "p50_us": 8256,
+            "p95_us": 19647,
+            "p99_us": 26600
+          }
+        },
+        "rps": 983.1867001664991,
+        "seconds": 5.002101838,
+        "server_cpu_ms": 6500,
+        "client_cpu_ms": 660,
+        "peak_sample_kib": 379804,
+        "end": {
+          "rss": 349100,
+          "anon": 223636,
+          "pss": 346684,
+          "binary": 123152,
+          "peak": 379532
+        },
+        "cpu_pressure_us": 623675
+      }
+    },
+    {
+      "key": [
+        3,
+        "ssr",
+        "jit",
+        "old"
+      ],
+      "result": {
+        "all": {
+          "count": 5659,
+          "p50_us": 5975,
+          "p95_us": 15693,
+          "p99_us": 22023
+        },
+        "routes": {
+          "/angular": {
+            "count": 1416,
+            "p50_us": 6441,
+            "p95_us": 14979,
+            "p99_us": 22479
+          },
+          "/react": {
+            "count": 1416,
+            "p50_us": 4234,
+            "p95_us": 11518,
+            "p99_us": 15915
+          },
+          "/svelte": {
+            "count": 1414,
+            "p50_us": 6577,
+            "p95_us": 16883,
+            "p99_us": 22657
+          },
+          "/vue": {
+            "count": 1413,
+            "p50_us": 7063,
+            "p95_us": 16759,
+            "p99_us": 24498
+          }
+        },
+        "rps": 1130.3822684548395,
+        "seconds": 5.006271027,
+        "server_cpu_ms": 6660,
+        "client_cpu_ms": 730,
+        "peak_sample_kib": 383336,
+        "end": {
+          "rss": 375324,
+          "anon": 249812,
+          "pss": 372866,
+          "binary": 123156,
+          "peak": 383136
+        },
+        "cpu_pressure_us": 333575
+      }
+    },
+    {
+      "key": [
+        3,
+        "request-context",
+        "aot",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 5.668333333333333,
+        "wall_us": 5.6689207333333345,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 1,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        3,
+        "request-context",
+        "jit",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 3.6232166666666665,
+        "wall_us": 3.3817752000000003,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 1,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        3,
+        "form-action-runtime",
+        "aot",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 7.519983333333333,
+        "wall_us": 7.521944816666667,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 1,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        3,
+        "form-action-runtime",
+        "jit",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 3.144,
+        "wall_us": 2.8859491499999987,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 1,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        3,
+        "asset-cache",
+        "aot",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 6.374366666666667,
+        "wall_us": 6.380964899999998,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 1,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        3,
+        "asset-cache",
+        "jit",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 4.444383333333334,
+        "wall_us": 4.216344416666665,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 1,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        3,
+        "cache-tags",
+        "aot",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 7.54785,
+        "wall_us": 7.552922783333334,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 1,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        3,
+        "cache-tags",
+        "jit",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 4.492366666666666,
+        "wall_us": 4.195377716666667,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 1,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        3,
+        "full",
+        "aot",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 6.44215,
+        "wall_us": 6.442525933333333,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        3,
+        "full",
+        "aot",
+        "old"
+      ],
+      "result": {
+        "cpu_us": 6.2793833333333335,
+        "wall_us": 6.280323649999999,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        3,
+        "full",
+        "jit",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 3.794583333333333,
+        "wall_us": 3.5326253333333324,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        3,
+        "full",
+        "jit",
+        "old"
+      ],
+      "result": {
+        "cpu_us": 3.3733166666666667,
+        "wall_us": 3.1167785333333335,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        3,
+        "api",
+        "aot",
+        "new"
+      ],
+      "result": {
+        "all": {
+          "count": 48451,
+          "p50_us": 467,
+          "p95_us": 764,
+          "p99_us": 1006
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 48451,
+            "p50_us": 467,
+            "p95_us": 764,
+            "p99_us": 1006
+          }
+        },
+        "rps": 16146.055032401122,
+        "seconds": 3.000794925,
+        "server_cpu_ms": 1560,
+        "client_cpu_ms": 1640,
+        "peak_sample_kib": 104572,
+        "end": {
+          "rss": 104156,
+          "anon": 19500,
+          "pss": 101711,
+          "binary": 82232,
+          "peak": 110320
+        },
+        "cpu_pressure_us": 257941
+      }
+    },
+    {
+      "key": [
+        3,
+        "api",
+        "aot",
+        "old"
+      ],
+      "result": {
+        "all": {
+          "count": 49139,
+          "p50_us": 467,
+          "p95_us": 739,
+          "p99_us": 948
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 49139,
+            "p50_us": 467,
+            "p95_us": 739,
+            "p99_us": 948
+          }
+        },
+        "rps": 16376.893725562091,
+        "seconds": 3.000507961,
+        "server_cpu_ms": 1610,
+        "client_cpu_ms": 1640,
+        "peak_sample_kib": 104516,
+        "end": {
+          "rss": 103904,
+          "anon": 19392,
+          "pss": 101439,
+          "binary": 82060,
+          "peak": 109344
+        },
+        "cpu_pressure_us": 217721
+      }
+    },
+    {
+      "key": [
+        3,
+        "api",
+        "jit",
+        "new"
+      ],
+      "result": {
+        "all": {
+          "count": 46392,
+          "p50_us": 462,
+          "p95_us": 762,
+          "p99_us": 1789
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 46392,
+            "p50_us": 462,
+            "p95_us": 762,
+            "p99_us": 1789
+          }
+        },
+        "rps": 15424.847356751914,
+        "seconds": 3.007614852,
+        "server_cpu_ms": 1660,
+        "client_cpu_ms": 1710,
+        "peak_sample_kib": 260568,
+        "end": {
+          "rss": 240392,
+          "anon": 116580,
+          "pss": 237973,
+          "binary": 121496,
+          "peak": 265720
+        },
+        "cpu_pressure_us": 320816
+      }
+    },
+    {
+      "key": [
+        3,
+        "api",
+        "jit",
+        "old"
+      ],
+      "result": {
+        "all": {
+          "count": 36299,
+          "p50_us": 566,
+          "p95_us": 1091,
+          "p99_us": 2876
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 36299,
+            "p50_us": 566,
+            "p95_us": 1091,
+            "p99_us": 2876
+          }
+        },
+        "rps": 12095.139113400914,
+        "seconds": 3.001122985,
+        "server_cpu_ms": 1820,
+        "client_cpu_ms": 1750,
+        "peak_sample_kib": 272052,
+        "end": {
+          "rss": 248964,
+          "anon": 125144,
+          "pss": 246465,
+          "binary": 121408,
+          "peak": 278912
+        },
+        "cpu_pressure_us": 578978
+      }
+    },
+    {
+      "key": [
+        3,
+        "off",
+        "aot",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 1.9408333333333334,
+        "wall_us": 1.941148533333333,
+        "n": 60000,
+        "plugin": false,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        3,
+        "off",
+        "aot",
+        "old"
+      ],
+      "result": {
+        "cpu_us": 2.0812666666666666,
+        "wall_us": 2.0811971000000007,
+        "n": 60000,
+        "plugin": false,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        3,
+        "off",
+        "jit",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 2.714733333333333,
+        "wall_us": 2.350986600000001,
+        "n": 60000,
+        "plugin": false,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        3,
+        "off",
+        "jit",
+        "old"
+      ],
+      "result": {
+        "cpu_us": 3.0955166666666667,
+        "wall_us": 2.5869611666666663,
+        "n": 60000,
+        "plugin": false,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        4,
+        "request-context",
+        "jit",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 4.3758,
+        "wall_us": 4.1752338333333325,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 1,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        4,
+        "request-context",
+        "aot",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 5.07695,
+        "wall_us": 5.0804883499999995,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 1,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        4,
+        "form-action-runtime",
+        "jit",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 3.4063166666666667,
+        "wall_us": 3.156875316666666,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 1,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        4,
+        "form-action-runtime",
+        "aot",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 5.630416666666667,
+        "wall_us": 5.630940883333333,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 1,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        4,
+        "asset-cache",
+        "jit",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 3.8528,
+        "wall_us": 3.6362087333333344,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 1,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        4,
+        "asset-cache",
+        "aot",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 5.833166666666667,
+        "wall_us": 5.833744666666666,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 1,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        4,
+        "cache-tags",
+        "jit",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 3.6349,
+        "wall_us": 3.362590416666666,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 1,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        4,
+        "cache-tags",
+        "aot",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 6.4499,
+        "wall_us": 6.450465133333334,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 1,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        4,
+        "full",
+        "jit",
+        "old"
+      ],
+      "result": {
+        "cpu_us": 4.071133333333333,
+        "wall_us": 3.807891483333335,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        4,
+        "full",
+        "jit",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 4.78025,
+        "wall_us": 4.492774333333331,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        4,
+        "full",
+        "aot",
+        "old"
+      ],
+      "result": {
+        "cpu_us": 7.3741666666666665,
+        "wall_us": 7.375737000000002,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        4,
+        "full",
+        "aot",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 5.6851,
+        "wall_us": 5.687395166666666,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        4,
+        "api",
+        "jit",
+        "old"
+      ],
+      "result": {
+        "all": {
+          "count": 41738,
+          "p50_us": 513,
+          "p95_us": 928,
+          "p99_us": 1740
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 41738,
+            "p50_us": 513,
+            "p95_us": 928,
+            "p99_us": 1740
+          }
+        },
+        "rps": 13911.451751762283,
+        "seconds": 3.000261996,
+        "server_cpu_ms": 1780,
+        "client_cpu_ms": 1860,
+        "peak_sample_kib": 269444,
+        "end": {
+          "rss": 255268,
+          "anon": 131432,
+          "pss": 252855,
+          "binary": 121424,
+          "peak": 274952
+        },
+        "cpu_pressure_us": 425533
+      }
+    },
+    {
+      "key": [
+        4,
+        "api",
+        "jit",
+        "new"
+      ],
+      "result": {
+        "all": {
+          "count": 48289,
+          "p50_us": 454,
+          "p95_us": 766,
+          "p99_us": 1119
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 48289,
+            "p50_us": 454,
+            "p95_us": 766,
+            "p99_us": 1119
+          }
+        },
+        "rps": 16092.425067975766,
+        "seconds": 3.000728591,
+        "server_cpu_ms": 1640,
+        "client_cpu_ms": 1820,
+        "peak_sample_kib": 271456,
+        "end": {
+          "rss": 250936,
+          "anon": 127288,
+          "pss": 248572,
+          "binary": 121240,
+          "peak": 277000
+        },
+        "cpu_pressure_us": 227708
+      }
+    },
+    {
+      "key": [
+        4,
+        "api",
+        "aot",
+        "old"
+      ],
+      "result": {
+        "all": {
+          "count": 46608,
+          "p50_us": 471,
+          "p95_us": 788,
+          "p99_us": 1105
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 46608,
+            "p50_us": 471,
+            "p95_us": 788,
+            "p99_us": 1105
+          }
+        },
+        "rps": 15534.969472265087,
+        "seconds": 3.000199008,
+        "server_cpu_ms": 1750,
+        "client_cpu_ms": 1700,
+        "peak_sample_kib": 105752,
+        "end": {
+          "rss": 104000,
+          "anon": 19628,
+          "pss": 101609,
+          "binary": 81920,
+          "peak": 108996
+        },
+        "cpu_pressure_us": 245270
+      }
+    },
+    {
+      "key": [
+        4,
+        "api",
+        "aot",
+        "new"
+      ],
+      "result": {
+        "all": {
+          "count": 32719,
+          "p50_us": 640,
+          "p95_us": 1222,
+          "p99_us": 2767
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 32719,
+            "p50_us": 640,
+            "p95_us": 1222,
+            "p99_us": 2767
+          }
+        },
+        "rps": 10900.991509562911,
+        "seconds": 3.001470093,
+        "server_cpu_ms": 1980,
+        "client_cpu_ms": 1540,
+        "peak_sample_kib": 108056,
+        "end": {
+          "rss": 103472,
+          "anon": 18916,
+          "pss": 101007,
+          "binary": 82104,
+          "peak": 109388
+        },
+        "cpu_pressure_us": 505806
+      }
+    },
+    {
+      "key": [
+        4,
+        "off",
+        "jit",
+        "old"
+      ],
+      "result": {
+        "cpu_us": 3.7523666666666666,
+        "wall_us": 3.4902049333333327,
+        "n": 60000,
+        "plugin": false,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        4,
+        "off",
+        "jit",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 3.9243333333333332,
+        "wall_us": 3.610703483333333,
+        "n": 60000,
+        "plugin": false,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        4,
+        "off",
+        "aot",
+        "old"
+      ],
+      "result": {
+        "cpu_us": 3.3754666666666666,
+        "wall_us": 3.3832467,
+        "n": 60000,
+        "plugin": false,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        4,
+        "off",
+        "aot",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 2.24385,
+        "wall_us": 2.2652501,
+        "n": 60000,
+        "plugin": false,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        4,
+        "ssr",
+        "jit",
+        "old"
+      ],
+      "result": {
+        "all": {
+          "count": 3221,
+          "p50_us": 11300,
+          "p95_us": 25134,
+          "p99_us": 35290
+        },
+        "routes": {
+          "/angular": {
+            "count": 806,
+            "p50_us": 9664,
+            "p95_us": 22154,
+            "p99_us": 40467
+          },
+          "/react": {
+            "count": 805,
+            "p50_us": 6911,
+            "p95_us": 16921,
+            "p99_us": 29352
+          },
+          "/svelte": {
+            "count": 804,
+            "p50_us": 14699,
+            "p95_us": 27133,
+            "p99_us": 37707
+          },
+          "/vue": {
+            "count": 806,
+            "p50_us": 14763,
+            "p95_us": 26556,
+            "p99_us": 32967
+          }
+        },
+        "rps": 642.6003986039699,
+        "seconds": 5.012446315,
+        "server_cpu_ms": 6500,
+        "client_cpu_ms": 490,
+        "peak_sample_kib": 373504,
+        "end": {
+          "rss": 332148,
+          "anon": 206868,
+          "pss": 329772,
+          "binary": 122976,
+          "peak": 373256
+        },
+        "cpu_pressure_us": 1074519
+      }
+    },
+    {
+      "key": [
+        4,
+        "ssr",
+        "jit",
+        "new"
+      ],
+      "result": {
+        "all": {
+          "count": 3390,
+          "p50_us": 10743,
+          "p95_us": 24032,
+          "p99_us": 33103
+        },
+        "routes": {
+          "/angular": {
+            "count": 847,
+            "p50_us": 9546,
+            "p95_us": 20874,
+            "p99_us": 29446
+          },
+          "/react": {
+            "count": 846,
+            "p50_us": 6769,
+            "p95_us": 16848,
+            "p99_us": 26824
+          },
+          "/svelte": {
+            "count": 850,
+            "p50_us": 14024,
+            "p95_us": 26368,
+            "p99_us": 38749
+          },
+          "/vue": {
+            "count": 847,
+            "p50_us": 13658,
+            "p95_us": 25713,
+            "p99_us": 40331
+          }
+        },
+        "rps": 676.9053249542118,
+        "seconds": 5.00808588,
+        "server_cpu_ms": 6340,
+        "client_cpu_ms": 510,
+        "peak_sample_kib": 370832,
+        "end": {
+          "rss": 373192,
+          "anon": 247708,
+          "pss": 370795,
+          "binary": 123160,
+          "peak": 373192
+        },
+        "cpu_pressure_us": 835328
+      }
+    },
+    {
+      "key": [
+        4,
+        "ssr",
+        "aot",
+        "old"
+      ],
+      "result": {
+        "all": {
+          "count": 5101,
+          "p50_us": 7039,
+          "p95_us": 16375,
+          "p99_us": 20311
+        },
+        "routes": {
+          "/angular": {
+            "count": 1276,
+            "p50_us": 7103,
+            "p95_us": 16682,
+            "p99_us": 20073
+          },
+          "/react": {
+            "count": 1277,
+            "p50_us": 4750,
+            "p95_us": 12583,
+            "p99_us": 16807
+          },
+          "/svelte": {
+            "count": 1272,
+            "p50_us": 8473,
+            "p95_us": 17407,
+            "p99_us": 21080
+          },
+          "/vue": {
+            "count": 1276,
+            "p50_us": 8355,
+            "p95_us": 16955,
+            "p99_us": 20978
+          }
+        },
+        "rps": 1019.7740020558389,
+        "seconds": 5.002088688,
+        "server_cpu_ms": 5070,
+        "client_cpu_ms": 680,
+        "peak_sample_kib": 120568,
+        "end": {
+          "rss": 120216,
+          "anon": 30232,
+          "pss": 117783,
+          "binary": 87536,
+          "peak": 120384
+        },
+        "cpu_pressure_us": 344464
+      }
+    },
+    {
+      "key": [
+        4,
+        "ssr",
+        "aot",
+        "new"
+      ],
+      "result": {
+        "all": {
+          "count": 5558,
+          "p50_us": 6501,
+          "p95_us": 14751,
+          "p99_us": 18707
+        },
+        "routes": {
+          "/angular": {
+            "count": 1388,
+            "p50_us": 6770,
+            "p95_us": 15355,
+            "p99_us": 19227
+          },
+          "/react": {
+            "count": 1391,
+            "p50_us": 4604,
+            "p95_us": 12509,
+            "p99_us": 16720
+          },
+          "/svelte": {
+            "count": 1390,
+            "p50_us": 7585,
+            "p95_us": 15308,
+            "p99_us": 18763
+          },
+          "/vue": {
+            "count": 1389,
+            "p50_us": 7258,
+            "p95_us": 15253,
+            "p99_us": 18959
+          }
+        },
+        "rps": 1110.2925157584482,
+        "seconds": 5.005888017,
+        "server_cpu_ms": 5080,
+        "client_cpu_ms": 710,
+        "peak_sample_kib": 122104,
+        "end": {
+          "rss": 122104,
+          "anon": 32308,
+          "pss": 119677,
+          "binary": 87376,
+          "peak": 122104
+        },
+        "cpu_pressure_us": 236371
+      }
+    },
+    {
+      "key": [
+        5,
+        "form-action-runtime",
+        "aot",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 7.363666666666667,
+        "wall_us": 7.367339466666668,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 1,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        5,
+        "form-action-runtime",
+        "jit",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 4.7361,
+        "wall_us": 4.6228227,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 1,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        5,
+        "asset-cache",
+        "aot",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 6.766583333333333,
+        "wall_us": 6.7722624499999995,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 1,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        5,
+        "asset-cache",
+        "jit",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 4.624116666666667,
+        "wall_us": 4.43520115,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 1,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        5,
+        "cache-tags",
+        "aot",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 7.10715,
+        "wall_us": 7.112029050000001,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 1,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        5,
+        "cache-tags",
+        "jit",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 4.63455,
+        "wall_us": 4.380376083333332,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 1,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        5,
+        "full",
+        "aot",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 8.374616666666666,
+        "wall_us": 8.389316366666668,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        5,
+        "full",
+        "aot",
+        "old"
+      ],
+      "result": {
+        "cpu_us": 5.687783333333333,
+        "wall_us": 5.688683266666668,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        5,
+        "full",
+        "jit",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 3.616416666666667,
+        "wall_us": 3.335861566666667,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        5,
+        "full",
+        "jit",
+        "old"
+      ],
+      "result": {
+        "cpu_us": 3.7233666666666667,
+        "wall_us": 3.426326983333333,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        5,
+        "api",
+        "aot",
+        "new"
+      ],
+      "result": {
+        "all": {
+          "count": 40700,
+          "p50_us": 550,
+          "p95_us": 885,
+          "p99_us": 1223
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 40700,
+            "p50_us": 550,
+            "p95_us": 885,
+            "p99_us": 1223
+          }
+        },
+        "rps": 13563.87259933702,
+        "seconds": 3.00061798,
+        "server_cpu_ms": 1850,
+        "client_cpu_ms": 1650,
+        "peak_sample_kib": 108228,
+        "end": {
+          "rss": 103792,
+          "anon": 19236,
+          "pss": 101367,
+          "binary": 82104,
+          "peak": 109580
+        },
+        "cpu_pressure_us": 192491
+      }
+    },
+    {
+      "key": [
+        5,
+        "api",
+        "aot",
+        "old"
+      ],
+      "result": {
+        "all": {
+          "count": 39401,
+          "p50_us": 565,
+          "p95_us": 908,
+          "p99_us": 1247
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 39401,
+            "p50_us": 565,
+            "p95_us": 908,
+            "p99_us": 1247
+          }
+        },
+        "rps": 13133.14989910672,
+        "seconds": 3.000118045,
+        "server_cpu_ms": 1770,
+        "client_cpu_ms": 1600,
+        "peak_sample_kib": 108152,
+        "end": {
+          "rss": 104040,
+          "anon": 19600,
+          "pss": 101631,
+          "binary": 82008,
+          "peak": 108840
+        },
+        "cpu_pressure_us": 196873
+      }
+    },
+    {
+      "key": [
+        5,
+        "api",
+        "jit",
+        "new"
+      ],
+      "result": {
+        "all": {
+          "count": 38058,
+          "p50_us": 587,
+          "p95_us": 926,
+          "p99_us": 1484
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 38058,
+            "p50_us": 587,
+            "p95_us": 926,
+            "p99_us": 1484
+          }
+        },
+        "rps": 12684.336449274679,
+        "seconds": 3.00039345,
+        "server_cpu_ms": 1770,
+        "client_cpu_ms": 1790,
+        "peak_sample_kib": 272364,
+        "end": {
+          "rss": 272380,
+          "anon": 148556,
+          "pss": 269998,
+          "binary": 121496,
+          "peak": 292636
+        },
+        "cpu_pressure_us": 265660
+      }
+    },
+    {
+      "key": [
+        5,
+        "api",
+        "jit",
+        "old"
+      ],
+      "result": {
+        "all": {
+          "count": 45561,
+          "p50_us": 486,
+          "p95_us": 806,
+          "p99_us": 1195
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 45561,
+            "p50_us": 486,
+            "p95_us": 806,
+            "p99_us": 1195
+          }
+        },
+        "rps": 15183.761809731377,
+        "seconds": 3.0006398,
+        "server_cpu_ms": 1690,
+        "client_cpu_ms": 1920,
+        "peak_sample_kib": 273528,
+        "end": {
+          "rss": 258236,
+          "anon": 134596,
+          "pss": 255881,
+          "binary": 121284,
+          "peak": 285940
+        },
+        "cpu_pressure_us": 299482
+      }
+    },
+    {
+      "key": [
+        5,
+        "off",
+        "aot",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 1.4395,
+        "wall_us": 1.4382731999999998,
+        "n": 60000,
+        "plugin": false,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        5,
+        "off",
+        "aot",
+        "old"
+      ],
+      "result": {
+        "cpu_us": 1.3969666666666667,
+        "wall_us": 1.3953852000000002,
+        "n": 60000,
+        "plugin": false,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        5,
+        "off",
+        "jit",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 1.8781166666666667,
+        "wall_us": 1.569528966666667,
+        "n": 60000,
+        "plugin": false,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        5,
+        "off",
+        "jit",
+        "old"
+      ],
+      "result": {
+        "cpu_us": 1.87785,
+        "wall_us": 1.6074889333333329,
+        "n": 60000,
+        "plugin": false,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        5,
+        "ssr",
+        "aot",
+        "new"
+      ],
+      "result": {
+        "all": {
+          "count": 5002,
+          "p50_us": 7090,
+          "p95_us": 17232,
+          "p99_us": 22042
+        },
+        "routes": {
+          "/angular": {
+            "count": 1252,
+            "p50_us": 6944,
+            "p95_us": 17288,
+            "p99_us": 22966
+          },
+          "/react": {
+            "count": 1252,
+            "p50_us": 4596,
+            "p95_us": 12839,
+            "p99_us": 18006
+          },
+          "/svelte": {
+            "count": 1248,
+            "p50_us": 8678,
+            "p95_us": 18216,
+            "p99_us": 22340
+          },
+          "/vue": {
+            "count": 1250,
+            "p50_us": 8306,
+            "p95_us": 17752,
+            "p99_us": 22683
+          }
+        },
+        "rps": 999.6002616139737,
+        "seconds": 5.004000291,
+        "server_cpu_ms": 5040,
+        "client_cpu_ms": 680,
+        "peak_sample_kib": 121048,
+        "end": {
+          "rss": 120976,
+          "anon": 30908,
+          "pss": 118571,
+          "binary": 87664,
+          "peak": 121036
+        },
+        "cpu_pressure_us": 319000
+      }
+    },
+    {
+      "key": [
+        5,
+        "ssr",
+        "aot",
+        "old"
+      ],
+      "result": {
+        "all": {
+          "count": 5028,
+          "p50_us": 7187,
+          "p95_us": 16853,
+          "p99_us": 20355
+        },
+        "routes": {
+          "/angular": {
+            "count": 1259,
+            "p50_us": 6805,
+            "p95_us": 17025,
+            "p99_us": 20935
+          },
+          "/react": {
+            "count": 1256,
+            "p50_us": 4539,
+            "p95_us": 12057,
+            "p99_us": 17056
+          },
+          "/svelte": {
+            "count": 1258,
+            "p50_us": 9005,
+            "p95_us": 17994,
+            "p99_us": 21776
+          },
+          "/vue": {
+            "count": 1255,
+            "p50_us": 8839,
+            "p95_us": 17122,
+            "p99_us": 20988
+          }
+        },
+        "rps": 1003.4031289207976,
+        "seconds": 5.010947101,
+        "server_cpu_ms": 5050,
+        "client_cpu_ms": 680,
+        "peak_sample_kib": 120468,
+        "end": {
+          "rss": 119736,
+          "anon": 29816,
+          "pss": 117283,
+          "binary": 87472,
+          "peak": 120244
+        },
+        "cpu_pressure_us": 386274
+      }
+    },
+    {
+      "key": [
+        5,
+        "ssr",
+        "jit",
+        "new"
+      ],
+      "result": {
+        "all": {
+          "count": 3681,
+          "p50_us": 9712,
+          "p95_us": 22636,
+          "p99_us": 32483
+        },
+        "routes": {
+          "/angular": {
+            "count": 921,
+            "p50_us": 8425,
+            "p95_us": 20226,
+            "p99_us": 27555
+          },
+          "/react": {
+            "count": 920,
+            "p50_us": 6081,
+            "p95_us": 15356,
+            "p99_us": 22417
+          },
+          "/svelte": {
+            "count": 921,
+            "p50_us": 12819,
+            "p95_us": 26358,
+            "p99_us": 33448
+          },
+          "/vue": {
+            "count": 919,
+            "p50_us": 12619,
+            "p95_us": 24963,
+            "p99_us": 38117
+          }
+        },
+        "rps": 735.1223123074265,
+        "seconds": 5.007329989,
+        "server_cpu_ms": 6500,
+        "client_cpu_ms": 550,
+        "peak_sample_kib": 379028,
+        "end": {
+          "rss": 374048,
+          "anon": 248524,
+          "pss": 371679,
+          "binary": 123216,
+          "peak": 378764
+        },
+        "cpu_pressure_us": 567406
+      }
+    },
+    {
+      "key": [
+        5,
+        "ssr",
+        "jit",
+        "old"
+      ],
+      "result": {
+        "all": {
+          "count": 5020,
+          "p50_us": 6974,
+          "p95_us": 17066,
+          "p99_us": 23013
+        },
+        "routes": {
+          "/angular": {
+            "count": 1256,
+            "p50_us": 6990,
+            "p95_us": 16334,
+            "p99_us": 22695
+          },
+          "/react": {
+            "count": 1255,
+            "p50_us": 5034,
+            "p95_us": 12865,
+            "p99_us": 17757
+          },
+          "/svelte": {
+            "count": 1254,
+            "p50_us": 8089,
+            "p95_us": 18725,
+            "p99_us": 24988
+          },
+          "/vue": {
+            "count": 1255,
+            "p50_us": 8312,
+            "p95_us": 17502,
+            "p99_us": 23583
+          }
+        },
+        "rps": 1002.6433601666341,
+        "seconds": 5.006765316,
+        "server_cpu_ms": 6600,
+        "client_cpu_ms": 700,
+        "peak_sample_kib": 390792,
+        "end": {
+          "rss": 346216,
+          "anon": 220752,
+          "pss": 343828,
+          "binary": 123056,
+          "peak": 390740
+        },
+        "cpu_pressure_us": 319256
+      }
+    },
+    {
+      "key": [
+        5,
+        "request-context",
+        "aot",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 5.191883333333333,
+        "wall_us": 5.192565016666667,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 1,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        5,
+        "request-context",
+        "jit",
+        "new"
+      ],
+      "result": {
+        "cpu_us": 4.105566666666666,
+        "wall_us": 3.947910733333335,
+        "n": 60000,
+        "plugin": true,
+        "omissions": 1,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    }
+  ]
+}

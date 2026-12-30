@@ -790,3 +790,97 @@ three request header variants matched status, content type and body.
 Neither fixture has a custom 404 page. Both returned the same 72-byte
 problem JSON with status 404. The framework integration tests cover
 the custom HTML and HTMX pages separately.
+
+## Linux CSRF protocol lookup and CRM dispatch
+
+[Candidate 8666f685](https://github.com/absolutejs/absolutejs/commit/8666f685fddd29f9d45cc4c175d8650d1d4a50f0)
+defers `isHttpsRequest` until the form hook actually has a new CSRF
+cookie to serialize. The [404 hook baseline](https://github.com/absolutejs/absolutejs/commit/e85f4c56c5a5c50267b9cbc67cd27364aaa57350)
+parsed the URL and checked forwarding headers on ordinary HTTP JSON
+responses. A regression test counted one URL read before and zero after.
+The same HTTPS and proxy rules still decide the Secure flag. The checks
+for embedded tokens and private cache headers remain independent of
+cookie issuance. All 29 focused unit tests and 10 integration tests
+passed, including browser submissions through a proxy.
+
+[Raw data](results/crm-protocol.json) and
+[reproduction steps](README.md#linux-csrf-protocol-lookup-and-crm-comparison).
+Local WSL2 Linux x64, patched Bun 1.5.0+absolute.1 and the same pinned CRM
+and Elysia versions as above. Both builds reported on-demand root rendering.
+Six rounds reverse process order on alternate rounds and rotate the cases.
+Each process runs only one workload. The CRM client uses eight persistent
+loopback connections, a 1.5 second warm-up, three seconds of measured API
+traffic or five seconds of measured mixed React, Vue, Svelte and Angular
+SSR traffic. The direct diagnostic warms up with 100,000 calls and measures
+60,000, validating each JSON response. It includes request construction
+and response consumption.
+
+Values show medians and the median paired percent change. Brackets give
+the full range of six paired changes. This is a 96.875% sign interval
+under independent continuous sampling. Host activity may correlate runs.
+CPU is process CPU per request. Memory is the process RSS high-water mark.
+
+### Revision comparison
+
+| Case | Mode | Metric | Before | After | Change [range] |
+|---|---|---|---:|---:|---:|
+| Direct | JIT | µs/call | 3.44 | 3.66 | +3.7% [-32.5, +18.0] |
+| Direct | AOT | µs/call | 5.98 | 5.47 | -3.6% [-34.6, +47.5] |
+| CRM API | JIT | req/s | 14,113 | 14,820 | +3.9% [-16.5, +27.5] |
+| CRM API | JIT | CPU µs | 41.70 | 39.36 | -3.5% [-28.6, +25.4] |
+| CRM API | JIT | p95 µs | 880 | 806 | -4.2% [-30.2, +15.2] |
+| CRM API | JIT | Peak MiB | 269.90 | 264.53 | +0.2% [-4.7, +2.3] |
+| CRM API | AOT | req/s | 13,409 | 14,614 | +1.8% [-29.8, +22.3] |
+| CRM API | AOT | CPU µs | 44.62 | 40.10 | -0.3% [-27.1, +61.2] |
+| CRM API | AOT | p95 µs | 896 | 825 | -0.8% [-18.0, +55.1] |
+| CRM API | AOT | Peak MiB | 106.61 | 106.88 | +0.5% [-0.7, +0.9] |
+| Plugin off | JIT | µs/call | 2.30 | 2.25 | +0.5% [-9.1, +22.6] |
+| Plugin off | AOT | µs/call | 2.16 | 1.86 | -3.8% [-33.0, +31.5] |
+| CRM SSR | JIT | req/s | 1,044 | 1,006 | +4.5% [-26.7, +5.9] |
+| CRM SSR | JIT | CPU µs | 1244.59 | 1298.10 | -1.9% [-7.3, +34.3] |
+| CRM SSR | JIT | p95 µs | 16,638 | 16,974 | -4.2% [-9.5, +32.6] |
+| CRM SSR | JIT | Peak MiB | 380.67 | 370.26 | -0.5% [-3.1, +0.6] |
+| CRM SSR | AOT | req/s | 1,217 | 1,161 | +1.7% [-13.4, +31.9] |
+| CRM SSR | AOT | CPU µs | 834.04 | 875.52 | -2.0% [-24.1, +16.1] |
+| CRM SSR | AOT | p95 µs | 13,870 | 14,247 | +3.5% [-20.1, +11.6] |
+| CRM SSR | AOT | Peak MiB | 117.69 | 117.87 | +0.5% [-1.6, +1.5] |
+
+### Remaining mode difference
+
+| Case | Metric | JIT | AOT | Change [range] |
+|---|---|---:|---:|---:|
+| Direct | µs/call | 3.66 | 5.47 | +44.5% [+15.6, +151.5] |
+| CRM API | req/s | 14,820 | 14,614 | +3.0% [-32.3, +14.3] |
+| CRM API | CPU µs | 39.36 | 40.10 | -6.1% [-20.2, +78.2] |
+| CRM API | p95 µs | 806 | 825 | -0.8% [-12.1, +59.5] |
+| CRM API | Peak MiB | 264.53 | 106.88 | -59.7% [-62.6, -58.5] |
+| Plugin off | µs/call | 2.25 | 1.86 | -14.5% [-37.3, +3.8] |
+| CRM SSR | req/s | 1,006 | 1,161 | +40.1% [-30.8, +64.0] |
+| CRM SSR | CPU µs | 1298.10 | 875.52 | -44.5% [-51.1, +15.8] |
+| CRM SSR | p95 µs | 16,974 | 14,247 | -25.4% [-38.6, +44.5] |
+| CRM SSR | Peak MiB | 370.26 | 117.87 | -68.3% [-69.5, -67.3] |
+| Omit request-context | µs/call | 3.62 | 5.14 | +32.7% [+21.7, +88.9] |
+| Omit form-action-runtime | µs/call | 3.02 | 6.50 | +82.6% [+59.4, +160.6] |
+| Omit asset-cache | µs/call | 3.93 | 5.99 | +52.0% [+43.1, +60.4] |
+| Omit cache-tags | µs/call | 3.78 | 6.78 | +54.8% [+35.5, +91.8] |
+
+Across 1,157,101 measured HTTP responses, every throughput comparison
+between revisions included reversals. The plugin-off AOT control varied
+from −33% to +31% between revisions despite bypassing the changed hook.
+The change eliminates redundant work but this run cannot establish a
+throughput or memory benefit from that change. Paired percentages can
+even differ in sign from changes between the two marginal medians.
+
+AOT took longer on the full direct-call path in all six candidate pairs.
+Omitting request context, form actions, asset caching or cache tags
+individually left that pattern intact. With the entire plugin off the
+range included parity. These probes change the generated handler as
+well as the work it performs. They cannot assign the difference to one
+hook or prove a compiler bug. A useful next control would preserve the
+generated hook count and async shape while substituting trivial bodies
+in a diagnostic fixture.
+
+The strongest difference between modes was peak RSS. Every candidate
+pair favored AOT for API and SSR memory. Throughput varied in both
+directions for both workloads. Repeat on a dedicated machine before
+changing defaults. This local run does not meet that gate.

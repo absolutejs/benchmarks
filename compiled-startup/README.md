@@ -492,3 +492,48 @@ The separate `api-trace.sh` probe reads the handler emitted at runtime
 by Elysia 2.0.0-rc.1. It inserts a diagnostic into a copy of the prebundle
 and prints which operations appear in the generated contacts route.
 Recheck the source anchors and operation names when upgrading Elysia.
+
+### Linux CSRF protocol lookup and CRM comparison
+
+Use the same Linux prerequisites as the 404 hook test, including the
+pinned patched Bun on PATH. Set `examples` and `receipts` to absolute
+paths. Verify the two signed local packages first. The harness checks
+their pinned archive hashes during installation. Use a fresh directory
+and keep the private binaries and compiler output local.
+
+```bash
+set -euo pipefail
+bench=$PWD
+work=$(mktemp -d)
+export TELEMETRY_OFF=1 ABSOLUTE_BUILD_WORKERS=2
+limits=(--user --scope -p MemoryHigh=3G -p MemoryMax=4G -p MemorySwapMax=1G)
+go build -o "$work/client" crm-load.go
+cd "$work"
+for revision in old new; do
+  mkdir "$revision"
+  (
+    cd "$revision"
+    ln -s ../client
+    git -C "$examples" archive be13ab9574ec20b685b433862b3e23967d026728 crm | tar x
+    args=("$receipts"/e85f4c56*/*.tgz hooks)
+    if [[ $revision == new ]]; then args=("$receipts"/8666f685*/*.tgz protocol); fi
+    for step in api-build api-controls api-dispatch; do
+      systemd-run "${limits[@]}" taskset -c 0,2,4,6 bash "$bench/$step.sh" "${args[@]}"
+      args=()
+    done
+  )
+done
+systemd-run "${limits[@]}" taskset -c 0,2,4,6 python3 -B "$bench/crm_protocol.py" . >measured.json
+cd "$bench"
+python3 -B -c 'import json,sys,crm_protocol as p; print(*p.summary(json.load(sys.stdin)),sep="\n")' <"$work/measured.json"
+python3 -B crm_protocol.py
+python3 -B -m unittest
+```
+
+The last two commands read committed evidence. In the output, `jit`
+and `aot` compare old to new within a mode. The `gap` rows compare
+JIT to AOT on the new revision. The columns after the metric give the
+two medians, paired median percentage change and sign interval endpoints.
+`wall`, `cpu` and `p95` are microseconds per request and `peak` is the
+process RSS high-water mark in MiB. The four omission cases use disposable
+direct-call diagnostics. Never disable the corresponding hooks for deployment.
