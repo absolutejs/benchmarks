@@ -853,3 +853,33 @@ for an unknown route. The status arrays follow this order starting with
 readiness. A final stylesheet request checks that embedded assets still
 work. The probe exits nonzero on any unexpected check. Keep the build
 directory and raw logs private.
+
+## Compiled observability
+
+Use the signed framework checkout and patched Linux x64 Bun identified
+in RESULTS.md. Install frozen dependencies and extract the verified
+package as described under compiled production diagnostics. From the
+checkout with the package self-link, run the following.
+
+```bash
+set -euo pipefail
+work=$(mktemp -d)
+bash "$bench/observe-build.sh" "$work/site"
+python3 -B "$bench/observe_probe.py" "$work/site" >"$work/checks.jsonl"
+```
+
+The fixture enables batched JSON access logs and adopts IDs from
+`x-edge-id`. The app registers a local in-memory tracer and an error
+reporter. The tracer uses the OpenTelemetry span interface and an
+independent application async context. No external collector is used.
+The first wave races ten HTTP requests through lazy startup, including
+two simultaneous React shell failures, two successful renders, one
+custom error and two invalid or absent proxy IDs. Later requests exercise
+a synchronous Suspense fallback and a delayed boundary failure. SIGTERM
+arrives during a slow handler, followed by a readiness check during grace.
+The probe compares each access record to the client response by request
+ID, path and status without assuming completion order. The default
+internal probe exclusion and the launcher-served stylesheet are checked
+separately. The shared launch uses the CLI with the digest saved at build
+time and the exact runtime. Keep the scratch directory private because
+the server logs include synthetic exception stacks.

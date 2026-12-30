@@ -1,0 +1,71 @@
+[
+  {
+    "mode": "jit",
+    "checks": {
+      "http": true,
+      "convention": true,
+      "private": true,
+      "proxy": true,
+      "minted": true,
+      "access": true,
+      "probes": true,
+      "custom": true,
+      "reports": true,
+      "spans": true,
+      "context": true,
+      "span_status": true,
+      "lazy": true,
+      "drain": true
+    },
+    "access_lines": 13,
+    "reports": 4,
+    "ended_spans": 12,
+    "exit": 143
+  },
+  {
+    "mode": "aot",
+    "checks": {
+      "http": true,
+      "convention": true,
+      "private": true,
+      "proxy": true,
+      "minted": true,
+      "access": true,
+      "probes": true,
+      "custom": true,
+      "reports": true,
+      "spans": true,
+      "context": true,
+      "span_status": true,
+      "lazy": true,
+      "drain": true
+    },
+    "access_lines": 13,
+    "reports": 4,
+    "ended_spans": 12,
+    "exit": 143
+  },
+  {
+    "mode": "shared",
+    "checks": {
+      "http": true,
+      "convention": true,
+      "private": true,
+      "proxy": true,
+      "minted": true,
+      "access": true,
+      "probes": true,
+      "custom": true,
+      "reports": true,
+      "spans": true,
+      "context": true,
+      "span_status": true,
+      "lazy": true,
+      "drain": true
+    },
+    "access_lines": 13,
+    "reports": 4,
+    "ended_spans": 12,
+    "exit": 143
+  }
+]

@@ -1307,3 +1307,51 @@ A diagnostic assertion in the first pass conflated absent files with
 blocked files. The full rerun checked those cases separately against
 the same artifacts. No compiler or framework change was needed for that
 distinction.
+
+## Linux compiled observability
+
+2026-12-30, Linux x64, Elysia 2.0.0-rc.13. Two independent builds of
+[5ee34a9e](https://github.com/absolutejs/absolutejs/commit/5ee34a9e61c97ecb97b0d1249ad19e3e0577cc6f)
+with Bun 1.4.2 produced identical framework archives. Verified signed
+package SHA-256
+`58e64a042bd6c24dc92a49c7bb87eb9afc452482a6e58eb6a73e01dc92356dfc`.
+Compiler and shared runtime were the Linux x64 1.5.0+absolute.1 candidate
+`3e2f17786366c9f8e5a77288d5d269693b71be5fec49e7da24d3e4deccc65436`.
+The observations below are supplemental to the package receipt.
+
+On the prior signed package at `4e7ab941`, the client received a 409
+Response and a 500 error page but the JSON access records showed 200
+for both. One failed React shell produced both a stream and a page
+report. Its page span ended with neither an exception nor an error
+status. This reproduced across all three formats with the initial
+fixture. The expanded fixture adds early and late Suspense failures
+and an explicit 503 override.
+
+The intermediate package fixed those three issues. It also revealed that
+the compiled fallback still logged an exception handled by the app.
+The final [launcher revision](https://github.com/absolutejs/absolutejs/commit/a7ebe6d8db4d77898900827e2602c343a752d202)
+exposes the live app to the fallback before dispatch. Two local builds
+matched and the signed package verified with SHA-256
+`344f2dd4e7c039eb0e99a92e7442dff4fe1bdb4710c64930933e7a76b1f33e53`.
+
+[Final observations](results/observability.json) for JIT, standalone
+AOT and verified shared AOT, per process:
+
+* All 13 batched JSON access records matched client status, severity,
+  request ID, method and path. This includes the final slow response
+  during SIGTERM. Two readiness probes and one embedded stylesheet were
+  outside the app access log.
+* A request accepting HTML received the custom 422 exactly once, without
+  a fallback exception log. Both failed React shells returned the
+  configured HTML error page with status 500.
+* Six page spans and six response spans ended in the correct async
+  context. The two failed shell spans each recorded one exception and
+  an error status. The two successful shells with boundary failures
+  each emitted one stream report. The two failed shells each emitted
+  one page report. All four reports carried the expected request ID.
+* The process started once, finished the active request, ran cleanup
+  without a request ID and exited 143. The separate default-handler
+  diagnostics and shutdown fixture passed all 12 cases again.
+
+This tests a local tracer implementing the span interface. Exporter
+delivery, sampling and collector backpressure remain unmeasured.
