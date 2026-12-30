@@ -1,0 +1,37 @@
+{
+  "crm-aot": [
+    "Bun v1.5.0+absolute.1 (9749a871a) Linux x64",
+    "Elapsed: 17767ms | User: 19323ms | Sys: 2280ms",
+    "RSS: 0.77 GB | Peak: 0.81 GB | Commit: 0.83 GB | Faults: 0 | Machine: 3.22 GB",
+    "panic: index 66263 in a list of 2",
+    "Stopped while compiling in Load."
+  ],
+  "stock": [
+    "Bun v1.5.0 (9749a871a) Linux x64",
+    "Elapsed: 14842ms | User: 16179ms | Sys: 2062ms",
+    "RSS: 0.75 GB | Peak: 0.84 GB | Commit: 0.84 GB | Faults: 0 | Machine: 3.22 GB",
+    "panic: index 66263 in a list of 2",
+    "Stopped while compiling in Load."
+  ],
+  "split": [
+    "Bun v1.5.0+absolute.1 (9749a871a) Linux x64",
+    "Elapsed: 9432ms | User: 11365ms | Sys: 1400ms",
+    "RSS: 0.80 GB | Peak: 0.80 GB | Commit: 0.84 GB | Faults: 1 | Machine: 3.22 GB",
+    "panic: index 66263 in a list of 2",
+    "Stopped while compiling in Load."
+  ],
+  "phases": [
+    "AOT phase times: front end | Load: freeze the library, paths across the projects | wall 0.589040 ms | cpu 1.000000 ms | resident 698 MB | peak 745 MB",
+    "Bun v1.5.0 (9749a871a) Linux x64",
+    "Elapsed: 14605ms | User: 15635ms | Sys: 1993ms",
+    "RSS: 0.73 GB | Peak: 0.78 GB | Commit: 0.82 GB | Faults: 36 | Machine: 3.22 GB",
+    "panic: index 66263 in a list of 2",
+    "Stopped while compiling in Load."
+  ],
+  "stock_sha256": "323303f7f3d43ff465f76d452a6a3a4a95c1493f76a4441b3f819f9a4e197f63",
+  "buffered_rejections": [
+    "AOT manifest SHA-256 mismatch",
+    "AOT runtime SHA-256 mismatch or invalid file",
+    "AOT program SHA-256 mismatch or invalid file"
+  ]
+}
