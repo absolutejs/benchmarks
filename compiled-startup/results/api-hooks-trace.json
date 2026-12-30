@@ -1,0 +1,18 @@
+{
+  "old": {
+    "c.query=": true,
+    "c.headers=": true,
+    "c.cookie=": true,
+    "queueMicrotask(": true,
+    "tee(": true,
+    "obs(": true
+  },
+  "new": {
+    "c.query=": false,
+    "c.headers=": false,
+    "c.cookie=": false,
+    "queueMicrotask(": false,
+    "tee(": false,
+    "obs(": false
+  }
+}

@@ -434,3 +434,61 @@ process. To reproduce the pilot, pass `--pilot` to `api-dispatch.sh` and
 repeat the Python run with a separate output file. That version warmed up
 for 3,000 calls and measured 12,000. The two runs have different executable
 hashes. Keep them separate when summarizing.
+
+### Comparing the 404 hook on Linux
+
+Use the same patched runtime, pinned CRM checkout and verified receipt
+directory as in the API isolation run above. The optional `hooks` argument
+selects the SHA-256 of the candidate tarball. Each build runs in a fresh
+directory. Keep the archives, generated source and binaries local.
+
+```bash
+set -euo pipefail
+bench=$PWD
+work=$(mktemp -d)
+export TELEMETRY_OFF=1 ABSOLUTE_BUILD_WORKERS=2
+limits=(--user --scope -p MemoryHigh=3G -p MemoryMax=4G -p MemorySwapMax=1G)
+go build -o "$work/client" crm-load.go
+cd "$work"
+for revision in old new; do
+  mkdir "$revision"
+  (
+    cd "$revision"
+    ln -s ../client
+    git -C "$examples" archive be13ab9574ec20b685b433862b3e23967d026728 crm | tar x
+    args=("$receipts"/b291a57f*/*.tgz)
+    if [[ $revision == new ]]; then args=("$receipts"/e85f4c56*/*.tgz hooks); fi
+    for step in api-build api-controls api-dispatch api-trace; do
+      systemd-run "${limits[@]}" taskset -c 0,2,4,6 bash "$bench/$step.sh" "${args[@]}"
+      args=()
+    done
+  )
+done
+systemd-run "${limits[@]}" taskset -c 0,2,4,6 python3 -B "$bench/api_missing.py" .
+systemd-run "${limits[@]}" taskset -c 0,2,4,6 python3 -B "$bench/api_hooks.py" . >measured.json
+cd "$bench"
+python3 -B -c 'import json,sys,api_hooks as h; print(*h.summarize(json.load(sys.stdin)),sep="\n")' <"$work/measured.json"
+python3 -B api_hooks.py
+python3 -B -m unittest
+```
+
+The last two commands use committed data. The columns in the summary are
+case, mode, metric, baseline median, candidate median, median paired
+percentage change and its sign interval. Times are in microseconds. Memory is in MiB. The peak is the process
+RSS high-water mark and anonymous memory is sampled at the end.
+The schedule alternates which revision runs first for each case and
+mode. The driver checks the dependency lock, binary hashes, response
+shape, plugin status and request counts.
+
+For compiler diagnostics only, run the following inside `old/controls`.
+The first command can produce tens of megabytes of private source excerpts.
+
+```bash
+bun build --compile --production --aot --explain=json dispatch.js --outfile ../explain >../explain.log 2>&1
+grep '^{"rank":' ../explain.log | jq -c 'select(.file | endswith("dispatch.js")) | [.rank,.line,.reason]'
+```
+
+The separate `api-trace.sh` probe reads the handler emitted at runtime
+by Elysia 2.0.0-rc.1. It inserts a diagnostic into a copy of the prebundle
+and prints which operations appear in the generated contacts route.
+Recheck the source anchors and operation names when upgrading Elysia.

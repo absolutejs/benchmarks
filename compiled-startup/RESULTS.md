@@ -704,3 +704,89 @@ hooks together, including their async transitions. They do not identify
 a specific Bun defect or justify removing functionality. Keep JIT as the
 default pending an optimization tested against the same controls and a
 repeat on a dedicated host.
+
+## Linux 404 hook and API dispatch
+
+The [candidate](https://github.com/absolutejs/absolutejs/commit/e85f4c56c5a5c50267b9cbc67cd27364aaa57350)
+moves the same `instanceof NotFound` guard into a global error hook that
+destructures `error` and `request`. Elysia 2.0.0-rc.1 wraps class-specific
+handlers in a function that forwards the entire context. That prevents
+it from inferring which fields the route actually needs.
+
+Bun's opt-in `--explain=json` flagged URL access and request-context
+lookups in the prebundle. Those compile-time diagnostics give no call
+counts. [Tracing](results/api-hooks-trace.json) Elysia's runtime generator on the successful contacts
+route revealed a separate cost. The original handler contained eager
+query, header and cookie assignments, an after-response microtask and
+stream handling branches. All six markers disappeared with the change.
+The trace checks generated code. It does not imply that a JSON response
+actually used a stream branch.
+
+The production regression test observed one header snapshot on the
+original request-only route and zero after the change. A second route
+still read the expected header, query value and cookie. All 34 focused
+tests passed. The CRM browser workflow passed on React, Vue, Svelte,
+Angular, HTML and HTMX across standalone JIT, standalone AOT and shared
+AOT (18 checks). The CRM root rendered on demand in both builds.
+
+### Paired measurements
+
+[Raw measurements](results/api-hooks.json) and
+[reproduction steps](README.md#comparing-the-404-hook-on-linux).
+Both revisions use the preceding pinned CRM source and Linux x64 Bun
+1.5.0+absolute.1. The package baseline is `b291a57f`. The lockfiles
+match outside the AbsoluteJS archive entries. Each row compares six
+pairs of fresh processes, alternating revision order within one mode.
+Direct calls use the same 100,000 warm-up and 60,000 measured calls as
+the previous isolation test. HTTP uses eight connections, a 1.5 second
+warm-up and a shorter two-second measurement. Compare within this run.
+
+Values are medians. Change is the median of paired percentage changes.
+The bracketed sign interval spans all six changes. With independent
+continuous pairs it covers the population median with probability
+96.875%. Shared host contention may correlate measurements.
+
+| Case | Mode | Metric | Before | After | Change [range] |
+|---|---|---|---:|---:|---:|
+| Direct | JIT | CPU µs/req | 3.72 | 3.42 | -8.7% [-18.9, -3.8] |
+| Direct | JIT | µs/call | 3.47 | 3.18 | -8.3% [-18.6, -3.6] |
+| Direct | AOT | CPU µs/req | 6.25 | 4.79 | -23.3% [-30.3, -18.5] |
+| Direct | AOT | µs/call | 6.27 | 4.79 | -23.3% [-31.7, -18.5] |
+| Plugin off | JIT | CPU µs/req | 1.84 | 1.93 | +4.4% [-3.4, +6.2] |
+| Plugin off | JIT | µs/call | 1.55 | 1.62 | +3.3% [-7.8, +7.6] |
+| Plugin off | AOT | CPU µs/req | 1.46 | 1.45 | -1.3% [-6.4, +2.8] |
+| Plugin off | AOT | µs/call | 1.46 | 1.45 | -1.3% [-6.4, +2.8] |
+| Minimal HTTP | JIT | req/s | 17,502 | 18,036 | +3.4% [-5.6, +10.6] |
+| Minimal HTTP | JIT | CPU µs/req | 29.63 | 27.72 | -3.7% [-9.6, +6.6] |
+| Minimal HTTP | JIT | p95 µs | 676 | 650 | -3.9% [-7.3, +6.7] |
+| Minimal HTTP | AOT | req/s | 15,431 | 17,135 | +9.3% [+4.0, +12.7] |
+| Minimal HTTP | AOT | CPU µs/req | 37.76 | 32.67 | -10.9% [-17.6, -4.1] |
+| Minimal HTTP | AOT | p95 µs | 811 | 728 | -8.3% [-13.0, -4.7] |
+| CRM HTTP | JIT | req/s | 16,791 | 17,435 | +2.6% [-2.3, +7.2] |
+| CRM HTTP | JIT | CPU µs/req | 33.82 | 31.94 | -4.5% [-6.7, -2.4] |
+| CRM HTTP | JIT | p95 µs | 725 | 690 | -3.1% [-8.8, +2.0] |
+| CRM HTTP | JIT | Peak RSS MiB | 264.56 | 267.20 | +0.4% [-7.0, +3.3] |
+| CRM HTTP | JIT | Final anon MiB | 124.54 | 123.88 | -0.9% [-4.3, +7.4] |
+| CRM HTTP | AOT | req/s | 15,051 | 16,173 | +6.1% [-6.4, +12.4] |
+| CRM HTTP | AOT | CPU µs/req | 37.83 | 35.26 | -8.7% [-18.0, +16.5] |
+| CRM HTTP | AOT | p95 µs | 829 | 756 | -8.1% [-12.1, +4.3] |
+| CRM HTTP | AOT | Peak RSS MiB | 108.06 | 106.91 | -1.2% [-1.6, -0.8] |
+| CRM HTTP | AOT | Final anon MiB | 22.44 | 19.30 | -14.2% [-19.1, +5.8] |
+
+All six direct pairs improved in both modes. The plugin-off control varied
+in both directions. Minimal AOT HTTP throughput improved in every pair.
+Across 1,597,265 measured HTTP responses, both CRM modes improved throughput
+in five of six pairs. CRM AOT peak RSS fell by about 1 MiB consistently.
+Final anonymous memory varied more widely. Peak RSS is the process high-water
+mark. The final anonymous sample includes allocations still awaiting collection.
+
+The new CRM AOT median of 16,173 requests/s still trails JIT at 17,435.
+The modes were paired by revision, so this cross-mode comparison is descriptive.
+Keep JIT as the default pending dedicated-host API and SSR validation.
+The remaining gap has no confirmed compiler cause.
+
+All 12 missing-route comparisons across the two apps, two modes and
+three request header variants matched status, content type and body.
+Neither fixture has a custom 404 page. Both returned the same 72-byte
+problem JSON with status 404. The framework integration tests cover
+the custom HTML and HTMX pages separately.
