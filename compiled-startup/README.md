@@ -779,3 +779,13 @@ The native fixture compares the worker PID with the server PID, calls a
 native library from a process, checks two Intl operations and rejects an
 attempt to enter the standalone worker without IPC. Retain the earlier
 compatibility instructions for reproducing the pre-fix failure.
+
+## Isolated ICU unit formatting regression
+
+Run `bash trim-icu.sh /absolute/path/to/bun` on Linux x64. The script
+creates a private directory, compiles a tiny host, writes the trusted
+plugin after compilation and runs four variants in separate processes.
+It requires no npm packages. The last case propagates exit 70 on Bun
+1.5.0. A future build passes if the last call succeeds or reports a
+catchable removed feature and all three controls pass. Check the printed
+diagnostic before attributing a failure to [Bun #51921](https://github.com/oven-sh/bun/issues/51921).

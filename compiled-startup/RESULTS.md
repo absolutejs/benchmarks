@@ -1209,3 +1209,24 @@ confirmation that Bun reported 21 removals. It used no worker allow list.
 This result covers the bundled worker fixture. The late disk plugin issue
 remains open and explicit trimming stays disabled by default. Windows and
 other targets were outside this Linux run.
+
+## ICU unit formatting in a late module
+
+The [two-file reproduction](trim-icu.sh) for [Bun #51921](https://github.com/oven-sh/bun/issues/51921)
+ran on 2026-12-30 with Linux x64 under WSL2. Stock Bun 1.5.0
+(`323303f7`) and the trimmable patched build (`3e2f1778`) gave the same
+results. Each host permits loading a trusted local module from disk.
+Neither build uses locale filtering.
+
+| Host build | Plugin outcome | Exit |
+|---|---|---:|
+| AOT with PluralRules, default settings for trimming | 42 m | 0 |
+| Trimmed AOT without PluralRules | Caught ERR_FEATURE_REMOVED | 0 |
+| Trimmed AOT with PluralRules and intl retained | 42 m | 0 |
+| Trimmed AOT with PluralRules | Missing icudt79l/units.res, diagnostic 12 | 70 |
+
+Bun attributes retention of number formatting to PluralRules while
+removing unit support. The late module reaches ICU and the process exits
+before its catch block runs. Stock also exited 70 without the explanation
+flag. The test uses no framework code. This result concerns a disk-enabled
+host with explicit trimming. Ordinary AbsoluteJS builds leave both off.
