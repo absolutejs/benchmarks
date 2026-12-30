@@ -1,0 +1,216 @@
+{
+  "integration": {
+    "hmr/frameworks/react-hmr": {
+      "pass": 7,
+      "fail": 0
+    },
+    "hmr/frameworks/vue-hmr": {
+      "pass": 6,
+      "fail": 0
+    },
+    "hmr/frameworks/svelte-hmr": {
+      "pass": 5,
+      "fail": 0
+    },
+    "hmr/frameworks/angular-hmr": {
+      "pass": 4,
+      "fail": 0
+    },
+    "hmr/frameworks/html-hmr": {
+      "pass": 4,
+      "fail": 0
+    },
+    "hmr/frameworks/htmx-hmr": {
+      "pass": 3,
+      "fail": 0
+    },
+    "hmr/multiframework/simultaneous-change": {
+      "pass": 3,
+      "fail": 0
+    },
+    "hmr/lifecycle/island-hmr-browser": {
+      "pass": 5,
+      "fail": 0
+    },
+    "ssr/pages": {
+      "pass": 31,
+      "fail": 0
+    },
+    "ssr/island-navigation-matrix-browser": {
+      "pass": 2,
+      "fail": 0
+    },
+    "ssr/static-page-island-navigation-browser": {
+      "pass": 2,
+      "fail": 0
+    },
+    "ssr/angular-event-replay-browser": {
+      "pass": 2,
+      "fail": 0
+    },
+    "ssr/angular-localize-browser": {
+      "pass": 2,
+      "fail": 0
+    },
+    "build/cross-framework-navigation-browser": {
+      "pass": 8,
+      "fail": 0
+    },
+    "build/svelte-vue-navigation-browser": {
+      "pass": 3,
+      "fail": 0
+    },
+    "build/static-page-navigation-browser": {
+      "pass": 2,
+      "fail": 0
+    },
+    "build/svelte-await-slot-hydration-browser": {
+      "pass": 2,
+      "fail": 0
+    },
+    "build/vue-routed-page-ssr-browser": {
+      "pass": 7,
+      "fail": 0
+    },
+    "compile": {
+      "pass": 15,
+      "fail": 0
+    }
+  },
+  "offline": [
+    [
+      "react",
+      "site"
+    ],
+    [
+      "react",
+      "site.aot"
+    ],
+    [
+      "vue",
+      "site"
+    ],
+    [
+      "vue",
+      "site.aot"
+    ],
+    [
+      "svelte",
+      "site"
+    ],
+    [
+      "svelte",
+      "site.aot"
+    ],
+    [
+      "angular",
+      "site"
+    ],
+    [
+      "angular",
+      "site.aot"
+    ]
+  ],
+  "pages": {
+    "before": {
+      "jit": {
+        "browser": {
+          "react": "timeout",
+          "vue": "timeout",
+          "svelte": "effect_orphan",
+          "angular": "passed",
+          "html": "passed",
+          "htmx": "passed"
+        },
+        "invalid_fetch": true,
+        "server_exit": false
+      },
+      "aot": {
+        "browser": {
+          "react": "timeout",
+          "vue": "timeout",
+          "svelte": "effect_orphan",
+          "angular": "passed",
+          "html": "passed",
+          "htmx": "passed"
+        },
+        "invalid_fetch": true,
+        "server_exit": false
+      },
+      "shared": {
+        "browser": {
+          "react": "timeout",
+          "vue": "timeout",
+          "svelte": "effect_orphan",
+          "angular": "passed",
+          "html": "passed",
+          "htmx": "passed"
+        },
+        "invalid_fetch": true,
+        "server_exit": false
+      },
+      "start": {
+        "browser": {
+          "react": "timeout",
+          "vue": "passed",
+          "svelte": "timeout",
+          "html": "passed",
+          "htmx": "passed",
+          "angular": "timeout"
+        },
+        "invalid_fetch": true,
+        "server_exit": true
+      }
+    },
+    "after": {
+      "jit": {
+        "browser": {
+          "react": "timeout",
+          "vue": "timeout",
+          "svelte": "effect_orphan",
+          "angular": "passed",
+          "html": "passed",
+          "htmx": "passed"
+        },
+        "invalid_fetch": true,
+        "server_exit": false
+      },
+      "aot": {
+        "browser": {
+          "react": "timeout",
+          "vue": "timeout",
+          "svelte": "effect_orphan",
+          "angular": "passed",
+          "html": "passed",
+          "htmx": "passed"
+        },
+        "invalid_fetch": true,
+        "server_exit": false
+      },
+      "shared": {
+        "browser": {
+          "react": "timeout",
+          "vue": "timeout",
+          "svelte": "effect_orphan",
+          "angular": "passed",
+          "html": "passed",
+          "htmx": "passed"
+        },
+        "invalid_fetch": true,
+        "server_exit": false
+      },
+      "start": {
+        "browser": {
+          "react": "timeout",
+          "vue": "passed",
+          "svelte": "timeout",
+          "html": "passed",
+          "htmx": "passed",
+          "angular": "timeout"
+        },
+        "invalid_fetch": true,
+        "server_exit": true
+      }
+    }
+  }
+}

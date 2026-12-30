@@ -21,7 +21,7 @@ DEBUG_FILES = {"debug/" + name for name in (
     "src/index.js", "src/node.js")}
 
 
-def inventory(root, build, *, baseline=False):
+def inventory(root, build, *, baseline=False, crm_baseline=False):
     files = tree(root)
     expected = tree(build/"node_modules")
     deps = {name.removeprefix("node_modules/"): p for name, p in files.items()
@@ -36,7 +36,11 @@ def inventory(root, build, *, baseline=False):
         original = digest(expected[name])
         source.update(name.encode() + b"\0" + bytes.fromhex(original))
         if actual != original:
-            if not (baseline and name in DEBUG_FILES and actual == DEBUG_STUB):
+            legacy = crm_baseline and name in {
+                "react-dom/cjs/react-dom-server-legacy.browser.development.js",
+                "react-dom/cjs/react-dom-server-legacy.browser.production.js",
+            } and actual == hashlib.sha256(b"[object Object]").hexdigest()
+            if not (baseline and ((name in DEBUG_FILES and actual == DEBUG_STUB) or legacy)):
                 raise ValueError(f"dependency bytes differ: {name}")
             mismatches.append(dict(path=name, expected_bytes=expected[name].stat().st_size,
                                    actual_bytes=deps[name].stat().st_size, sha256=actual))

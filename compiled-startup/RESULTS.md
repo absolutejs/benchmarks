@@ -197,3 +197,61 @@ The npm package now ships the extra production entry and its source map alongsid
 Median within-round changes were −133.5 ms fresh and −2.8 ms on restart. Fresh launch improved on this fixture. Restart timing is inconclusive and restart peak RSS increased slightly. The same two binaries were reused, with normal filesystem caching. No AOT timing, Windows or larger-site improvement is inferred. See [reproduction instructions](README.md#production-server-entry).
 
 The signed candidate passed the Docker browser checks in JIT, standalone AOT and direct shared AOT. A separate absolute start build served the mixed route without either Angular build label. The packaged Angular server handler rendered a raw TypeScript page with interpolation under Bun 1.4.4 and 1.5.0+absolute.1. Both raw-page runs logged that the optional Domino adapter patch was skipped.
+
+## Six-framework production matrix and CRM comparison
+
+The Linux x64 WSL2 run used Bun 1.5.0+absolute.1 with two CPUs. Both framework package signatures and exact source revisions were verified before testing. The [candidate](https://github.com/absolutejs/absolutejs/commit/21ad466c30d82790c6130ab4a4f833ecd35d3d31) passed 113 tests across 19 integration suites. These include six framework hot reload suites, simultaneous edits, island updates, server rendering, browser navigation, localization, hydration and 15 executable tests. The latter include source removal, copied apps, old Vue tabs across four releases, dependency pressure and Docker isolation. No Ember suite was selected.
+
+React, Vue, Svelte and Angular also passed standalone and direct shared AOT checks in offline containers. Each served a dynamic page, an API response and nonempty script assets. HTML and HTMX are exercised in the six-page CRM application. See the [matrix record](results/production-matrix.json) and [reproduction steps](README.md#six-framework-production-matrix-and-crm-comparison).
+
+### Larger application
+
+The [paired comparison](results/crm-production.json) holds the [corrected in-memory CRM example](https://github.com/absolutejs/examples/commit/859677f56bd6f1636516c5aa550e720e3df08a07) and application dependencies fixed. The [baseline](https://github.com/absolutejs/absolutejs/commit/a76df54d27a64f06efdc1badfd66a6ca8d815a77) already contains the Bun worker workaround and separate AOT asset paths. Subsequent changes include static route filtering, dependency blocks, atomic extraction, Angular compiler memory management and the production entry. These measurements cover the combined changes. Earlier CRM profiles used another application revision and are excluded here.
+
+Each revision had one clean build per compiler. AOT produced both artifacts together. Peak RSS is the maximum reported by GNU time for the build, excluding any sum across concurrent processes.
+
+| Build | Baseline time | Candidate time | Baseline peak RSS | Candidate peak RSS |
+|---|---:|---:|---:|---:|
+| JIT | 48.78 s | 29.95 s | 1,146 MiB | 765 MiB |
+| AOT pair | 136.77 s | 90.74 s | 1,221 MiB | 1,089 MiB |
+
+| Output | Baseline MiB | Candidate MiB | Reduction |
+|---|---:|---:|---:|
+| JIT standalone | 314.0 | 217.9 | 30.6% |
+| AOT standalone | 250.7 | 232.4 | 7.3% |
+| Shared AOT program | 99.1 | 80.8 | 18.5% |
+| JIT server.js | 27.8 | 17.8 | 36.0% |
+
+The JIT extraction audit found 28,356 candidate dependency files, all byte-identical to their build sources. Of 30,126 baseline files, seven debug files contained a stub and both React DOM legacy browser server files contained the literal `[object Object]`. The audit records only those exact baseline substitutions and fails on any candidate mismatch. The two Angular compiler markers in the baseline server bundle disappeared in the candidate.
+
+### First successful contacts response
+
+Four paired rounds measured process creation through the first valid empty contacts response. Each cell shows baseline → candidate medians. RSS and peak RSS come from Linux process status 200 ms after that response. Shared AOT excludes launcher verification. Each fresh run used an empty home with ordinary OS file caching.
+
+| Mode | Response ms | RSS MiB | Peak MiB | Candidate faster |
+|---|---:|---:|---:|---:|
+| Fresh JIT | 3806.6 → 1887.1 | 421.1 → 244.9 | 439.6 → 251.0 | 4/4 |
+| Restart JIT | 1433.8 → 427.7 | 228.7 → 171.2 | 271.5 → 185.4 | 4/4 |
+| Standalone AOT | 103.4 → 108.7 | 106.4 → 101.5 | 107.4 → 103.0 | 1/4 |
+| Direct shared AOT | 101.5 → 94.8 | 102.1 → 100.2 | 103.0 → 101.2 | 3/4 |
+
+The JIT improvement held in every pair. Standalone AOT was slower in three pairs, with a median paired increase of 10.1 ms. Four samples per cell are too few to establish a sustained AOT regression or improvement. Browser workflows ran separately. The API timings alone cannot establish application compatibility.
+
+### CRM browser release blockers
+
+Both revisions yielded the same browser outcomes. Each cell covers server HTML, CSS, client initialization, a lead POST and a visible contact without reloading. The first failed assertion stops that page's check. Angular's browser success in compiled modes coexists with a server error.
+
+| Page | absolute start | JIT | Standalone AOT | Direct shared AOT |
+|---|---|---|---|---|
+| React | CSS timeout | CSS timeout | CSS timeout | CSS timeout |
+| Vue | Pass | Contact missing | Contact missing | Contact missing |
+| Svelte | CSS timeout | CSS missing, effect_orphan | CSS missing, effect_orphan | CSS missing, effect_orphan |
+| Angular | Server exited | Browser pass, SSR error | Browser pass, SSR error | Browser pass, SSR error |
+| HTML | Pass | Pass | Pass | Pass |
+| HTMX | Pass | Pass | Pass | Pass |
+
+**Compiled Vue and Svelte**. Both builds produced the same asset graph ID. Generated indexes under `.absolutejs/generated` reference unversioned vendors, while the page chunks use graph-prefixed imports. The [graph filter](https://github.com/absolutejs/absolutejs/blob/21ad466c30d82790c6130ab4a4f833ecd35d3d31/src/build/compiledClientGraph.ts) skips dot directories. In a shared AOT browser trace the Vue form sent empty values despite filled inputs. Svelte raised `effect_orphan`. Rewriting only those two indexes' vendor imports to the matching graph URLs in Playwright restored both submissions and rendered contacts. That probe skipped CSS and did not change the binaries. A production fix should keep generated client entries and chunks on one runtime URL while continuing to exclude private and server files.
+
+**Separate page issues**. The Svelte example receives a CSS path but its component never emits a stylesheet link. On the shared candidate React returned the link in HTML, reported hydration error #418 and removed the link. The form worked when checked separately. Angular invokes a relative fetch in ngOnInit during SSR. The compiled server logged an unhandled rejection and continued. The start server exited with code 1. Running Angular last isolated that failure from HTML and HTMX.
+
+Keep the default change on hold until the real browser cases and server logs are clean. The isolated framework checks exercise a smaller application and do not cover this failure pattern.

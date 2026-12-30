@@ -145,3 +145,52 @@ PATH="$HOME/.bvm/versions/1.4.4:$PATH" bash "$bench/runtime-pages.sh"
 The framework checkout supplies the self-link and manifest. For each revision the script extracts only its pinned dist from the package. The older CLI does not request the new condition. The builds use the same site path, dependencies and fixture inputs. Each pair launches both executables in alternating order. Every fresh launch has its own empty temporary home. The restart immediately reuses that home. The first complete response must include all four framework counters. The final round compares every extracted dependency with its own build tree.
 
 The server byte count includes the inline source map. Angular call sites are counted in the JavaScript text by their diagnostic labels. The packaging checks separately compare named exports and scan all three production entry points. The browser and raw-page tests exercise behavior. See the [measurement results](RESULTS.md#production-server-entry).
+
+## Six-framework production matrix and CRM comparison
+
+Run in a disposable Linux x64 environment with Docker, Node, Playwright Chromium, GNU time, Python 3.11+ and local Bun 1.5.0+absolute.1 on PATH. Use verified local framework packages from a76df54d and 21ad466c. The latter includes the production entry. The fixed [CRM example](https://github.com/absolutejs/examples/commit/859677f56bd6f1636516c5aa550e720e3df08a07) uses a stub CRM adapter and local memory. The measured runs used CPUs 0 and 2, a 3 GiB memory pressure threshold and a 4 GiB scope limit. Run the suites and builds sequentially. Use a fresh output directory for each run.
+
+```bash
+# Start in compiled-startup. Set framework and examples to local Git repositories.
+set -euo pipefail
+bench=$PWD
+receipts="$HOME/abs/absolutejs/.git/local-receipts"
+candidate=21ad466c30d82790c6130ab4a4f833ecd35d3d31
+baseline=a76df54d27a64f06efdc1badfd66a6ca8d815a77
+work=$(mktemp -d)
+cd "$work"
+export TELEMETRY_OFF=1 ABSOLUTE_BUILD_WORKERS=2
+mkdir app
+git -C "$framework" archive "$candidate" | tar x -C app
+git -C "$examples" archive 859677f56bd6f1636516c5aa550e720e3df08a07 crm | tar x
+(
+    cd app
+    ~/.bvm/versions/1.4.4/bun install --frozen-lockfile --ignore-scripts
+    ln -sfn ../.. node_modules/@absolutejs/absolute
+    tar xzf "$receipts/$candidate/"*.tgz --strip-components=1 package/dist
+    sed 's@root/src/cli/index.ts@root/dist/cli/index.js@' scripts/testAotFrameworks.sh >../aot.sh
+    taskset -c 0,2 bash ../aot.sh >../aot.log 2>&1
+    taskset -c 0,2 bash "$bench/framework-suites.sh" ../runs
+)
+(cd crm && bun add --ignore-scripts "$receipts/$baseline/"*.tgz elysia@2.0.0-rc.1)
+taskset -c 0,2 bash "$bench/crm-pair.sh" "$receipts"
+taskset -c 0,2 python3 -B "$bench/crm_launch.py" . >crm-production.json
+# Save the complete matrix even if individual browser checks fail.
+status=0
+for version in before after; do
+    log=browser.log
+    if [[ "$version" == before ]]; then log=baseline.log; fi
+    taskset -c 0,2 python3 -B "$bench/crm_browser.py" "$version" app >"$log" 2>&1 || status=1
+    taskset -c 0,2 bash "$bench/crm-start.sh" "$version" >"$version-start.log" 2>&1 || status=1
+done
+python3 -B "$bench/matrix_report.py" . >production-matrix.json
+test "$status" = 0
+```
+
+The framework integration suites use the candidate source and self-linked dist. The development tests launch the source bootstrap. The isolated AOT script invokes the packaged CLI. CRM uses one dependency installation with the same Elysia pin as the prior CRM benchmarks. Only the installed AbsoluteJS package is replaced between versions. Each compile starts at the same path with a clean copy of the app and matching input checksums. The local dependency path appears in the temporary lockfile. Keep the lockfile, raw logs and binaries private.
+
+The timing harness alternates revision order, rotates the starting mode and validates the empty contacts API response. Fresh runs use a new home, with ordinary filesystem caching. JIT restarts reuse the extraction directory. Shared runs invoke Bun directly without launcher verification. The browser checks use synthetic example.test addresses and fresh in-memory servers. They check for a server-rendered form, the CRM stylesheet, a successful lead submission and a rendered contact without a document reload.
+
+The browser commands exit unsuccessfully on a broken workflow. The report keeps these failures in the historical record, and the unit tests check completeness and consistency of that record. The start checks exercise Angular last so an SSR process exit cannot mask HTML and HTMX.
+
+For a separate diagnosis run `python3 -B "$bench/crm_browser.py" after app --vendor-probe` from the same work directory. Playwright rewrites only the generated Vue and Svelte index imports of their vendor runtimes to the matching compiled graph URL. It verifies that at least one replacement happened per framework and exercises the lead workflow without requiring CSS. This experiment leaves the executable unchanged and is excluded from the compatibility counts.
