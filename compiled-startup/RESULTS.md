@@ -168,3 +168,32 @@ Six fresh mixed-site JIT builds used the two unmodified packages on Linux x64 WS
 Median peak RSS fell by 215.3 MiB (23.5%). One baseline sample used slightly less memory than the lowest candidate. The small sample supports lower, more consistent peaks on this site. The 0.09 s median time increase is small relative to run-to-run variation. These numbers cover clean builds on this host. Larger applications, warm caches and Windows remain unmeasured.
 
 A separate comparison of the first baseline and candidate build directories showed differences in the diagnostic trace, generated island signing key and server bundle. The candidate server bundle contains two copies of the Angular AOT compilation call site. Investigate which imports bring the build code into the runtime and whether it is needed before changing bundle contents. A textual match alone does not show that the compiler runs when serving requests.
+
+## Production server entry
+
+The [previous package](https://github.com/absolutejs/absolutejs/commit/452ed0e6dced2c23134f3ed115f133b1c843d6c3) already contained flattened modules when the CLI bundled a user server. The source-path filters could no longer intercept them. Two imports brought in the Angular AOT compilation path.
+
+- The package root retained development startup, module serving and file watching. These lead to the rebuild pipeline, including Angular compilation and vendor bundling.
+- The Angular page handler imported the whole compiler namespace to render a raw TypeScript page. It needs the JIT compiler for that fallback.
+
+[The production package entry](https://github.com/absolutejs/absolutejs/compare/452ed0e6dced2c23134f3ed115f133b1c843d6c3...21ad466c30d82790c6130ab4a4f833ecd35d3d31) resolves the development guards while packaging the framework. The CLI requests this entry for server bundling with the absolute-production condition. Default imports keep runtime environment checks. Angular handlers import a JIT-only re-export and are built separately from the public build API. Building the handlers alongside that API retained the AOT implementation even with the narrower import.
+
+[Six paired rounds](results/runtime-entry.json) used signed local packages on Linux x64 WSL2, two CPUs and Bun 1.5.0+absolute.1. Both builds used the same 17 fixture inputs. The Angular vendor trees matched byte for byte. Both JIT extraction inventories matched the same 9,715 original dependency files. Client asset identifiers changed, so the complete output trees differ. No binary was uploaded.
+
+| Artifact | Previous bytes | Candidate bytes | Change |
+| --- | ---: | ---: | ---: |
+| Server before final inline map | 7,520,859 | 5,244,130 | −30.3% |
+| Server including map | 27,547,035 | 20,001,730 | −27.4% |
+| Linux JIT executable | 208,501,104 | 206,342,512 | −1.0% |
+| Compressed npm package | 15,615,978 | 16,574,594 | +6.1% |
+
+The npm package now ships the extra production entry and its source map alongside the development-capable entry. All 24 launches returned the four expected server-rendered counters. The table gives medians per version. RSS is sampled 200 ms after the first complete response along with the process high-water mark up to that point.
+
+| JIT launch | First response (ms) | RSS (MiB) | Peak RSS (MiB) | Candidate faster |
+| --- | ---: | ---: | ---: | ---: |
+| Empty extraction directory | 1,184.8 → 1,013.3 | 249.2 → 237.8 | 275.6 → 261.3 | 5/6 |
+| Reused directory | 544.9 → 518.9 | 197.0 → 185.8 | 211.2 → 213.4 | 3/6 |
+
+Median within-round changes were −133.5 ms fresh and −2.8 ms on restart. Fresh launch improved on this fixture. Restart timing is inconclusive and restart peak RSS increased slightly. The same two binaries were reused, with normal filesystem caching. No AOT timing, Windows or larger-site improvement is inferred. See [reproduction instructions](README.md#production-server-entry).
+
+The signed candidate passed the Docker browser checks in JIT, standalone AOT and direct shared AOT. A separate absolute start build served the mixed route without either Angular build label. The packaged Angular server handler rendered a raw TypeScript page with interpolation under Bun 1.4.4 and 1.5.0+absolute.1. Both raw-page runs logged that the optional Domino adapter patch was skipped.

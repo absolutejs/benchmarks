@@ -128,3 +128,20 @@ python3 -B "$bench/angular_memory.py" "$work" >"$work/angular-memory.json"
 The first eight builds use edited copies of the baseline package for diagnosis. Their signatures cover the original package only. The probe records JavaScriptCore heap size and process memory just before bundling, after the optional collection, and after both bundles finish. The variants use normal parallel scheduling (`base`), collection before vendor bundling (`gc`), sequential bundling (`serial`), both (`gcserial`), or parallel bundling with collection before each cold Angular compile and before bundling (`doublegc`). Numeric suffixes distinguish runs.
 
 The final six builds use untouched packages with built-in diagnostics enabled. The exporter checks the application inputs and hashes every path and file under angular/vendor, including server output. GNU time records wall time and maximum RSS for the CLI. Each trace step gives resident memory at that instant and the compiler process high-water mark so far. The CLI uses --jit for these measurements. Angular still runs its own AOT compiler for production pages and islands. The browser suite then covers JIT, standalone AOT and direct shared AOT.
+
+## Production server entry
+
+Use a fresh, self-linked framework checkout at 21ad466c on Linux x64. Install dependencies with the frozen lockfile and no install scripts. Keep dist absent. The test needs Docker, Playwright Chromium, Node, and the trusted local patched Bun 1.5 runtime on PATH. Verify the two local framework archive signatures before using them. Start from compiled-startup.
+
+```bash
+bench=$PWD
+work=$(mktemp -d)
+cd "$framework"
+taskset -c 0,2 bash "$bench/runtime-build.sh" "$work" "$HOME/abs/absolutejs/.git/local-receipts"
+# Also run the raw-page check under the supported legacy runtime.
+PATH="$HOME/.bvm/versions/1.4.4:$PATH" bash "$bench/runtime-pages.sh"
+```
+
+The framework checkout supplies the self-link and manifest. For each revision the script extracts only its pinned dist from the package. The older CLI does not request the new condition. The builds use the same site path, dependencies and fixture inputs. Each pair launches both executables in alternating order. Every fresh launch has its own empty temporary home. The restart immediately reuses that home. The first complete response must include all four framework counters. The final round compares every extracted dependency with its own build tree.
+
+The server byte count includes the inline source map. Angular call sites are counted in the JavaScript text by their diagnostic labels. The packaging checks separately compare named exports and scan all three production entry points. The browser and raw-page tests exercise behavior. See the [measurement results](RESULTS.md#production-server-entry).
