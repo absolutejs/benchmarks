@@ -789,3 +789,35 @@ It requires no npm packages. The last case propagates exit 70 on Bun
 1.5.0. A future build passes if the last call succeeds or reports a
 catchable removed feature and all three controls pass. Check the printed
 diagnostic before attributing a failure to [Bun #51921](https://github.com/oven-sh/bun/issues/51921).
+
+## Compiled production diagnostics and shutdown
+
+Use the Linux x64 runtime and package digests in RESULTS.md. In a clean
+checkout of the indicated AbsoluteJS commit, install the frozen dependencies
+and extract the verified local package. The fixture imports the framework
+through its self-link. Keep the output private, including compiler logs.
+
+```bash
+set -euo pipefail
+# Set bench to this compiled-startup directory and archive to the verified tarball.
+bun install --frozen-lockfile
+tar xzf "$archive" --strip-components=1 package/dist
+mkdir -p node_modules/@absolutejs
+test -e node_modules/@absolutejs/absolute || ln -s ../.. node_modules/@absolutejs/absolute
+test "$(realpath node_modules/@absolutejs/absolute)" = "$PWD"
+work=$(mktemp -d)
+bash "$bench/debug-build.sh" "$work/fixture"
+python3 -B "$bench/debug_probe.py" "$work/fixture" >"$work/results.jsonl"
+for mode in default jit; do
+    bash "$bench/route-native.sh" "$archive" "$mode"
+done
+```
+
+For the six-page CRM use the previous pinned example and browser commands
+with `production-debug` as the second argument to `api-build.sh`.
+The diagnostic probe launches each output in a fresh directory. The shared
+program uses a trusted local runtime directly. Only the child receives
+signals, after the request handler logs its start. Normal SIGTERM has a
+350 ms readiness window. SIGINT skips the window. The long handler exceeds
+the two-second drain budget, or receives a second SIGTERM during grace.
+The JSON lines contain check outcomes. Keep raw stacks and artifacts local.

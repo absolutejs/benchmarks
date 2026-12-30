@@ -1230,3 +1230,37 @@ removing unit support. The late module reaches ICU and the process exits
 before its catch block runs. Stock also exited 70 without the explanation
 flag. The test uses no framework code. This result concerns a disk-enabled
 host with explicit trimming. Ordinary AbsoluteJS builds leave both off.
+
+## Compiled production diagnostics and shutdown, 2026-12-30
+
+Linux x64, Elysia 2.0.0-rc.13. The signed local framework package at
+[c91096a8](https://github.com/absolutejs/absolutejs/commit/c91096a8e5c5076974b3251e3cb76b598b8454f8)
+was rebuilt twice with Bun 1.4.2. Both archives matched SHA-256
+`7a4af891cf3715dd8c5cffc6afd5f8f1158c237aaa8fe99391c3242739df21a0`.
+The compiler and shared runtime were the Linux trimmable candidate
+1.5.0+absolute.1, SHA-256
+`3e2f17786366c9f8e5a77288d5d269693b71be5fec49e7da24d3e4deccc65436`.
+The signed receipt binds the framework package. The following runtime
+checks are separate local observations.
+
+[All 12 child processes](results/compiled-diagnostics.json) passed. Each
+format returned a generic HTTP 500, logged the project location
+`fault.ts:3:13`, served the public stylesheet, rejected four non-public
+paths with 404 and handled the next request. AOT adds the first mapped
+project location to the framework's error log when both maps exist.
+Application stack strings retain Bun's generated locations.
+
+| Scenario in JIT, standalone AOT and shared AOT | In-flight response | Stop hooks | Exit |
+| --- | --- | --- | --- |
+| SIGTERM with readiness returning 503 during grace | 200 | 1 | 143 |
+| SIGINT without readiness grace | 200 | 1 | 130 |
+| SIGTERM beyond the drain deadline | closed | 1 | 143 |
+| Second SIGTERM during grace | closed | 0 | 143 |
+
+The last case explicitly requests immediate exit. These results cover
+an initialized HTTP listener with runtime fallback on Linux.
+
+The native fixture passed 68 assertions with shared and standalone AOT,
+and 44 in JIT. The pinned CRM example at `be13ab95` passed all 18 browser
+workflows across React, Vue, Svelte, Angular, HTML and HTMX. Each server
+logged a completed drain after the browser run.
