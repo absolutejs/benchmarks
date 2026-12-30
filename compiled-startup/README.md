@@ -111,3 +111,20 @@ python3 -B "$bench/compile_memory.py" "$work" >"$work/compile-memory.json"
 The recorded run used a 4 GiB scope limit with 3 GiB memory pressure threshold. It ran the two diagnostic builds after the launch tests. The reproduction script groups all builds together. Raw traces are private. The trace exporter retains only stage labels and memory counters. The isolated packing samples report revision label, number of dependencies, number grouped, elapsed preparation time in milliseconds, process high-water RSS in KiB before digesting outputs, and a digest covering block membership and compressed bytes.
 
 For each executable, three processes share an empty temporary home and two more reuse it. The monitor samples every 5 ms, requires overlapping staging directories on a cold start, checks the ready marker stays stable and rejects leftover staging trees or staging paths in runtime manifests. The JIT check also compares extracted dependency bytes with the build tree. The launch checks use the direct shared runtime and bypass the PAAS verification wrapper. They exercise correctness under contention. Scheduling, simultaneous extraction and cleanup affect all timing samples.
+
+## Angular compiler and vendor memory
+
+Use the Linux x64 environment from the concurrent extraction test. Start with a disposable checkout at 452ed0e6, no dist directory, dependencies installed and the framework self-link in place. Supply the locally verified package archives for 26dc1059 and 452ed0e6. The build script pins both archive digests. The run used two CPUs, a 3 GiB pressure threshold and a 4 GiB limit. Allow room for fourteen fresh site trees and compiled executables.
+
+```bash
+# From compiled-startup, set framework to the disposable checkout.
+bench=$PWD
+work=$(mktemp -d)
+cd "$framework"
+taskset -c 0,2 bash "$bench/angular-build.sh" "$work" "$HOME/abs/absolutejs/.git/local-receipts"
+python3 -B "$bench/angular_memory.py" "$work" >"$work/angular-memory.json"
+```
+
+The first eight builds use edited copies of the baseline package for diagnosis. Their signatures cover the original package only. The probe records JavaScriptCore heap size and process memory just before bundling, after the optional collection, and after both bundles finish. The variants use normal parallel scheduling (`base`), collection before vendor bundling (`gc`), sequential bundling (`serial`), both (`gcserial`), or parallel bundling with collection before each cold Angular compile and before bundling (`doublegc`). Numeric suffixes distinguish runs.
+
+The final six builds use untouched packages with built-in diagnostics enabled. The exporter checks the application inputs and hashes every path and file under angular/vendor, including server output. GNU time records wall time and maximum RSS for the CLI. Each trace step gives resident memory at that instant and the compiler process high-water mark so far. The CLI uses --jit for these measurements. Angular still runs its own AOT compiler for production pages and islands. The browser suite then covers JIT, standalone AOT and direct shared AOT.

@@ -133,3 +133,38 @@ All 15 dynamic responses included all four server-rendered counters. In each mod
 [Isolated dependency packing](results/packing-memory.txt) ran four times per revision in balanced order on the same dependency tree. Reading directly into the reusable buffer reduced median process peak RSS from 99.5 to 92.5 MiB and median preparation time from 212.4 to 192.2 ms. Each sample grouped 9,401 of 9,715 files. The block membership and compressed payload digest matched across all eight runs. These small samples describe this fixture and host.
 
 [Stage traces](results/compile-memory.json) from one extra build per revision locate the overall peak late in the asset build. The process high-water mark rose from 927 to 1,197 MiB during the Angular client vendor bundle interval on the baseline and from 911 to 1,222 MiB on the candidate. Neither peak increased through dependency packing or executable generation. Overlapping tasks can contribute to these process-wide counters. Profile Angular client bundling and retained compiler state next. See the [reproduction steps](README.md#concurrent-extraction-and-compiler-memory).
+
+## Angular compiler memory
+
+The [framework change](https://github.com/absolutejs/absolutejs/commit/452ed0e6dced2c23134f3ed115f133b1c843d6c3) asks Bun to collect unused objects before Angular creates each uncached TypeScript program and before parallel production vendor bundling. A cache hit returns before the first checkpoint. Angular's HMR transpiler bypasses both. Neither checkpoint changes Angular's cache contents or bundle options.
+
+### Diagnostic builds
+
+[Eight instrumented builds](results/angular-memory.json) explored the previous [compiler](https://github.com/absolutejs/absolutejs/commit/26dc1059362dd4fa580209221547593a10c9a659). The first baseline reached 1,223 MiB while the client and server vendor bundles overlapped. Its second run peaked at 896 MiB. Angular had already compiled a page and an island in separate programs before bundling. In one run with collection only before bundling, JavaScriptCore heap size fell from 292 to 68 MiB and process RSS from 748 to 299 MiB. This indicates reclaimable memory between phases. It does not identify individual retained objects or establish a leak.
+
+| Instrumented variant | Peak RSS per build (MiB) |
+| --- | ---: |
+| Baseline | 1,223, 896 |
+| Collect before vendor bundles | 704, 816 |
+| Sequential vendor bundles | 698 |
+| Sequential bundles and collection before bundling | 697 |
+| Collect before uncached compilation and before parallel bundling | 692, 673 |
+
+The sequential variants had only one sample each. Both checkpoints together kept the peaks low with the original parallel schedule, so that schedule stays in place. The [reproduction instructions](README.md#angular-compiler-and-vendor-memory) separate the diagnostic copies from the verified packages.
+
+### Verified package comparison
+
+Six fresh mixed-site JIT builds used the two unmodified packages on Linux x64 WSL2 with local Bun 1.5.0+absolute.1. Application inputs and the complete Angular vendor tree matched across all fourteen builds. The sequence was baseline, candidate, candidate, baseline, baseline, candidate. No filesystem cache flush was attempted.
+
+| Metric | 26dc1059 | 452ed0e6 |
+| --- | ---: | ---: |
+| Peak RSS per build (MiB) | 1,027.6 / 916.1 / 691.2 | 705.3 / 700.7 / 696.9 |
+| Median peak RSS (MiB) | 916.1 | 700.7 |
+| Median RSS at second Angular compilation start (MiB) | 558.1 | 293.3 |
+| Median RSS at client vendor start (MiB) | 727.7 | 298.0 |
+| CLI time per build (s) | 13.29 / 12.22 / 11.62 | 13.01 / 12.31 / 12.28 |
+| Median CLI time (s) | 12.22 | 12.31 |
+
+Median peak RSS fell by 215.3 MiB (23.5%). One baseline sample used slightly less memory than the lowest candidate. The small sample supports lower, more consistent peaks on this site. The 0.09 s median time increase is small relative to run-to-run variation. These numbers cover clean builds on this host. Larger applications, warm caches and Windows remain unmeasured.
+
+A separate comparison of the first baseline and candidate build directories showed differences in the diagnostic trace, generated island signing key and server bundle. The candidate server bundle contains two copies of the Angular AOT compilation call site. Investigate which imports bring the build code into the runtime and whether it is needed before changing bundle contents. A textual match alone does not show that the compiler runs when serving requests.

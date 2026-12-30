@@ -1,0 +1,954 @@
+[
+  {
+    "name": "base1",
+    "seconds": 11.14,
+    "peak_kib": 1252556,
+    "vendor_sha256": "00e5cbb5366c43767ab44732f5f2c42ee29e511012d63ff81073cf152b48e301",
+    "steps": [
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-start",
+        "rss_kib": 221160,
+        "peak_kib": 221160
+      },
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-end",
+        "rss_kib": 588140,
+        "peak_kib": 588140
+      },
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-start",
+        "rss_kib": 588652,
+        "peak_kib": 588652
+      },
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-end",
+        "rss_kib": 822276,
+        "peak_kib": 822276
+      },
+      {
+        "stage": "before",
+        "event": "probe",
+        "rss_kib": 860772,
+        "peak_kib": 924056,
+        "heap_kib": 467400
+      },
+      {
+        "stage": "ready",
+        "event": "probe",
+        "rss_kib": 858816,
+        "peak_kib": 924056,
+        "heap_kib": 467400
+      },
+      {
+        "stage": "vendor/angular-client",
+        "event": "phase-start",
+        "rss_kib": 858816,
+        "peak_kib": 924056
+      },
+      {
+        "stage": "vendor/angular-server",
+        "event": "phase-start",
+        "rss_kib": 858816,
+        "peak_kib": 924056
+      },
+      {
+        "stage": "vendor/angular-client",
+        "event": "phase-end",
+        "rss_kib": 1247224,
+        "peak_kib": 1252556
+      },
+      {
+        "stage": "vendor/angular-server",
+        "event": "phase-end",
+        "rss_kib": 1169700,
+        "peak_kib": 1252556
+      },
+      {
+        "stage": "finished",
+        "event": "probe",
+        "rss_kib": 1033596,
+        "peak_kib": 1252556,
+        "heap_kib": 506942
+      }
+    ]
+  },
+  {
+    "name": "gc1",
+    "seconds": 12.09,
+    "peak_kib": 720804,
+    "vendor_sha256": "00e5cbb5366c43767ab44732f5f2c42ee29e511012d63ff81073cf152b48e301",
+    "steps": [
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-start",
+        "rss_kib": 223460,
+        "peak_kib": 224756
+      },
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-end",
+        "rss_kib": 571824,
+        "peak_kib": 571824
+      },
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-start",
+        "rss_kib": 574512,
+        "peak_kib": 574512
+      },
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-end",
+        "rss_kib": 608096,
+        "peak_kib": 609508
+      },
+      {
+        "stage": "before",
+        "event": "probe",
+        "rss_kib": 662184,
+        "peak_kib": 688792,
+        "heap_kib": 72580
+      },
+      {
+        "stage": "ready",
+        "event": "probe",
+        "rss_kib": 314056,
+        "peak_kib": 688792,
+        "heap_kib": 70099
+      },
+      {
+        "stage": "vendor/angular-client",
+        "event": "phase-start",
+        "rss_kib": 314056,
+        "peak_kib": 688792
+      },
+      {
+        "stage": "vendor/angular-server",
+        "event": "phase-start",
+        "rss_kib": 314056,
+        "peak_kib": 688792
+      },
+      {
+        "stage": "vendor/angular-client",
+        "event": "phase-end",
+        "rss_kib": 665680,
+        "peak_kib": 688792
+      },
+      {
+        "stage": "vendor/angular-server",
+        "event": "phase-end",
+        "rss_kib": 656704,
+        "peak_kib": 688792
+      },
+      {
+        "stage": "finished",
+        "event": "probe",
+        "rss_kib": 641288,
+        "peak_kib": 688792,
+        "heap_kib": 105063
+      }
+    ]
+  },
+  {
+    "name": "serial1",
+    "seconds": 12.75,
+    "peak_kib": 714908,
+    "vendor_sha256": "00e5cbb5366c43767ab44732f5f2c42ee29e511012d63ff81073cf152b48e301",
+    "steps": [
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-start",
+        "rss_kib": 202988,
+        "peak_kib": 219352
+      },
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-end",
+        "rss_kib": 576840,
+        "peak_kib": 576840
+      },
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-start",
+        "rss_kib": 576968,
+        "peak_kib": 576968
+      },
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-end",
+        "rss_kib": 588952,
+        "peak_kib": 588952
+      },
+      {
+        "stage": "before",
+        "event": "probe",
+        "rss_kib": 617816,
+        "peak_kib": 671136,
+        "heap_kib": 73024
+      },
+      {
+        "stage": "ready",
+        "event": "probe",
+        "rss_kib": 563184,
+        "peak_kib": 671136,
+        "heap_kib": 73024
+      },
+      {
+        "stage": "vendor/angular-client",
+        "event": "phase-start",
+        "rss_kib": 563184,
+        "peak_kib": 671136
+      },
+      {
+        "stage": "vendor/angular-client",
+        "event": "phase-end",
+        "rss_kib": 672300,
+        "peak_kib": 672300
+      },
+      {
+        "stage": "vendor/angular-server",
+        "event": "phase-start",
+        "rss_kib": 672300,
+        "peak_kib": 672300
+      },
+      {
+        "stage": "vendor/angular-server",
+        "event": "phase-end",
+        "rss_kib": 533508,
+        "peak_kib": 673836
+      },
+      {
+        "stage": "finished",
+        "event": "probe",
+        "rss_kib": 532712,
+        "peak_kib": 673836,
+        "heap_kib": 102598
+      }
+    ]
+  },
+  {
+    "name": "gcserial1",
+    "seconds": 11.72,
+    "peak_kib": 713676,
+    "vendor_sha256": "00e5cbb5366c43767ab44732f5f2c42ee29e511012d63ff81073cf152b48e301",
+    "steps": [
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-start",
+        "rss_kib": 230888,
+        "peak_kib": 231272
+      },
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-end",
+        "rss_kib": 585344,
+        "peak_kib": 587344
+      },
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-start",
+        "rss_kib": 585600,
+        "peak_kib": 587344
+      },
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-end",
+        "rss_kib": 703424,
+        "peak_kib": 703424
+      },
+      {
+        "stage": "before",
+        "event": "probe",
+        "rss_kib": 643496,
+        "peak_kib": 710960,
+        "heap_kib": 72233
+      },
+      {
+        "stage": "ready",
+        "event": "probe",
+        "rss_kib": 310184,
+        "peak_kib": 710960,
+        "heap_kib": 70215
+      },
+      {
+        "stage": "vendor/angular-client",
+        "event": "phase-start",
+        "rss_kib": 310184,
+        "peak_kib": 710960
+      },
+      {
+        "stage": "vendor/angular-client",
+        "event": "phase-end",
+        "rss_kib": 677440,
+        "peak_kib": 710960
+      },
+      {
+        "stage": "vendor/angular-server",
+        "event": "phase-start",
+        "rss_kib": 677440,
+        "peak_kib": 710960
+      },
+      {
+        "stage": "vendor/angular-server",
+        "event": "phase-end",
+        "rss_kib": 675724,
+        "peak_kib": 710960
+      },
+      {
+        "stage": "finished",
+        "event": "probe",
+        "rss_kib": 675724,
+        "peak_kib": 710960,
+        "heap_kib": 103771
+      }
+    ]
+  },
+  {
+    "name": "doublegc1",
+    "seconds": 11.92,
+    "peak_kib": 708776,
+    "vendor_sha256": "00e5cbb5366c43767ab44732f5f2c42ee29e511012d63ff81073cf152b48e301",
+    "steps": [
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-start",
+        "rss_kib": 220108,
+        "peak_kib": 236160
+      },
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-end",
+        "rss_kib": 546612,
+        "peak_kib": 546612
+      },
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-start",
+        "rss_kib": 305776,
+        "peak_kib": 549556
+      },
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-end",
+        "rss_kib": 587504,
+        "peak_kib": 587504
+      },
+      {
+        "stage": "before",
+        "event": "probe",
+        "rss_kib": 627692,
+        "peak_kib": 676308,
+        "heap_kib": 71174
+      },
+      {
+        "stage": "ready",
+        "event": "probe",
+        "rss_kib": 306504,
+        "peak_kib": 676308,
+        "heap_kib": 70245
+      },
+      {
+        "stage": "vendor/angular-client",
+        "event": "phase-start",
+        "rss_kib": 306504,
+        "peak_kib": 676308
+      },
+      {
+        "stage": "vendor/angular-server",
+        "event": "phase-start",
+        "rss_kib": 305376,
+        "peak_kib": 676308
+      },
+      {
+        "stage": "vendor/angular-client",
+        "event": "phase-end",
+        "rss_kib": 624308,
+        "peak_kib": 676308
+      },
+      {
+        "stage": "vendor/angular-server",
+        "event": "phase-end",
+        "rss_kib": 612844,
+        "peak_kib": 676308
+      },
+      {
+        "stage": "finished",
+        "event": "probe",
+        "rss_kib": 612972,
+        "peak_kib": 676308,
+        "heap_kib": 116393
+      }
+    ]
+  },
+  {
+    "name": "gc2",
+    "seconds": 11.25,
+    "peak_kib": 835872,
+    "vendor_sha256": "00e5cbb5366c43767ab44732f5f2c42ee29e511012d63ff81073cf152b48e301",
+    "steps": [
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-start",
+        "rss_kib": 222944,
+        "peak_kib": 224580
+      },
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-end",
+        "rss_kib": 582580,
+        "peak_kib": 582580
+      },
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-start",
+        "rss_kib": 582708,
+        "peak_kib": 582708
+      },
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-end",
+        "rss_kib": 746888,
+        "peak_kib": 746888
+      },
+      {
+        "stage": "before",
+        "event": "probe",
+        "rss_kib": 766032,
+        "peak_kib": 835872,
+        "heap_kib": 299497
+      },
+      {
+        "stage": "ready",
+        "event": "probe",
+        "rss_kib": 305936,
+        "peak_kib": 835872,
+        "heap_kib": 69998
+      },
+      {
+        "stage": "vendor/angular-client",
+        "event": "phase-start",
+        "rss_kib": 305936,
+        "peak_kib": 835872
+      },
+      {
+        "stage": "vendor/angular-server",
+        "event": "phase-start",
+        "rss_kib": 305936,
+        "peak_kib": 835872
+      },
+      {
+        "stage": "vendor/angular-client",
+        "event": "phase-end",
+        "rss_kib": 615760,
+        "peak_kib": 835872
+      },
+      {
+        "stage": "vendor/angular-server",
+        "event": "phase-end",
+        "rss_kib": 612216,
+        "peak_kib": 835872
+      },
+      {
+        "stage": "finished",
+        "event": "probe",
+        "rss_kib": 595536,
+        "peak_kib": 835872,
+        "heap_kib": 122610
+      }
+    ]
+  },
+  {
+    "name": "base2",
+    "seconds": 11.59,
+    "peak_kib": 917272,
+    "vendor_sha256": "00e5cbb5366c43767ab44732f5f2c42ee29e511012d63ff81073cf152b48e301",
+    "steps": [
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-start",
+        "rss_kib": 226172,
+        "peak_kib": 226172
+      },
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-end",
+        "rss_kib": 589464,
+        "peak_kib": 596012
+      },
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-start",
+        "rss_kib": 575176,
+        "peak_kib": 596012
+      },
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-end",
+        "rss_kib": 818032,
+        "peak_kib": 818032
+      },
+      {
+        "stage": "before",
+        "event": "probe",
+        "rss_kib": 917272,
+        "peak_kib": 917272,
+        "heap_kib": 71487
+      },
+      {
+        "stage": "ready",
+        "event": "probe",
+        "rss_kib": 859484,
+        "peak_kib": 917272,
+        "heap_kib": 71487
+      },
+      {
+        "stage": "vendor/angular-client",
+        "event": "phase-start",
+        "rss_kib": 859484,
+        "peak_kib": 917272
+      },
+      {
+        "stage": "vendor/angular-server",
+        "event": "phase-start",
+        "rss_kib": 859484,
+        "peak_kib": 917272
+      },
+      {
+        "stage": "vendor/angular-client",
+        "event": "phase-end",
+        "rss_kib": 720168,
+        "peak_kib": 917272
+      },
+      {
+        "stage": "vendor/angular-server",
+        "event": "phase-end",
+        "rss_kib": 731204,
+        "peak_kib": 917272
+      },
+      {
+        "stage": "finished",
+        "event": "probe",
+        "rss_kib": 709076,
+        "peak_kib": 917272,
+        "heap_kib": 115462
+      }
+    ]
+  },
+  {
+    "name": "doublegc2",
+    "seconds": 12.02,
+    "peak_kib": 689296,
+    "vendor_sha256": "00e5cbb5366c43767ab44732f5f2c42ee29e511012d63ff81073cf152b48e301",
+    "steps": [
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-start",
+        "rss_kib": 219128,
+        "peak_kib": 234792
+      },
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-end",
+        "rss_kib": 550444,
+        "peak_kib": 550444
+      },
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-start",
+        "rss_kib": 304036,
+        "peak_kib": 552748
+      },
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-end",
+        "rss_kib": 581668,
+        "peak_kib": 581668
+      },
+      {
+        "stage": "before",
+        "event": "probe",
+        "rss_kib": 635000,
+        "peak_kib": 678912,
+        "heap_kib": 70641
+      },
+      {
+        "stage": "ready",
+        "event": "probe",
+        "rss_kib": 306008,
+        "peak_kib": 678912,
+        "heap_kib": 70148
+      },
+      {
+        "stage": "vendor/angular-client",
+        "event": "phase-start",
+        "rss_kib": 306008,
+        "peak_kib": 678912
+      },
+      {
+        "stage": "vendor/angular-server",
+        "event": "phase-start",
+        "rss_kib": 306008,
+        "peak_kib": 678912
+      },
+      {
+        "stage": "vendor/angular-client",
+        "event": "phase-end",
+        "rss_kib": 639840,
+        "peak_kib": 678912
+      },
+      {
+        "stage": "vendor/angular-server",
+        "event": "phase-end",
+        "rss_kib": 629160,
+        "peak_kib": 678912
+      },
+      {
+        "stage": "finished",
+        "event": "probe",
+        "rss_kib": 527056,
+        "peak_kib": 678912,
+        "heap_kib": 116834
+      }
+    ]
+  },
+  {
+    "name": "before1",
+    "seconds": 13.29,
+    "peak_kib": 1052292,
+    "vendor_sha256": "00e5cbb5366c43767ab44732f5f2c42ee29e511012d63ff81073cf152b48e301",
+    "steps": [
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-start",
+        "rss_kib": 244684,
+        "peak_kib": 247688
+      },
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-end",
+        "rss_kib": 566880,
+        "peak_kib": 566880
+      },
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-start",
+        "rss_kib": 567136,
+        "peak_kib": 567136
+      },
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-end",
+        "rss_kib": 857936,
+        "peak_kib": 857936
+      },
+      {
+        "stage": "vendor/angular-client",
+        "event": "phase-start",
+        "rss_kib": 745140,
+        "peak_kib": 894584
+      },
+      {
+        "stage": "vendor/angular-server",
+        "event": "phase-start",
+        "rss_kib": 745000,
+        "peak_kib": 894584
+      },
+      {
+        "stage": "vendor/angular-client",
+        "event": "phase-end",
+        "rss_kib": 1033608,
+        "peak_kib": 1033608
+      },
+      {
+        "stage": "vendor/angular-server",
+        "event": "phase-end",
+        "rss_kib": 1052036,
+        "peak_kib": 1052036
+      }
+    ]
+  },
+  {
+    "name": "after1",
+    "seconds": 13.01,
+    "peak_kib": 722192,
+    "vendor_sha256": "00e5cbb5366c43767ab44732f5f2c42ee29e511012d63ff81073cf152b48e301",
+    "steps": [
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-start",
+        "rss_kib": 216068,
+        "peak_kib": 235664
+      },
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-end",
+        "rss_kib": 545904,
+        "peak_kib": 545904
+      },
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-start",
+        "rss_kib": 300340,
+        "peak_kib": 547696
+      },
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-end",
+        "rss_kib": 579016,
+        "peak_kib": 579016
+      },
+      {
+        "stage": "vendor/angular-client",
+        "event": "phase-start",
+        "rss_kib": 305136,
+        "peak_kib": 661288
+      },
+      {
+        "stage": "vendor/angular-server",
+        "event": "phase-start",
+        "rss_kib": 305136,
+        "peak_kib": 661288
+      },
+      {
+        "stage": "vendor/angular-client",
+        "event": "phase-end",
+        "rss_kib": 671276,
+        "peak_kib": 671276
+      },
+      {
+        "stage": "vendor/angular-server",
+        "event": "phase-end",
+        "rss_kib": 687836,
+        "peak_kib": 688060
+      }
+    ]
+  },
+  {
+    "name": "after2",
+    "seconds": 12.31,
+    "peak_kib": 717552,
+    "vendor_sha256": "00e5cbb5366c43767ab44732f5f2c42ee29e511012d63ff81073cf152b48e301",
+    "steps": [
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-start",
+        "rss_kib": 221668,
+        "peak_kib": 237984
+      },
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-end",
+        "rss_kib": 556564,
+        "peak_kib": 556564
+      },
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-start",
+        "rss_kib": 299388,
+        "peak_kib": 557972
+      },
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-end",
+        "rss_kib": 580244,
+        "peak_kib": 580244
+      },
+      {
+        "stage": "vendor/angular-client",
+        "event": "phase-start",
+        "rss_kib": 295956,
+        "peak_kib": 663024
+      },
+      {
+        "stage": "vendor/angular-server",
+        "event": "phase-start",
+        "rss_kib": 295956,
+        "peak_kib": 663024
+      },
+      {
+        "stage": "vendor/angular-server",
+        "event": "phase-end",
+        "rss_kib": 649036,
+        "peak_kib": 663024
+      },
+      {
+        "stage": "vendor/angular-client",
+        "event": "phase-end",
+        "rss_kib": 611792,
+        "peak_kib": 663024
+      }
+    ]
+  },
+  {
+    "name": "before2",
+    "seconds": 12.22,
+    "peak_kib": 938048,
+    "vendor_sha256": "00e5cbb5366c43767ab44732f5f2c42ee29e511012d63ff81073cf152b48e301",
+    "steps": [
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-start",
+        "rss_kib": 218632,
+        "peak_kib": 219160
+      },
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-end",
+        "rss_kib": 575840,
+        "peak_kib": 580964
+      },
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-start",
+        "rss_kib": 575840,
+        "peak_kib": 580964
+      },
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-end",
+        "rss_kib": 689532,
+        "peak_kib": 689532
+      },
+      {
+        "stage": "vendor/angular-client",
+        "event": "phase-start",
+        "rss_kib": 760816,
+        "peak_kib": 782864
+      },
+      {
+        "stage": "vendor/angular-server",
+        "event": "phase-start",
+        "rss_kib": 760816,
+        "peak_kib": 782864
+      },
+      {
+        "stage": "vendor/angular-client",
+        "event": "phase-end",
+        "rss_kib": 929924,
+        "peak_kib": 931832
+      },
+      {
+        "stage": "vendor/angular-server",
+        "event": "phase-end",
+        "rss_kib": 937404,
+        "peak_kib": 938048
+      }
+    ]
+  },
+  {
+    "name": "before3",
+    "seconds": 11.62,
+    "peak_kib": 707776,
+    "vendor_sha256": "00e5cbb5366c43767ab44732f5f2c42ee29e511012d63ff81073cf152b48e301",
+    "steps": [
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-start",
+        "rss_kib": 223852,
+        "peak_kib": 224416
+      },
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-end",
+        "rss_kib": 571188,
+        "peak_kib": 571188
+      },
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-start",
+        "rss_kib": 571444,
+        "peak_kib": 571444
+      },
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-end",
+        "rss_kib": 592756,
+        "peak_kib": 594916
+      },
+      {
+        "stage": "vendor/angular-client",
+        "event": "phase-start",
+        "rss_kib": 611340,
+        "peak_kib": 666028
+      },
+      {
+        "stage": "vendor/angular-server",
+        "event": "phase-start",
+        "rss_kib": 611340,
+        "peak_kib": 666028
+      },
+      {
+        "stage": "vendor/angular-client",
+        "event": "phase-end",
+        "rss_kib": 611016,
+        "peak_kib": 666028
+      },
+      {
+        "stage": "vendor/angular-server",
+        "event": "phase-end",
+        "rss_kib": 566032,
+        "peak_kib": 666028
+      }
+    ]
+  },
+  {
+    "name": "after3",
+    "seconds": 12.28,
+    "peak_kib": 713592,
+    "vendor_sha256": "00e5cbb5366c43767ab44732f5f2c42ee29e511012d63ff81073cf152b48e301",
+    "steps": [
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-start",
+        "rss_kib": 218604,
+        "peak_kib": 238452
+      },
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-end",
+        "rss_kib": 545860,
+        "peak_kib": 545860
+      },
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-start",
+        "rss_kib": 301596,
+        "peak_kib": 548420
+      },
+      {
+        "stage": "compile/angular/aot/perform-compilation",
+        "event": "phase-end",
+        "rss_kib": 585888,
+        "peak_kib": 585888
+      },
+      {
+        "stage": "vendor/angular-client",
+        "event": "phase-start",
+        "rss_kib": 305452,
+        "peak_kib": 669264
+      },
+      {
+        "stage": "vendor/angular-server",
+        "event": "phase-start",
+        "rss_kib": 305452,
+        "peak_kib": 669264
+      },
+      {
+        "stage": "vendor/angular-client",
+        "event": "phase-end",
+        "rss_kib": 624588,
+        "peak_kib": 669264
+      },
+      {
+        "stage": "vendor/angular-server",
+        "event": "phase-end",
+        "rss_kib": 646864,
+        "peak_kib": 669264
+      }
+    ]
+  }
+]
