@@ -931,3 +931,7 @@ verified package. The runner selects the regression check by commit and
 rejects any Elysia route drift warning, including in the implicit case.
 The older revision retains its original behavior so it can reproduce the
 failure. Compare the `drift` and `http_checks` fields per case.
+
+## Compiler pipeline audit
+
+See the [pipeline audit](COMPILER_PIPELINE.md) for the pinned listener probe, directory traversal experiment and recommended order of work.
