@@ -1,0 +1,264 @@
+{
+  "before": {
+    "steps": [
+      {
+        "event": "compile-stage",
+        "stage": "assets",
+        "rss_kib": 63192,
+        "peak_kib": 63192
+      },
+      {
+        "event": "phase-start",
+        "stage": "compile/angular/aot/perform-compilation",
+        "rss_kib": 225248,
+        "peak_kib": 225248
+      },
+      {
+        "event": "phase-end",
+        "stage": "compile/angular/aot/perform-compilation",
+        "rss_kib": 588368,
+        "peak_kib": 588368
+      },
+      {
+        "event": "phase-start",
+        "stage": "compile/angular/aot/perform-compilation",
+        "rss_kib": 588368,
+        "peak_kib": 588368
+      },
+      {
+        "event": "phase-end",
+        "stage": "compile/angular/aot/perform-compilation",
+        "rss_kib": 845432,
+        "peak_kib": 845432
+      },
+      {
+        "event": "phase-start",
+        "stage": "vendor/angular-client",
+        "rss_kib": 938176,
+        "peak_kib": 948976
+      },
+      {
+        "event": "phase-end",
+        "stage": "vendor/angular-client",
+        "rss_kib": 1142772,
+        "peak_kib": 1225448
+      },
+      {
+        "event": "compile-memory-release-start",
+        "stage": "after-assets",
+        "rss_kib": 882376,
+        "peak_kib": 1225448
+      },
+      {
+        "event": "compile-memory-release-end",
+        "stage": "after-assets",
+        "rss_kib": 455472,
+        "peak_kib": 1225448
+      },
+      {
+        "event": "compile-stage",
+        "stage": "server-bundle",
+        "rss_kib": 455472,
+        "peak_kib": 1225448
+      },
+      {
+        "event": "compile-memory-release-start",
+        "stage": "before-prerender",
+        "rss_kib": 560036,
+        "peak_kib": 1225448
+      },
+      {
+        "event": "compile-memory-release-end",
+        "stage": "before-prerender",
+        "rss_kib": 394604,
+        "peak_kib": 1225448
+      },
+      {
+        "event": "compile-stage",
+        "stage": "prerender",
+        "rss_kib": 394604,
+        "peak_kib": 1225448
+      },
+      {
+        "event": "compile-memory-release-start",
+        "stage": "before-server-sourcemap-rebase",
+        "rss_kib": 603264,
+        "peak_kib": 1225448
+      },
+      {
+        "event": "compile-memory-release-end",
+        "stage": "before-server-sourcemap-rebase",
+        "rss_kib": 427916,
+        "peak_kib": 1225448
+      },
+      {
+        "event": "compile-stage",
+        "stage": "entrypoint",
+        "rss_kib": 545208,
+        "peak_kib": 1225448
+      },
+      {
+        "event": "compile-embedded-files",
+        "stage": null,
+        "rss_kib": 545972,
+        "peak_kib": 1225448
+      },
+      {
+        "event": "compile-memory-release-start",
+        "stage": "before-binary",
+        "rss_kib": 549556,
+        "peak_kib": 1225448
+      },
+      {
+        "event": "compile-memory-release-end",
+        "stage": "before-binary",
+        "rss_kib": 428396,
+        "peak_kib": 1225448
+      },
+      {
+        "event": "compile-stage",
+        "stage": "standalone-binary",
+        "rss_kib": 428396,
+        "peak_kib": 1225448
+      },
+      {
+        "event": "compile-stage",
+        "stage": "complete",
+        "rss_kib": 565624,
+        "peak_kib": 1225448
+      }
+    ],
+    "final_peak_kib": 1225448
+  },
+  "after": {
+    "steps": [
+      {
+        "event": "compile-stage",
+        "stage": "assets",
+        "rss_kib": 66324,
+        "peak_kib": 66324
+      },
+      {
+        "event": "phase-start",
+        "stage": "compile/angular/aot/perform-compilation",
+        "rss_kib": 218908,
+        "peak_kib": 218908
+      },
+      {
+        "event": "phase-end",
+        "stage": "compile/angular/aot/perform-compilation",
+        "rss_kib": 583948,
+        "peak_kib": 583948
+      },
+      {
+        "event": "phase-start",
+        "stage": "compile/angular/aot/perform-compilation",
+        "rss_kib": 584076,
+        "peak_kib": 584076
+      },
+      {
+        "event": "phase-end",
+        "stage": "compile/angular/aot/perform-compilation",
+        "rss_kib": 830164,
+        "peak_kib": 830164
+      },
+      {
+        "event": "phase-start",
+        "stage": "vendor/angular-client",
+        "rss_kib": 911836,
+        "peak_kib": 932844
+      },
+      {
+        "event": "phase-end",
+        "stage": "vendor/angular-client",
+        "rss_kib": 1160332,
+        "peak_kib": 1251132
+      },
+      {
+        "event": "compile-memory-release-start",
+        "stage": "after-assets",
+        "rss_kib": 1212764,
+        "peak_kib": 1251132
+      },
+      {
+        "event": "compile-memory-release-end",
+        "stage": "after-assets",
+        "rss_kib": 434136,
+        "peak_kib": 1251132
+      },
+      {
+        "event": "compile-stage",
+        "stage": "server-bundle",
+        "rss_kib": 434136,
+        "peak_kib": 1251132
+      },
+      {
+        "event": "compile-memory-release-start",
+        "stage": "before-prerender",
+        "rss_kib": 559160,
+        "peak_kib": 1251132
+      },
+      {
+        "event": "compile-memory-release-end",
+        "stage": "before-prerender",
+        "rss_kib": 392720,
+        "peak_kib": 1251132
+      },
+      {
+        "event": "compile-stage",
+        "stage": "prerender",
+        "rss_kib": 392720,
+        "peak_kib": 1251132
+      },
+      {
+        "event": "compile-memory-release-start",
+        "stage": "before-server-sourcemap-rebase",
+        "rss_kib": 610580,
+        "peak_kib": 1251132
+      },
+      {
+        "event": "compile-memory-release-end",
+        "stage": "before-server-sourcemap-rebase",
+        "rss_kib": 431920,
+        "peak_kib": 1251132
+      },
+      {
+        "event": "compile-stage",
+        "stage": "entrypoint",
+        "rss_kib": 559360,
+        "peak_kib": 1251132
+      },
+      {
+        "event": "compile-embedded-files",
+        "stage": null,
+        "rss_kib": 465120,
+        "peak_kib": 1251132
+      },
+      {
+        "event": "compile-memory-release-start",
+        "stage": "before-binary",
+        "rss_kib": 468576,
+        "peak_kib": 1251132
+      },
+      {
+        "event": "compile-memory-release-end",
+        "stage": "before-binary",
+        "rss_kib": 409004,
+        "peak_kib": 1251132
+      },
+      {
+        "event": "compile-stage",
+        "stage": "standalone-binary",
+        "rss_kib": 409004,
+        "peak_kib": 1251132
+      },
+      {
+        "event": "compile-stage",
+        "stage": "complete",
+        "rss_kib": 546212,
+        "peak_kib": 1251132
+      }
+    ],
+    "final_peak_kib": 1251132
+  }
+}

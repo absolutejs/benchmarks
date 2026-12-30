@@ -1,0 +1,209 @@
+{
+  "cpus": [
+    0,
+    2
+  ],
+  "bun": "0a879d426a206a753394fb6fc922511a1f19b932bba880a3f9c8762112909e12",
+  "builds": [
+    {
+      "version": "before",
+      "seconds": 10.23,
+      "peak_kib": 774768,
+      "size": 208484720
+    },
+    {
+      "version": "before",
+      "seconds": 11.35,
+      "peak_kib": 1226400,
+      "size": 208484720
+    },
+    {
+      "version": "after",
+      "seconds": 11.76,
+      "peak_kib": 1003000,
+      "size": 208484720
+    },
+    {
+      "version": "after",
+      "seconds": 11.43,
+      "peak_kib": 1225024,
+      "size": 208484720
+    }
+  ],
+  "jit": {
+    "sha256": "8898a53aced14a844219635a449ff0bdfae0c4a67697de396226adca4bb0a9d1",
+    "cold": {
+      "max_staging": 3,
+      "rows": [
+        {
+          "mode": "parallel",
+          "tcp_ms": 110.577571,
+          "first_ms": 2523.375566,
+          "rss_kib": 245720,
+          "peak_rss_kib": 250552,
+          "phases_ms": {}
+        },
+        {
+          "mode": "parallel",
+          "tcp_ms": 72.721341,
+          "first_ms": 2191.418478,
+          "rss_kib": 248340,
+          "peak_rss_kib": 252612,
+          "phases_ms": {}
+        },
+        {
+          "mode": "parallel",
+          "tcp_ms": 99.022971,
+          "first_ms": 2595.408335,
+          "rss_kib": 244952,
+          "peak_rss_kib": 250676,
+          "phases_ms": {}
+        }
+      ]
+    },
+    "warm": {
+      "max_staging": 0,
+      "rows": [
+        {
+          "mode": "parallel",
+          "tcp_ms": 48.02965,
+          "first_ms": 722.2073,
+          "rss_kib": 197336,
+          "peak_rss_kib": 204064,
+          "phases_ms": {}
+        },
+        {
+          "mode": "parallel",
+          "tcp_ms": 46.309925,
+          "first_ms": 772.418501,
+          "rss_kib": 211764,
+          "peak_rss_kib": 250304,
+          "phases_ms": {}
+        }
+      ]
+    },
+    "inventory": {
+      "files": {
+        "other": 217,
+        "server": 1,
+        "packages": 9715,
+        "client_graph": 78
+      },
+      "bytes": {
+        "other": 15156039,
+        "server": 27546735,
+        "packages": 89899433,
+        "client_graph": 3690588
+      },
+      "dependencies_sha256": "5350c0c07c428b2f3717b6f9720f4ff75c3c338efeb1006b07d067b9c92c6d16",
+      "source_sha256": "5350c0c07c428b2f3717b6f9720f4ff75c3c338efeb1006b07d067b9c92c6d16",
+      "mismatches": []
+    }
+  },
+  "standalone": {
+    "sha256": "5d78ef3ebbdc64a490a6990db7741d3f38e6337df55eefd64aada1d99efe3abc",
+    "cold": {
+      "max_staging": 3,
+      "rows": [
+        {
+          "mode": "parallel",
+          "tcp_ms": 24.263442,
+          "first_ms": 199.636792,
+          "rss_kib": 116096,
+          "peak_rss_kib": 117152,
+          "phases_ms": {}
+        },
+        {
+          "mode": "parallel",
+          "tcp_ms": 38.427068,
+          "first_ms": 183.248307,
+          "rss_kib": 116736,
+          "peak_rss_kib": 117392,
+          "phases_ms": {}
+        },
+        {
+          "mode": "parallel",
+          "tcp_ms": 42.34209,
+          "first_ms": 176.57664,
+          "rss_kib": 115172,
+          "peak_rss_kib": 117064,
+          "phases_ms": {}
+        }
+      ]
+    },
+    "warm": {
+      "max_staging": 0,
+      "rows": [
+        {
+          "mode": "parallel",
+          "tcp_ms": 20.260912,
+          "first_ms": 71.816246,
+          "rss_kib": 101140,
+          "peak_rss_kib": 101512,
+          "phases_ms": {}
+        },
+        {
+          "mode": "parallel",
+          "tcp_ms": 28.059124,
+          "first_ms": 79.843562,
+          "rss_kib": 100660,
+          "peak_rss_kib": 100748,
+          "phases_ms": {}
+        }
+      ]
+    }
+  },
+  "shared": {
+    "sha256": "5f6506057d446d4bf56053618a117bcf91415b7cfcb7ae16a507e48cc30e96ca",
+    "cold": {
+      "max_staging": 3,
+      "rows": [
+        {
+          "mode": "parallel",
+          "tcp_ms": 42.331089,
+          "first_ms": 186.008212,
+          "rss_kib": 110808,
+          "peak_rss_kib": 112432,
+          "phases_ms": {}
+        },
+        {
+          "mode": "parallel",
+          "tcp_ms": 36.57923,
+          "first_ms": 133.089862,
+          "rss_kib": 112240,
+          "peak_rss_kib": 113396,
+          "phases_ms": {}
+        },
+        {
+          "mode": "parallel",
+          "tcp_ms": 45.66917,
+          "first_ms": 192.164131,
+          "rss_kib": 112428,
+          "peak_rss_kib": 113904,
+          "phases_ms": {}
+        }
+      ]
+    },
+    "warm": {
+      "max_staging": 0,
+      "rows": [
+        {
+          "mode": "parallel",
+          "tcp_ms": 20.772332,
+          "first_ms": 72.55648,
+          "rss_kib": 96228,
+          "peak_rss_kib": 97216,
+          "phases_ms": {}
+        },
+        {
+          "mode": "parallel",
+          "tcp_ms": 27.158777,
+          "first_ms": 84.012138,
+          "rss_kib": 97308,
+          "peak_rss_kib": 97492,
+          "phases_ms": {}
+        }
+      ]
+    }
+  }
+}

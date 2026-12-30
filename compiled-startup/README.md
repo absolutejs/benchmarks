@@ -90,3 +90,24 @@ taskset -c 0,2 bash "$bench/jit-costs.sh" "$work/artifacts" "$receipts"
 ```
 
 Use only trusted archives from the signed framework builds. The AOT scripts run shared programs directly to isolate startup from launcher verification. Both runs use the same compiled binaries. Each invocation checks a full dynamic response in a fresh temporary home with a fresh extraction directory. JIT also measures reuse of that directory. The build cost columns cover the full CLI invocation and GNU time's maximum resident set. The process memory samples use Linux VmRSS and VmHWM 200 ms after the first response. No URLs, source paths, keys, executables or dependency contents are recorded in the JSON. The fixture input digest is comparable within a build directory because the generated tsconfig contains the checkout path.
+
+## Concurrent extraction and compiler memory
+
+Use a fresh disposable framework checkout at 26dc1059 with dependencies and the self-link from the matched comparison above. Run on Linux x64 with Docker, Chromium and the local patched Bun 1.5 on PATH. Both local signed package archives must be verified first. The script checks their digests, creates a fixed fixture path and moves the generated dist for each sample. Run the commands sequentially.
+
+```bash
+# Start in compiled-startup, with framework set to the disposable checkout.
+bench=$PWD
+receipts="$HOME/abs/absolutejs/.git/local-receipts"
+work=$(mktemp -d)
+cd "$framework"
+export ABSOLUTE_BUILD_WORKERS=2 TELEMETRY_OFF=1
+taskset -c 0,2 bash "$bench/parallel-build.sh" "$work" "$receipts"
+taskset -c 0,2 bash "$bench/packing-memory.sh" "$PWD" "$work/before/1/site/build" >"$work/packing-memory.txt"
+taskset -c 0,2 python3 -B "$bench/parallel_start.py" "$work" >"$work/mixed-parallel.json"
+python3 -B "$bench/compile_memory.py" "$work" >"$work/compile-memory.json"
+```
+
+The recorded run used a 4 GiB scope limit with 3 GiB memory pressure threshold. It ran the two diagnostic builds after the launch tests. The reproduction script groups all builds together. Raw traces are private. The trace exporter retains only stage labels and memory counters. The isolated packing samples report revision label, number of dependencies, number grouped, elapsed preparation time in milliseconds, process high-water RSS in KiB before digesting outputs, and a digest covering block membership and compressed bytes.
+
+For each executable, three processes share an empty temporary home and two more reuse it. The monitor samples every 5 ms, requires overlapping staging directories on a cold start, checks the ready marker stays stable and rejects leftover staging trees or staging paths in runtime manifests. The JIT check also compares extracted dependency bytes with the build tree. The launch checks use the direct shared runtime and bypass the PAAS verification wrapper. They exercise correctness under contention. Scheduling, simultaneous extraction and cleanup affect all timing samples.
