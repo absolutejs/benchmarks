@@ -656,3 +656,38 @@ for the generated registration module. The analyzer rejects missing formats,
 unexpected Elysia warnings and skipped native checks. The intentional
 fallback is matched inside the markup container. The summary is unsigned
 test evidence and contains no executables, application code or credentials.
+
+## CRM tree shaking and runtime trimming
+
+Use Linux x64, the local patched candidate first on PATH, and the official
+`@oven/bun-linux-x64@1.5.0` binary in a separate directory. Set `stock` to
+its absolute path. Verify the signed beta package from AbsoluteJS commit
+`0372f51fc5e7341842529b0e368dbf5d47989072` and set `archive` to its absolute
+path. Run from compiled-startup with the same prerequisites as the browser
+suite. The two build scripts pin the archive and runtime hashes.
+
+```bash
+set -euo pipefail
+bench=$PWD
+work=$(mktemp -d)
+cd "$work"
+git -C "$HOME/abs/examples" archive be13ab9574ec20b685b433862b3e23967d026728 crm | tar x
+bash "$bench/api-build.sh" "$archive" routes
+bash "$bench/size-probe.sh" "$stock" "$HOME/abs/absolutejs"
+```
+
+Run sequentially inside a memory-limited scope. This takes several GiB of
+disk. Keep the temporary builds and raw trim reports private. The preload
+changes Bun.build options in memory. The unshaken run disables tree shaking
+for inline-map Bun server builds and both final AOT builds. The stock trim
+run changes only standalone compilation and requests the trim explanation.
+The stock control runs without the preload. Both stock runs use the same
+dependency template and the browser test launches both formats directly.
+The size check verifies each pair against its local manifest. The signed
+npm package authenticates the CLI archive only.
+
+For a separate Linux release check, run
+`bash /path/to/compiled-startup/trim-capability.sh /path/to/bun` in a fresh
+directory for each compiler. It builds and executes a minimal program both
+ways and requires an explanation and a smaller trimmed executable. The
+original patched candidate fails this check with `NoTrimTable`.

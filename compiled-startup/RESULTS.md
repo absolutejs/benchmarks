@@ -1055,3 +1055,62 @@ coverage comes from the mixed-site Chromium checks.
 This matrix checks functionality on one operating system. It does not
 measure throughput, prove production readiness or cover the remaining
 deployment and diagnostics checks.
+
+## CRM tree shaking and runtime trimming
+
+On 2026-12-30 we tested Linux x64 under WSL2 on CPUs 0, 2, 4 and 6.
+Builds ran sequentially with 3 GiB memory high, a 4 GiB limit and a
+1 GiB swap limit. We verified the signed [AbsoluteJS package source](https://github.com/absolutejs/absolutejs/commit/0372f51fc5e7341842529b0e368dbf5d47989072)
+and archive, used Elysia 2.0.0-rc.13 with registration capture enabled,
+and reused one dependency template. The [reproduction steps](README.md#crm-tree-shaking-and-runtime-trimming)
+pin the inputs. Sizes are single-build observations. Browser checks and
+local manifests are unsigned.
+
+### Compiler capability
+
+Bun 1.5.0 and the candidate both report upstream revision 9749a871a.
+On a program that only prints 42, ordinary AOT produced 70,385,040 bytes
+with stock Bun and 159,598,960 with the candidate. Stock with explicit
+trim produced 19,390,800 bytes. The candidate returned `NoTrimTable`
+for both JIT and AOT trim requests. A trim explanation alone can succeed
+even when trimming fails.
+
+The [candidate build script](https://github.com/absolutejs/patched-bun/blob/6786c1a74af0e01193135f1a39e3aff2f7176c9f/scripts/build.sh)
+omits `--trimmable=on`. Bun [defaults that setting off](https://github.com/oven-sh/bun/blob/9749a871ac9f4fec0bc51eea60116890314e5e37/scripts/build/config.ts#L1520-L1526).
+Its [compiler](https://github.com/oven-sh/bun/blob/9749a871ac9f4fec0bc51eea60116890314e5e37/src/cli/compile_command/trimming.rs#L57-L84)
+can drop tools even without explicit trim and silently copies the whole
+runtime when the table is missing. Rebuild with the flag and invalidate
+the script's version-only resume marker before repeating the checks.
+This requires a release build configuration change. No extra source patch
+has been established.
+
+### CRM sizes
+
+| Compiler and options | Server JS, bytes | Standalone, bytes | Shared program, bytes |
+|---|---:|---:|---:|
+| Patched, tree shaking disabled in server and final builds | 56,669,585 | 287,820,144 | 128,845,933 |
+| Patched, defaults | 21,076,348 | 245,336,432 | 86,363,696 |
+| Stock, defaults | 21,076,348 | 226,700,752 | 86,363,696 |
+| Stock, explicit standalone trim | 21,076,348 | 222,081,296 | 86,363,696 |
+
+Tree shaking already saves about 40.5 MiB in both formats. The two stock
+builds and the patched default had byte-identical server JS. The stock
+default standalone was 17.8 MiB smaller than the patched default. A
+matched patched rebuild is needed to isolate the cause of that difference.
+On stock, explicit trim saved another 4.4 MiB (2.0%). The shared program
+excludes the runtime and was compiled without explicit trimming throughout.
+
+The [sanitized report](results/crm-size.json) counts compiler messages.
+Bun identified 92 dynamic import, 41 runtime code, 31 eval and 5 native
+code blockers. These are static analysis findings. They do not establish
+that every call happens in production. The compiler kept JIT and AOT
+code generation and all locales. It reported removing 24 features including
+`node:http2`, `node:vm`, `Intl.Segmenter` and `Intl.DisplayNames`. A
+late call from a plugin or dynamic module could still fail.
+
+All 24 CRM Chromium lead workflows passed across React, Vue, Svelte,
+Angular, HTML and HTMX on both formats for both stock runs. Only the
+standalone in the trim run had explicit trim enabled. This exercise
+did not cover the packed native suite, arbitrary plugins, rare APIs,
+Windows or a rebuilt patched runtime. Keep explicit trim experimental
+and disabled by default. No throughput or peak memory claim is implied.

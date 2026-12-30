@@ -1,0 +1,34 @@
+{
+  "bytes": {
+    "crm-aot": {
+      "server": 21076348,
+      "standalone": 245336432,
+      "shared": 86363696
+    },
+    "unshaken": {
+      "server": 56669585,
+      "standalone": 287820144,
+      "shared": 128845933
+    },
+    "stock": {
+      "server": 21076348,
+      "standalone": 226700752,
+      "shared": 86363696
+    },
+    "trim": {
+      "server": 21076348,
+      "standalone": 222081296,
+      "shared": 86363696
+    }
+  },
+  "report_lines": {
+    "kept": 258,
+    "removed": 24,
+    "blocked": {
+      "dynamic-import": 92,
+      "eval": 31,
+      "native-code": 5,
+      "runtime-code": 41
+    }
+  }
+}
