@@ -1,0 +1,2840 @@
+{
+  "artifacts": {
+    "before1": "e6411dfd721555078516d8cb16cb97095ac0886365d20b9d7031fad1b979c0a7",
+    "after1": "e594fa34cd3bcb1f2354295a3f458532774a857e1a3994d0b7bfb490d1740a00",
+    "after2": "335455cf67ab4523f6976123250c9e84f5631128a3b94c7ee3389dcc93a64a39",
+    "before2": "a10b829f235494983bbcaf442b1c79c6c2f316648796269b73f4a344924402ca",
+    "jit": "1240890b8d5dd045b843a3bf266601f0e5ca801d130a7b64a64c2c56b8f515ec",
+    "shared": "2e09d20b8a4837f35463aa1ccf08f8e4f94015110b8135b2f71a197331ec8ad6",
+    "runtime": "0a879d426a206a753394fb6fc922511a1f19b932bba880a3f9c8762112909e12"
+  },
+  "launches": [
+    {
+      "round": 0,
+      "state": "fresh",
+      "mode": "before1",
+      "ready": {
+        "rss": 49976,
+        "anon": 3724,
+        "pss": 47566,
+        "binary": 44084,
+        "peak": 54300
+      },
+      "first": {
+        "rss": 101904,
+        "anon": 17544,
+        "pss": 99467,
+        "binary": 81936,
+        "peak": 101904
+      },
+      "settled": {
+        "rss": 99264,
+        "anon": 14904,
+        "pss": 96832,
+        "binary": 81936,
+        "peak": 101768
+      }
+    },
+    {
+      "round": 0,
+      "state": "fresh",
+      "mode": "after1",
+      "ready": {
+        "rss": 50640,
+        "anon": 3684,
+        "pss": 48237,
+        "binary": 44536,
+        "peak": 55252
+      },
+      "first": {
+        "rss": 104108,
+        "anon": 18604,
+        "pss": 101685,
+        "binary": 83084,
+        "peak": 104108
+      },
+      "settled": {
+        "rss": 100336,
+        "anon": 14832,
+        "pss": 97913,
+        "binary": 83084,
+        "peak": 104064
+      }
+    },
+    {
+      "round": 0,
+      "state": "fresh",
+      "mode": "after2",
+      "ready": {
+        "rss": 50768,
+        "anon": 3732,
+        "pss": 48373,
+        "binary": 44624,
+        "peak": 55240
+      },
+      "first": {
+        "rss": 102276,
+        "anon": 17100,
+        "pss": 99861,
+        "binary": 82764,
+        "peak": 102276
+      },
+      "settled": {
+        "rss": 100760,
+        "anon": 15584,
+        "pss": 98345,
+        "binary": 82764,
+        "peak": 102200
+      }
+    },
+    {
+      "round": 0,
+      "state": "fresh",
+      "mode": "before2",
+      "ready": {
+        "rss": 50600,
+        "anon": 3740,
+        "pss": 48176,
+        "binary": 44408,
+        "peak": 56784
+      },
+      "first": {
+        "rss": 102768,
+        "anon": 17912,
+        "pss": 100324,
+        "binary": 82404,
+        "peak": 102768
+      },
+      "settled": {
+        "rss": 100636,
+        "anon": 15780,
+        "pss": 98192,
+        "binary": 82404,
+        "peak": 102584
+      }
+    },
+    {
+      "round": 0,
+      "state": "retained",
+      "mode": "before1",
+      "ready": {
+        "rss": 48584,
+        "anon": 3560,
+        "pss": 46220,
+        "binary": 42780,
+        "peak": 48344
+      },
+      "first": {
+        "rss": 102156,
+        "anon": 17892,
+        "pss": 99772,
+        "binary": 81872,
+        "peak": 102156
+      },
+      "settled": {
+        "rss": 100040,
+        "anon": 15776,
+        "pss": 97656,
+        "binary": 81872,
+        "peak": 101864
+      }
+    },
+    {
+      "round": 0,
+      "state": "retained",
+      "mode": "after1",
+      "ready": {
+        "rss": 48752,
+        "anon": 3536,
+        "pss": 46386,
+        "binary": 43252,
+        "peak": 48420
+      },
+      "first": {
+        "rss": 102856,
+        "anon": 17444,
+        "pss": 100472,
+        "binary": 83020,
+        "peak": 102856
+      },
+      "settled": {
+        "rss": 101204,
+        "anon": 15792,
+        "pss": 98820,
+        "binary": 83020,
+        "peak": 102628
+      }
+    },
+    {
+      "round": 0,
+      "state": "retained",
+      "mode": "after2",
+      "ready": {
+        "rss": 49552,
+        "anon": 3712,
+        "pss": 47180,
+        "binary": 43440,
+        "peak": 49488
+      },
+      "first": {
+        "rss": 102732,
+        "anon": 17416,
+        "pss": 100340,
+        "binary": 82916,
+        "peak": 102732
+      },
+      "settled": {
+        "rss": 101104,
+        "anon": 15788,
+        "pss": 98712,
+        "binary": 82916,
+        "peak": 102596
+      }
+    },
+    {
+      "round": 0,
+      "state": "retained",
+      "mode": "before2",
+      "ready": {
+        "rss": 49256,
+        "anon": 3720,
+        "pss": 46836,
+        "binary": 43556,
+        "peak": 49128
+      },
+      "first": {
+        "rss": 101976,
+        "anon": 17236,
+        "pss": 99536,
+        "binary": 82292,
+        "peak": 101976
+      },
+      "settled": {
+        "rss": 99424,
+        "anon": 14684,
+        "pss": 96984,
+        "binary": 82292,
+        "peak": 101892
+      }
+    },
+    {
+      "round": 1,
+      "state": "retained",
+      "mode": "before1",
+      "ready": {
+        "rss": 49064,
+        "anon": 3724,
+        "pss": 46640,
+        "binary": 43292,
+        "peak": 48604
+      },
+      "first": {
+        "rss": 101524,
+        "anon": 17408,
+        "pss": 99080,
+        "binary": 81664,
+        "peak": 101524
+      },
+      "settled": {
+        "rss": 99884,
+        "anon": 15768,
+        "pss": 97440,
+        "binary": 81664,
+        "peak": 101268
+      }
+    },
+    {
+      "round": 1,
+      "state": "retained",
+      "mode": "after1",
+      "ready": {
+        "rss": 49668,
+        "anon": 3712,
+        "pss": 47248,
+        "binary": 43508,
+        "peak": 49248
+      },
+      "first": {
+        "rss": 102904,
+        "anon": 17436,
+        "pss": 100464,
+        "binary": 83020,
+        "peak": 102904
+      },
+      "settled": {
+        "rss": 101252,
+        "anon": 15784,
+        "pss": 98812,
+        "binary": 83020,
+        "peak": 102748
+      }
+    },
+    {
+      "round": 1,
+      "state": "retained",
+      "mode": "after2",
+      "ready": {
+        "rss": 49756,
+        "anon": 3676,
+        "pss": 47300,
+        "binary": 43584,
+        "peak": 49756
+      },
+      "first": {
+        "rss": 102504,
+        "anon": 17384,
+        "pss": 100028,
+        "binary": 82624,
+        "peak": 102504
+      },
+      "settled": {
+        "rss": 100896,
+        "anon": 15776,
+        "pss": 98420,
+        "binary": 82624,
+        "peak": 102272
+      }
+    },
+    {
+      "round": 1,
+      "state": "retained",
+      "mode": "before2",
+      "ready": {
+        "rss": 49708,
+        "anon": 3696,
+        "pss": 47284,
+        "binary": 43560,
+        "peak": 49644
+      },
+      "first": {
+        "rss": 102592,
+        "anon": 17924,
+        "pss": 100148,
+        "binary": 82216,
+        "peak": 102592
+      },
+      "settled": {
+        "rss": 100400,
+        "anon": 15732,
+        "pss": 97956,
+        "binary": 82216,
+        "peak": 102396
+      }
+    },
+    {
+      "round": 1,
+      "state": "fresh",
+      "mode": "before1",
+      "ready": {
+        "rss": 50200,
+        "anon": 3728,
+        "pss": 47776,
+        "binary": 44020,
+        "peak": 54528
+      },
+      "first": {
+        "rss": 101896,
+        "anon": 17572,
+        "pss": 99452,
+        "binary": 81872,
+        "peak": 101896
+      },
+      "settled": {
+        "rss": 100160,
+        "anon": 15836,
+        "pss": 97716,
+        "binary": 81872,
+        "peak": 101604
+      }
+    },
+    {
+      "round": 1,
+      "state": "fresh",
+      "mode": "after1",
+      "ready": {
+        "rss": 50636,
+        "anon": 3728,
+        "pss": 48231,
+        "binary": 44488,
+        "peak": 55076
+      },
+      "first": {
+        "rss": 103488,
+        "anon": 17904,
+        "pss": 101063,
+        "binary": 83164,
+        "peak": 103488
+      },
+      "settled": {
+        "rss": 100408,
+        "anon": 14824,
+        "pss": 97983,
+        "binary": 83164,
+        "peak": 103312
+      }
+    },
+    {
+      "round": 1,
+      "state": "fresh",
+      "mode": "after2",
+      "ready": {
+        "rss": 54640,
+        "anon": 3692,
+        "pss": 52215,
+        "binary": 44064,
+        "peak": 54640
+      },
+      "first": {
+        "rss": 103312,
+        "anon": 17904,
+        "pss": 100868,
+        "binary": 82956,
+        "peak": 103312
+      },
+      "settled": {
+        "rss": 101192,
+        "anon": 15784,
+        "pss": 98748,
+        "binary": 82956,
+        "peak": 103200
+      }
+    },
+    {
+      "round": 1,
+      "state": "fresh",
+      "mode": "before2",
+      "ready": {
+        "rss": 50432,
+        "anon": 3732,
+        "pss": 48012,
+        "binary": 44252,
+        "peak": 56600
+      },
+      "first": {
+        "rss": 102676,
+        "anon": 17924,
+        "pss": 100236,
+        "binary": 82304,
+        "peak": 102676
+      },
+      "settled": {
+        "rss": 100564,
+        "anon": 15812,
+        "pss": 98124,
+        "binary": 82304,
+        "peak": 102480
+      }
+    },
+    {
+      "round": 2,
+      "state": "fresh",
+      "mode": "before2",
+      "ready": {
+        "rss": 50460,
+        "anon": 3724,
+        "pss": 48072,
+        "binary": 44328,
+        "peak": 56636
+      },
+      "first": {
+        "rss": 102664,
+        "anon": 17900,
+        "pss": 100256,
+        "binary": 82356,
+        "peak": 102664
+      },
+      "settled": {
+        "rss": 100552,
+        "anon": 15788,
+        "pss": 98144,
+        "binary": 82356,
+        "peak": 102492
+      }
+    },
+    {
+      "round": 2,
+      "state": "fresh",
+      "mode": "after2",
+      "ready": {
+        "rss": 54984,
+        "anon": 3700,
+        "pss": 52560,
+        "binary": 44484,
+        "peak": 54852
+      },
+      "first": {
+        "rss": 103148,
+        "anon": 17516,
+        "pss": 100704,
+        "binary": 83180,
+        "peak": 103148
+      },
+      "settled": {
+        "rss": 100492,
+        "anon": 14860,
+        "pss": 98048,
+        "binary": 83180,
+        "peak": 102912
+      }
+    },
+    {
+      "round": 2,
+      "state": "fresh",
+      "mode": "after1",
+      "ready": {
+        "rss": 50780,
+        "anon": 3696,
+        "pss": 48392,
+        "binary": 44676,
+        "peak": 55252
+      },
+      "first": {
+        "rss": 103504,
+        "anon": 17872,
+        "pss": 101096,
+        "binary": 83224,
+        "peak": 103504
+      },
+      "settled": {
+        "rss": 101376,
+        "anon": 15744,
+        "pss": 98968,
+        "binary": 83224,
+        "peak": 103360
+      }
+    },
+    {
+      "round": 2,
+      "state": "fresh",
+      "mode": "before1",
+      "ready": {
+        "rss": 54380,
+        "anon": 3728,
+        "pss": 51924,
+        "binary": 43956,
+        "peak": 54252
+      },
+      "first": {
+        "rss": 101716,
+        "anon": 17556,
+        "pss": 99240,
+        "binary": 81664,
+        "peak": 101716
+      },
+      "settled": {
+        "rss": 99996,
+        "anon": 15836,
+        "pss": 97520,
+        "binary": 81664,
+        "peak": 101440
+      }
+    },
+    {
+      "round": 2,
+      "state": "retained",
+      "mode": "before2",
+      "ready": {
+        "rss": 49188,
+        "anon": 3632,
+        "pss": 46764,
+        "binary": 43508,
+        "peak": 48896
+      },
+      "first": {
+        "rss": 102796,
+        "anon": 17932,
+        "pss": 100352,
+        "binary": 82412,
+        "peak": 102796
+      },
+      "settled": {
+        "rss": 100600,
+        "anon": 15736,
+        "pss": 98156,
+        "binary": 82412,
+        "peak": 102592
+      }
+    },
+    {
+      "round": 2,
+      "state": "retained",
+      "mode": "after2",
+      "ready": {
+        "rss": 49432,
+        "anon": 3740,
+        "pss": 47008,
+        "binary": 43596,
+        "peak": 49276
+      },
+      "first": {
+        "rss": 102752,
+        "anon": 17160,
+        "pss": 100308,
+        "binary": 83140,
+        "peak": 102752
+      },
+      "settled": {
+        "rss": 101108,
+        "anon": 15516,
+        "pss": 98664,
+        "binary": 83140,
+        "peak": 102488
+      }
+    },
+    {
+      "round": 2,
+      "state": "retained",
+      "mode": "after1",
+      "ready": {
+        "rss": 49428,
+        "anon": 3732,
+        "pss": 47004,
+        "binary": 43648,
+        "peak": 49252
+      },
+      "first": {
+        "rss": 104640,
+        "anon": 18900,
+        "pss": 102196,
+        "binary": 83288,
+        "peak": 104640
+      },
+      "settled": {
+        "rss": 100596,
+        "anon": 14856,
+        "pss": 98152,
+        "binary": 83288,
+        "peak": 104492
+      }
+    },
+    {
+      "round": 2,
+      "state": "retained",
+      "mode": "before1",
+      "ready": {
+        "rss": 49404,
+        "anon": 3724,
+        "pss": 46980,
+        "binary": 43228,
+        "peak": 48916
+      },
+      "first": {
+        "rss": 102056,
+        "anon": 17940,
+        "pss": 99612,
+        "binary": 81664,
+        "peak": 102056
+      },
+      "settled": {
+        "rss": 99844,
+        "anon": 15728,
+        "pss": 97400,
+        "binary": 81664,
+        "peak": 101844
+      }
+    },
+    {
+      "round": 3,
+      "state": "retained",
+      "mode": "before2",
+      "ready": {
+        "rss": 48896,
+        "anon": 3560,
+        "pss": 46487,
+        "binary": 43060,
+        "peak": 48660
+      },
+      "first": {
+        "rss": 102764,
+        "anon": 17928,
+        "pss": 100335,
+        "binary": 82412,
+        "peak": 102764
+      },
+      "settled": {
+        "rss": 100644,
+        "anon": 15808,
+        "pss": 98215,
+        "binary": 82412,
+        "peak": 102628
+      }
+    },
+    {
+      "round": 3,
+      "state": "retained",
+      "mode": "after2",
+      "ready": {
+        "rss": 49188,
+        "anon": 3748,
+        "pss": 46785,
+        "binary": 43440,
+        "peak": 49092
+      },
+      "first": {
+        "rss": 102768,
+        "anon": 17728,
+        "pss": 100345,
+        "binary": 82620,
+        "peak": 102768
+      },
+      "settled": {
+        "rss": 100548,
+        "anon": 15508,
+        "pss": 98125,
+        "binary": 82620,
+        "peak": 102576
+      }
+    },
+    {
+      "round": 3,
+      "state": "retained",
+      "mode": "after1",
+      "ready": {
+        "rss": 49396,
+        "anon": 3712,
+        "pss": 46972,
+        "binary": 43508,
+        "peak": 49108
+      },
+      "first": {
+        "rss": 102920,
+        "anon": 17448,
+        "pss": 100476,
+        "binary": 83020,
+        "peak": 102920
+      },
+      "settled": {
+        "rss": 101260,
+        "anon": 15788,
+        "pss": 98815,
+        "binary": 83020,
+        "peak": 102752
+      }
+    },
+    {
+      "round": 3,
+      "state": "retained",
+      "mode": "before1",
+      "ready": {
+        "rss": 49500,
+        "anon": 3712,
+        "pss": 47044,
+        "binary": 43292,
+        "peak": 49500
+      },
+      "first": {
+        "rss": 102316,
+        "anon": 17948,
+        "pss": 99840,
+        "binary": 81872,
+        "peak": 102316
+      },
+      "settled": {
+        "rss": 100124,
+        "anon": 15756,
+        "pss": 97648,
+        "binary": 81872,
+        "peak": 102288
+      }
+    },
+    {
+      "round": 3,
+      "state": "fresh",
+      "mode": "before2",
+      "ready": {
+        "rss": 50520,
+        "anon": 3736,
+        "pss": 48096,
+        "binary": 44332,
+        "peak": 56812
+      },
+      "first": {
+        "rss": 102216,
+        "anon": 17548,
+        "pss": 99772,
+        "binary": 82216,
+        "peak": 102216
+      },
+      "settled": {
+        "rss": 100480,
+        "anon": 15812,
+        "pss": 98036,
+        "binary": 82216,
+        "peak": 102012
+      }
+    },
+    {
+      "round": 3,
+      "state": "fresh",
+      "mode": "after2",
+      "ready": {
+        "rss": 54488,
+        "anon": 3712,
+        "pss": 52064,
+        "binary": 44484,
+        "peak": 54864
+      },
+      "first": {
+        "rss": 103136,
+        "anon": 17524,
+        "pss": 100692,
+        "binary": 83160,
+        "peak": 103136
+      },
+      "settled": {
+        "rss": 101416,
+        "anon": 15804,
+        "pss": 98972,
+        "binary": 83160,
+        "peak": 103020
+      }
+    },
+    {
+      "round": 3,
+      "state": "fresh",
+      "mode": "after1",
+      "ready": {
+        "rss": 50664,
+        "anon": 3716,
+        "pss": 48292,
+        "binary": 44680,
+        "peak": 55124
+      },
+      "first": {
+        "rss": 103068,
+        "anon": 17524,
+        "pss": 100676,
+        "binary": 83148,
+        "peak": 103068
+      },
+      "settled": {
+        "rss": 101352,
+        "anon": 15808,
+        "pss": 98959,
+        "binary": 83148,
+        "peak": 102888
+      }
+    },
+    {
+      "round": 3,
+      "state": "fresh",
+      "mode": "before1",
+      "ready": {
+        "rss": 50248,
+        "anon": 3732,
+        "pss": 47792,
+        "binary": 44020,
+        "peak": 54684
+      },
+      "first": {
+        "rss": 101932,
+        "anon": 17564,
+        "pss": 99456,
+        "binary": 81872,
+        "peak": 101932
+      },
+      "settled": {
+        "rss": 100220,
+        "anon": 15852,
+        "pss": 97744,
+        "binary": 81872,
+        "peak": 101776
+      }
+    },
+    {
+      "round": 4,
+      "state": "fresh",
+      "mode": "before1",
+      "ready": {
+        "rss": 53900,
+        "anon": 3736,
+        "pss": 51476,
+        "binary": 43956,
+        "peak": 54212
+      },
+      "first": {
+        "rss": 101704,
+        "anon": 17524,
+        "pss": 99260,
+        "binary": 81728,
+        "peak": 101704
+      },
+      "settled": {
+        "rss": 99036,
+        "anon": 14856,
+        "pss": 96592,
+        "binary": 81728,
+        "peak": 101460
+      }
+    },
+    {
+      "round": 4,
+      "state": "fresh",
+      "mode": "after1",
+      "ready": {
+        "rss": 54876,
+        "anon": 3640,
+        "pss": 52471,
+        "binary": 48944,
+        "peak": 54872
+      },
+      "first": {
+        "rss": 103048,
+        "anon": 17528,
+        "pss": 100623,
+        "binary": 83100,
+        "peak": 103048
+      },
+      "settled": {
+        "rss": 101300,
+        "anon": 15780,
+        "pss": 98875,
+        "binary": 83100,
+        "peak": 102864
+      }
+    },
+    {
+      "round": 4,
+      "state": "fresh",
+      "mode": "after2",
+      "ready": {
+        "rss": 50432,
+        "anon": 3708,
+        "pss": 48012,
+        "binary": 44276,
+        "peak": 54928
+      },
+      "first": {
+        "rss": 103808,
+        "anon": 18340,
+        "pss": 101368,
+        "binary": 83020,
+        "peak": 103808
+      },
+      "settled": {
+        "rss": 100372,
+        "anon": 14904,
+        "pss": 97932,
+        "binary": 83020,
+        "peak": 103708
+      }
+    },
+    {
+      "round": 4,
+      "state": "fresh",
+      "mode": "before2",
+      "ready": {
+        "rss": 50488,
+        "anon": 3740,
+        "pss": 48085,
+        "binary": 44328,
+        "peak": 56672
+      },
+      "first": {
+        "rss": 103192,
+        "anon": 18416,
+        "pss": 100769,
+        "binary": 82356,
+        "peak": 103192
+      },
+      "settled": {
+        "rss": 99332,
+        "anon": 14556,
+        "pss": 96909,
+        "binary": 82356,
+        "peak": 103144
+      }
+    },
+    {
+      "round": 4,
+      "state": "retained",
+      "mode": "before1",
+      "ready": {
+        "rss": 49132,
+        "anon": 3740,
+        "pss": 46729,
+        "binary": 43228,
+        "peak": 48780
+      },
+      "first": {
+        "rss": 102016,
+        "anon": 17948,
+        "pss": 99593,
+        "binary": 81648,
+        "peak": 102016
+      },
+      "settled": {
+        "rss": 99808,
+        "anon": 15740,
+        "pss": 97385,
+        "binary": 81648,
+        "peak": 101732
+      }
+    },
+    {
+      "round": 4,
+      "state": "retained",
+      "mode": "after1",
+      "ready": {
+        "rss": 49824,
+        "anon": 3724,
+        "pss": 47400,
+        "binary": 43648,
+        "peak": 49824
+      },
+      "first": {
+        "rss": 102864,
+        "anon": 17188,
+        "pss": 100420,
+        "binary": 83224,
+        "peak": 102864
+      },
+      "settled": {
+        "rss": 101232,
+        "anon": 15556,
+        "pss": 98788,
+        "binary": 83224,
+        "peak": 102700
+      }
+    },
+    {
+      "round": 4,
+      "state": "retained",
+      "mode": "after2",
+      "ready": {
+        "rss": 49296,
+        "anon": 3696,
+        "pss": 46887,
+        "binary": 43468,
+        "peak": 49212
+      },
+      "first": {
+        "rss": 102972,
+        "anon": 17408,
+        "pss": 100543,
+        "binary": 83140,
+        "peak": 102972
+      },
+      "settled": {
+        "rss": 101356,
+        "anon": 15792,
+        "pss": 98927,
+        "binary": 83140,
+        "peak": 102780
+      }
+    },
+    {
+      "round": 4,
+      "state": "retained",
+      "mode": "before2",
+      "ready": {
+        "rss": 49716,
+        "anon": 3708,
+        "pss": 47292,
+        "binary": 43556,
+        "peak": 49652
+      },
+      "first": {
+        "rss": 102204,
+        "anon": 17396,
+        "pss": 99760,
+        "binary": 82356,
+        "peak": 102204
+      },
+      "settled": {
+        "rss": 100580,
+        "anon": 15772,
+        "pss": 98136,
+        "binary": 82356,
+        "peak": 101896
+      }
+    },
+    {
+      "round": 5,
+      "state": "retained",
+      "mode": "before1",
+      "ready": {
+        "rss": 49352,
+        "anon": 3704,
+        "pss": 46949,
+        "binary": 43228,
+        "peak": 49224
+      },
+      "first": {
+        "rss": 102032,
+        "anon": 17948,
+        "pss": 99609,
+        "binary": 81664,
+        "peak": 102032
+      },
+      "settled": {
+        "rss": 99820,
+        "anon": 15736,
+        "pss": 97397,
+        "binary": 81664,
+        "peak": 101940
+      }
+    },
+    {
+      "round": 5,
+      "state": "retained",
+      "mode": "after1",
+      "ready": {
+        "rss": 49616,
+        "anon": 3704,
+        "pss": 47192,
+        "binary": 43460,
+        "peak": 49552
+      },
+      "first": {
+        "rss": 103004,
+        "anon": 17452,
+        "pss": 100546,
+        "binary": 83100,
+        "peak": 103004
+      },
+      "settled": {
+        "rss": 101352,
+        "anon": 15800,
+        "pss": 98908,
+        "binary": 83100,
+        "peak": 102832
+      }
+    },
+    {
+      "round": 5,
+      "state": "retained",
+      "mode": "after2",
+      "ready": {
+        "rss": 49028,
+        "anon": 3620,
+        "pss": 46604,
+        "binary": 43084,
+        "peak": 48808
+      },
+      "first": {
+        "rss": 103156,
+        "anon": 17748,
+        "pss": 100710,
+        "binary": 82956,
+        "peak": 103156
+      },
+      "settled": {
+        "rss": 101196,
+        "anon": 15788,
+        "pss": 98752,
+        "binary": 82956,
+        "peak": 102980
+      }
+    },
+    {
+      "round": 5,
+      "state": "retained",
+      "mode": "before2",
+      "ready": {
+        "rss": 49176,
+        "anon": 3712,
+        "pss": 46752,
+        "binary": 43480,
+        "peak": 49096
+      },
+      "first": {
+        "rss": 102692,
+        "anon": 17936,
+        "pss": 100248,
+        "binary": 82304,
+        "peak": 102692
+      },
+      "settled": {
+        "rss": 100484,
+        "anon": 15728,
+        "pss": 98040,
+        "binary": 82304,
+        "peak": 102484
+      }
+    },
+    {
+      "round": 5,
+      "state": "fresh",
+      "mode": "before1",
+      "ready": {
+        "rss": 50092,
+        "anon": 3748,
+        "pss": 47668,
+        "binary": 43892,
+        "peak": 54448
+      },
+      "first": {
+        "rss": 101660,
+        "anon": 17560,
+        "pss": 99216,
+        "binary": 81648,
+        "peak": 101660
+      },
+      "settled": {
+        "rss": 99932,
+        "anon": 15832,
+        "pss": 97488,
+        "binary": 81648,
+        "peak": 101444
+      }
+    },
+    {
+      "round": 5,
+      "state": "fresh",
+      "mode": "after1",
+      "ready": {
+        "rss": 50668,
+        "anon": 3728,
+        "pss": 48244,
+        "binary": 44488,
+        "peak": 55236
+      },
+      "first": {
+        "rss": 103120,
+        "anon": 17504,
+        "pss": 100676,
+        "binary": 83164,
+        "peak": 103120
+      },
+      "settled": {
+        "rss": 100460,
+        "anon": 14844,
+        "pss": 98016,
+        "binary": 83164,
+        "peak": 102896
+      }
+    },
+    {
+      "round": 5,
+      "state": "fresh",
+      "mode": "after2",
+      "ready": {
+        "rss": 50408,
+        "anon": 3708,
+        "pss": 47999,
+        "binary": 44276,
+        "peak": 54752
+      },
+      "first": {
+        "rss": 102908,
+        "anon": 17528,
+        "pss": 100479,
+        "binary": 82956,
+        "peak": 102908
+      },
+      "settled": {
+        "rss": 101188,
+        "anon": 15808,
+        "pss": 98759,
+        "binary": 82956,
+        "peak": 102724
+      }
+    },
+    {
+      "round": 5,
+      "state": "fresh",
+      "mode": "before2",
+      "ready": {
+        "rss": 50520,
+        "anon": 3740,
+        "pss": 48096,
+        "binary": 44328,
+        "peak": 56616
+      },
+      "first": {
+        "rss": 102252,
+        "anon": 17572,
+        "pss": 99808,
+        "binary": 82228,
+        "peak": 102252
+      },
+      "settled": {
+        "rss": 100508,
+        "anon": 15828,
+        "pss": 98064,
+        "binary": 82228,
+        "peak": 102152
+      }
+    },
+    {
+      "round": 6,
+      "state": "fresh",
+      "mode": "before2",
+      "ready": {
+        "rss": 50512,
+        "anon": 3728,
+        "pss": 48088,
+        "binary": 44332,
+        "peak": 56684
+      },
+      "first": {
+        "rss": 102580,
+        "anon": 17912,
+        "pss": 100136,
+        "binary": 82216,
+        "peak": 102580
+      },
+      "settled": {
+        "rss": 100452,
+        "anon": 15784,
+        "pss": 98008,
+        "binary": 82216,
+        "peak": 102332
+      }
+    },
+    {
+      "round": 6,
+      "state": "fresh",
+      "mode": "after2",
+      "ready": {
+        "rss": 50608,
+        "anon": 3736,
+        "pss": 48184,
+        "binary": 44484,
+        "peak": 55076
+      },
+      "first": {
+        "rss": 103144,
+        "anon": 17532,
+        "pss": 100700,
+        "binary": 83160,
+        "peak": 103144
+      },
+      "settled": {
+        "rss": 101412,
+        "anon": 15800,
+        "pss": 98968,
+        "binary": 83160,
+        "peak": 103020
+      }
+    },
+    {
+      "round": 6,
+      "state": "fresh",
+      "mode": "after1",
+      "ready": {
+        "rss": 50848,
+        "anon": 3716,
+        "pss": 48424,
+        "binary": 44680,
+        "peak": 55428
+      },
+      "first": {
+        "rss": 103188,
+        "anon": 17524,
+        "pss": 100744,
+        "binary": 83212,
+        "peak": 103188
+      },
+      "settled": {
+        "rss": 100488,
+        "anon": 14824,
+        "pss": 98044,
+        "binary": 83212,
+        "peak": 103008
+      }
+    },
+    {
+      "round": 6,
+      "state": "fresh",
+      "mode": "before1",
+      "ready": {
+        "rss": 50132,
+        "anon": 3744,
+        "pss": 47673,
+        "binary": 43892,
+        "peak": 54620
+      },
+      "first": {
+        "rss": 102056,
+        "anon": 17912,
+        "pss": 99580,
+        "binary": 81648,
+        "peak": 102056
+      },
+      "settled": {
+        "rss": 99932,
+        "anon": 15788,
+        "pss": 97456,
+        "binary": 81648,
+        "peak": 101872
+      }
+    },
+    {
+      "round": 6,
+      "state": "retained",
+      "mode": "before2",
+      "ready": {
+        "rss": 48912,
+        "anon": 3548,
+        "pss": 46487,
+        "binary": 43252,
+        "peak": 48648
+      },
+      "first": {
+        "rss": 102900,
+        "anon": 17972,
+        "pss": 100456,
+        "binary": 82476,
+        "peak": 102900
+      },
+      "settled": {
+        "rss": 99768,
+        "anon": 14840,
+        "pss": 97324,
+        "binary": 82476,
+        "peak": 102592
+      }
+    },
+    {
+      "round": 6,
+      "state": "retained",
+      "mode": "after2",
+      "ready": {
+        "rss": 49172,
+        "anon": 3700,
+        "pss": 46748,
+        "binary": 43440,
+        "peak": 48976
+      },
+      "first": {
+        "rss": 102868,
+        "anon": 17424,
+        "pss": 100424,
+        "binary": 82992,
+        "peak": 102868
+      },
+      "settled": {
+        "rss": 101220,
+        "anon": 15776,
+        "pss": 98776,
+        "binary": 82992,
+        "peak": 102788
+      }
+    },
+    {
+      "round": 6,
+      "state": "retained",
+      "mode": "after1",
+      "ready": {
+        "rss": 49372,
+        "anon": 3716,
+        "pss": 46948,
+        "binary": 43460,
+        "peak": 49060
+      },
+      "first": {
+        "rss": 103484,
+        "anon": 17932,
+        "pss": 101040,
+        "binary": 83100,
+        "peak": 103484
+      },
+      "settled": {
+        "rss": 101276,
+        "anon": 15724,
+        "pss": 98832,
+        "binary": 83100,
+        "peak": 103472
+      }
+    },
+    {
+      "round": 6,
+      "state": "retained",
+      "mode": "before1",
+      "ready": {
+        "rss": 48304,
+        "anon": 3516,
+        "pss": 45880,
+        "binary": 42760,
+        "peak": 48260
+      },
+      "first": {
+        "rss": 101824,
+        "anon": 17436,
+        "pss": 99380,
+        "binary": 81936,
+        "peak": 101824
+      },
+      "settled": {
+        "rss": 99288,
+        "anon": 14900,
+        "pss": 96844,
+        "binary": 81936,
+        "peak": 101604
+      }
+    },
+    {
+      "round": 7,
+      "state": "retained",
+      "mode": "before2",
+      "ready": {
+        "rss": 49208,
+        "anon": 3708,
+        "pss": 46820,
+        "binary": 43432,
+        "peak": 49016
+      },
+      "first": {
+        "rss": 101904,
+        "anon": 17452,
+        "pss": 99496,
+        "binary": 82044,
+        "peak": 101904
+      },
+      "settled": {
+        "rss": 100252,
+        "anon": 15800,
+        "pss": 97844,
+        "binary": 82044,
+        "peak": 101860
+      }
+    },
+    {
+      "round": 7,
+      "state": "retained",
+      "mode": "after2",
+      "ready": {
+        "rss": 49708,
+        "anon": 3704,
+        "pss": 47320,
+        "binary": 43596,
+        "peak": 49708
+      },
+      "first": {
+        "rss": 103208,
+        "anon": 17976,
+        "pss": 100800,
+        "binary": 82824,
+        "peak": 103208
+      },
+      "settled": {
+        "rss": 100036,
+        "anon": 14804,
+        "pss": 97628,
+        "binary": 82824,
+        "peak": 103088
+      }
+    },
+    {
+      "round": 7,
+      "state": "retained",
+      "mode": "after1",
+      "ready": {
+        "rss": 49124,
+        "anon": 3584,
+        "pss": 46719,
+        "binary": 43460,
+        "peak": 48940
+      },
+      "first": {
+        "rss": 104692,
+        "anon": 19060,
+        "pss": 102267,
+        "binary": 83212,
+        "peak": 104692
+      },
+      "settled": {
+        "rss": 100444,
+        "anon": 14812,
+        "pss": 98019,
+        "binary": 83212,
+        "peak": 104512
+      }
+    },
+    {
+      "round": 7,
+      "state": "retained",
+      "mode": "before1",
+      "ready": {
+        "rss": 49280,
+        "anon": 3664,
+        "pss": 46856,
+        "binary": 43164,
+        "peak": 49216
+      },
+      "first": {
+        "rss": 101876,
+        "anon": 17776,
+        "pss": 99432,
+        "binary": 81648,
+        "peak": 101876
+      },
+      "settled": {
+        "rss": 98648,
+        "anon": 14548,
+        "pss": 96204,
+        "binary": 81648,
+        "peak": 101764
+      }
+    },
+    {
+      "round": 7,
+      "state": "fresh",
+      "mode": "before2",
+      "ready": {
+        "rss": 50304,
+        "anon": 3736,
+        "pss": 47848,
+        "binary": 44328,
+        "peak": 56552
+      },
+      "first": {
+        "rss": 102508,
+        "anon": 17864,
+        "pss": 100032,
+        "binary": 82148,
+        "peak": 102508
+      },
+      "settled": {
+        "rss": 100452,
+        "anon": 15808,
+        "pss": 97976,
+        "binary": 82148,
+        "peak": 102244
+      }
+    },
+    {
+      "round": 7,
+      "state": "fresh",
+      "mode": "after2",
+      "ready": {
+        "rss": 50640,
+        "anon": 3704,
+        "pss": 48216,
+        "binary": 44484,
+        "peak": 55012
+      },
+      "first": {
+        "rss": 103144,
+        "anon": 17896,
+        "pss": 100700,
+        "binary": 82796,
+        "peak": 103144
+      },
+      "settled": {
+        "rss": 100072,
+        "anon": 14824,
+        "pss": 97628,
+        "binary": 82796,
+        "peak": 102912
+      }
+    },
+    {
+      "round": 7,
+      "state": "fresh",
+      "mode": "after1",
+      "ready": {
+        "rss": 50652,
+        "anon": 3716,
+        "pss": 48280,
+        "binary": 44536,
+        "peak": 55168
+      },
+      "first": {
+        "rss": 103340,
+        "anon": 17920,
+        "pss": 100948,
+        "binary": 83020,
+        "peak": 103340
+      },
+      "settled": {
+        "rss": 101208,
+        "anon": 15788,
+        "pss": 98816,
+        "binary": 83020,
+        "peak": 103212
+      }
+    },
+    {
+      "round": 7,
+      "state": "fresh",
+      "mode": "before1",
+      "ready": {
+        "rss": 49972,
+        "anon": 3724,
+        "pss": 47567,
+        "binary": 43892,
+        "peak": 54544
+      },
+      "first": {
+        "rss": 101968,
+        "anon": 17900,
+        "pss": 99543,
+        "binary": 81648,
+        "peak": 101968
+      },
+      "settled": {
+        "rss": 99852,
+        "anon": 15784,
+        "pss": 97427,
+        "binary": 81648,
+        "peak": 101796
+      }
+    }
+  ],
+  "runs": [
+    {
+      "round": 0,
+      "mode": "jit",
+      "idle": {
+        "rss": 241396,
+        "anon": 117232,
+        "pss": 239017,
+        "binary": 121812,
+        "peak": 250680
+      },
+      "phases": {
+        "api": {
+          "all": {
+            "count": 84392,
+            "p50_us": 531,
+            "p95_us": 835,
+            "p99_us": 1233
+          },
+          "routes": {
+            "/api/recent-contacts": {
+              "count": 84392,
+              "p50_us": 531,
+              "p95_us": 835,
+              "p99_us": 1233
+            }
+          },
+          "rps": 14064.89762390229,
+          "seconds": 6.000185871,
+          "server_cpu_ms": 3250,
+          "client_cpu_ms": 3210,
+          "peak_sample_kib": 271224,
+          "end": {
+            "rss": 271248,
+            "anon": 147020,
+            "pss": 268869,
+            "binary": 121876,
+            "peak": 273352
+          }
+        },
+        "ssr": {
+          "all": {
+            "count": 15276,
+            "p50_us": 5500,
+            "p95_us": 13222,
+            "p99_us": 18968
+          },
+          "routes": {
+            "/angular": {
+              "count": 3819,
+              "p50_us": 5785,
+              "p95_us": 13394,
+              "p99_us": 18841
+            },
+            "/react": {
+              "count": 3818,
+              "p50_us": 3935,
+              "p95_us": 10465,
+              "p99_us": 15671
+            },
+            "/svelte": {
+              "count": 3820,
+              "p50_us": 6196,
+              "p95_us": 14111,
+              "p99_us": 19293
+            },
+            "/vue": {
+              "count": 3819,
+              "p50_us": 6283,
+              "p95_us": 13979,
+              "p99_us": 20077
+            }
+          },
+          "rps": 1272.4235704913667,
+          "seconds": 12.005436204,
+          "server_cpu_ms": 14970,
+          "client_cpu_ms": 1920,
+          "peak_sample_kib": 403356,
+          "end": {
+            "rss": 362636,
+            "anon": 236644,
+            "pss": 360195,
+            "binary": 123576,
+            "peak": 403628
+          }
+        },
+        "static": {
+          "all": {
+            "count": 22932,
+            "p50_us": 1216,
+            "p95_us": 2492,
+            "p99_us": 4988
+          },
+          "routes": {
+            "/html": {
+              "count": 11467,
+              "p50_us": 1236,
+              "p95_us": 2468,
+              "p99_us": 4840
+            },
+            "/htmx": {
+              "count": 11465,
+              "p50_us": 1195,
+              "p95_us": 2543,
+              "p99_us": 5123
+            }
+          },
+          "rps": 5731.071778034744,
+          "seconds": 4.001345802,
+          "server_cpu_ms": 4400,
+          "client_cpu_ms": 1760,
+          "peak_sample_kib": 398012,
+          "end": {
+            "rss": 326572,
+            "anon": 200452,
+            "pss": 324131,
+            "binary": 123704,
+            "peak": 403628
+          }
+        }
+      },
+      "idle_cpu_ms": 10,
+      "settled": {
+        "rss": 301944,
+        "anon": 175824,
+        "pss": 299503,
+        "binary": 123704,
+        "peak": 403628
+      }
+    },
+    {
+      "round": 0,
+      "mode": "after1",
+      "idle": {
+        "rss": 101252,
+        "anon": 15820,
+        "pss": 98860,
+        "binary": 83032,
+        "peak": 102776
+      },
+      "phases": {
+        "api": {
+          "all": {
+            "count": 70105,
+            "p50_us": 627,
+            "p95_us": 1084,
+            "p99_us": 1617
+          },
+          "routes": {
+            "/api/recent-contacts": {
+              "count": 70105,
+              "p50_us": 627,
+              "p95_us": 1084,
+              "p99_us": 1617
+            }
+          },
+          "rps": 11681.211150867935,
+          "seconds": 6.001518087,
+          "server_cpu_ms": 3970,
+          "client_cpu_ms": 3140,
+          "peak_sample_kib": 110060,
+          "end": {
+            "rss": 105064,
+            "anon": 19280,
+            "pss": 102659,
+            "binary": 83384,
+            "peak": 110288
+          }
+        },
+        "ssr": {
+          "all": {
+            "count": 12807,
+            "p50_us": 6638,
+            "p95_us": 15843,
+            "p99_us": 20967
+          },
+          "routes": {
+            "/angular": {
+              "count": 3203,
+              "p50_us": 6892,
+              "p95_us": 16591,
+              "p99_us": 21429
+            },
+            "/react": {
+              "count": 3201,
+              "p50_us": 4688,
+              "p95_us": 13250,
+              "p99_us": 18765
+            },
+            "/svelte": {
+              "count": 3200,
+              "p50_us": 7534,
+              "p95_us": 16188,
+              "p99_us": 20765
+            },
+            "/vue": {
+              "count": 3203,
+              "p50_us": 7591,
+              "p95_us": 16297,
+              "p99_us": 21856
+            }
+          },
+          "rps": 1066.7974207065422,
+          "seconds": 12.005090893,
+          "server_cpu_ms": 12100,
+          "client_cpu_ms": 1700,
+          "peak_sample_kib": 122792,
+          "end": {
+            "rss": 122388,
+            "anon": 31408,
+            "pss": 119983,
+            "binary": 88584,
+            "peak": 122692
+          }
+        },
+        "static": {
+          "all": {
+            "count": 16588,
+            "p50_us": 1676,
+            "p95_us": 3752,
+            "p99_us": 6097
+          },
+          "routes": {
+            "/html": {
+              "count": 8294,
+              "p50_us": 1713,
+              "p95_us": 3741,
+              "p99_us": 6001
+            },
+            "/htmx": {
+              "count": 8294,
+              "p50_us": 1641,
+              "p95_us": 3789,
+              "p99_us": 6218
+            }
+          },
+          "rps": 4145.358960167003,
+          "seconds": 4.001583496,
+          "server_cpu_ms": 4250,
+          "client_cpu_ms": 1450,
+          "peak_sample_kib": 126636,
+          "end": {
+            "rss": 123396,
+            "anon": 33168,
+            "pss": 120991,
+            "binary": 87832,
+            "peak": 126416
+          }
+        }
+      },
+      "idle_cpu_ms": 20,
+      "settled": {
+        "rss": 110172,
+        "anon": 19944,
+        "pss": 107758,
+        "binary": 87832,
+        "peak": 126416
+      }
+    },
+    {
+      "round": 0,
+      "mode": "shared",
+      "idle": {
+        "rss": 99336,
+        "anon": 16592,
+        "pss": 96942,
+        "binary": 43448,
+        "peak": 101432
+      },
+      "phases": {
+        "api": {
+          "all": {
+            "count": 67441,
+            "p50_us": 645,
+            "p95_us": 1145,
+            "p99_us": 1771
+          },
+          "routes": {
+            "/api/recent-contacts": {
+              "count": 67441,
+              "p50_us": 645,
+              "p95_us": 1145,
+              "p99_us": 1771
+            }
+          },
+          "rps": 11239.464069035272,
+          "seconds": 6.00037507,
+          "server_cpu_ms": 3980,
+          "client_cpu_ms": 3110,
+          "peak_sample_kib": 107556,
+          "end": {
+            "rss": 103564,
+            "anon": 20432,
+            "pss": 101171,
+            "binary": 43772,
+            "peak": 108616
+          }
+        },
+        "ssr": {
+          "all": {
+            "count": 13392,
+            "p50_us": 6412,
+            "p95_us": 14908,
+            "p99_us": 19185
+          },
+          "routes": {
+            "/angular": {
+              "count": 3348,
+              "p50_us": 6245,
+              "p95_us": 14349,
+              "p99_us": 19517
+            },
+            "/react": {
+              "count": 3348,
+              "p50_us": 4062,
+              "p95_us": 10803,
+              "p99_us": 14644
+            },
+            "/svelte": {
+              "count": 3348,
+              "p50_us": 8092,
+              "p95_us": 16300,
+              "p99_us": 20547
+            },
+            "/vue": {
+              "count": 3348,
+              "p50_us": 7708,
+              "p95_us": 15590,
+              "p99_us": 19492
+            }
+          },
+          "rps": 1115.3190388007895,
+          "seconds": 12.007326634,
+          "server_cpu_ms": 12150,
+          "client_cpu_ms": 1860,
+          "peak_sample_kib": 120464,
+          "end": {
+            "rss": 119956,
+            "anon": 32832,
+            "pss": 117561,
+            "binary": 44364,
+            "peak": 120476
+          }
+        },
+        "static": {
+          "all": {
+            "count": 16103,
+            "p50_us": 1737,
+            "p95_us": 3867,
+            "p99_us": 6013
+          },
+          "routes": {
+            "/html": {
+              "count": 8051,
+              "p50_us": 1765,
+              "p95_us": 3875,
+              "p99_us": 6054
+            },
+            "/htmx": {
+              "count": 8052,
+              "p50_us": 1706,
+              "p95_us": 3858,
+              "p99_us": 5983
+            }
+          },
+          "rps": 4022.9408276895792,
+          "seconds": 4.002793153,
+          "server_cpu_ms": 4270,
+          "client_cpu_ms": 1560,
+          "peak_sample_kib": 124420,
+          "end": {
+            "rss": 121520,
+            "anon": 34652,
+            "pss": 119122,
+            "binary": 44348,
+            "peak": 124800
+          }
+        }
+      },
+      "idle_cpu_ms": 10,
+      "settled": {
+        "rss": 108208,
+        "anon": 21340,
+        "pss": 105795,
+        "binary": 44348,
+        "peak": 124800
+      }
+    },
+    {
+      "round": 1,
+      "mode": "after1",
+      "idle": {
+        "rss": 100496,
+        "anon": 15820,
+        "pss": 98064,
+        "binary": 82284,
+        "peak": 102032
+      },
+      "phases": {
+        "api": {
+          "all": {
+            "count": 83343,
+            "p50_us": 532,
+            "p95_us": 911,
+            "p99_us": 1231
+          },
+          "routes": {
+            "/api/recent-contacts": {
+              "count": 83343,
+              "p50_us": 532,
+              "p95_us": 911,
+              "p99_us": 1231
+            }
+          },
+          "rps": 13887.149403487447,
+          "seconds": 6.001447639,
+          "server_cpu_ms": 3710,
+          "client_cpu_ms": 3370,
+          "peak_sample_kib": 109404,
+          "end": {
+            "rss": 104420,
+            "anon": 19360,
+            "pss": 101988,
+            "binary": 82668,
+            "peak": 109640
+          }
+        },
+        "ssr": {
+          "all": {
+            "count": 20088,
+            "p50_us": 4284,
+            "p95_us": 9663,
+            "p99_us": 13070
+          },
+          "routes": {
+            "/angular": {
+              "count": 5020,
+              "p50_us": 4893,
+              "p95_us": 10345,
+              "p99_us": 13853
+            },
+            "/react": {
+              "count": 5022,
+              "p50_us": 3329,
+              "p95_us": 8408,
+              "p99_us": 11342
+            },
+            "/svelte": {
+              "count": 5022,
+              "p50_us": 4332,
+              "p95_us": 9773,
+              "p99_us": 13562
+            },
+            "/vue": {
+              "count": 5024,
+              "p50_us": 4523,
+              "p95_us": 9882,
+              "p99_us": 13978
+            }
+          },
+          "rps": 1673.779395457234,
+          "seconds": 12.001581603,
+          "server_cpu_ms": 12170,
+          "client_cpu_ms": 1790,
+          "peak_sample_kib": 122680,
+          "end": {
+            "rss": 122372,
+            "anon": 32068,
+            "pss": 119944,
+            "binary": 87916,
+            "peak": 122532
+          }
+        },
+        "static": {
+          "all": {
+            "count": 27629,
+            "p50_us": 1052,
+            "p95_us": 1903,
+            "p99_us": 2982
+          },
+          "routes": {
+            "/html": {
+              "count": 13814,
+              "p50_us": 1067,
+              "p95_us": 1912,
+              "p99_us": 2983
+            },
+            "/htmx": {
+              "count": 13815,
+              "p50_us": 1035,
+              "p95_us": 1892,
+              "p99_us": 2935
+            }
+          },
+          "rps": 6905.472427814993,
+          "seconds": 4.00102966,
+          "server_cpu_ms": 4370,
+          "client_cpu_ms": 1870,
+          "peak_sample_kib": 125492,
+          "end": {
+            "rss": 124140,
+            "anon": 33836,
+            "pss": 121712,
+            "binary": 87916,
+            "peak": 126572
+          }
+        }
+      },
+      "idle_cpu_ms": 0,
+      "settled": {
+        "rss": 109780,
+        "anon": 19476,
+        "pss": 107352,
+        "binary": 87916,
+        "peak": 126572
+      }
+    },
+    {
+      "round": 1,
+      "mode": "shared",
+      "idle": {
+        "rss": 98884,
+        "anon": 15532,
+        "pss": 96472,
+        "binary": 44016,
+        "peak": 102104
+      },
+      "phases": {
+        "api": {
+          "all": {
+            "count": 92544,
+            "p50_us": 480,
+            "p95_us": 817,
+            "p99_us": 1117
+          },
+          "routes": {
+            "/api/recent-contacts": {
+              "count": 92544,
+              "p50_us": 480,
+              "p95_us": 817,
+              "p99_us": 1117
+            }
+          },
+          "rps": 15420.97763488285,
+          "seconds": 6.001175943,
+          "server_cpu_ms": 3440,
+          "client_cpu_ms": 3150,
+          "peak_sample_kib": 109060,
+          "end": {
+            "rss": 108884,
+            "anon": 25148,
+            "pss": 106472,
+            "binary": 44336,
+            "peak": 109392
+          }
+        },
+        "ssr": {
+          "all": {
+            "count": 21043,
+            "p50_us": 4196,
+            "p95_us": 8984,
+            "p99_us": 11284
+          },
+          "routes": {
+            "/angular": {
+              "count": 5261,
+              "p50_us": 4823,
+              "p95_us": 9537,
+              "p99_us": 11972
+            },
+            "/react": {
+              "count": 5260,
+              "p50_us": 3206,
+              "p95_us": 7790,
+              "p99_us": 10443
+            },
+            "/svelte": {
+              "count": 5260,
+              "p50_us": 4262,
+              "p95_us": 8995,
+              "p99_us": 11295
+            },
+            "/vue": {
+              "count": 5262,
+              "p50_us": 4460,
+              "p95_us": 9027,
+              "p99_us": 11410
+            }
+          },
+          "rps": 1752.9525941113657,
+          "seconds": 12.004317784,
+          "server_cpu_ms": 12180,
+          "client_cpu_ms": 1860,
+          "peak_sample_kib": 124868,
+          "end": {
+            "rss": 124704,
+            "anon": 35596,
+            "pss": 122292,
+            "binary": 45392,
+            "peak": 124764
+          }
+        },
+        "static": {
+          "all": {
+            "count": 26383,
+            "p50_us": 1081,
+            "p95_us": 2121,
+            "p99_us": 3261
+          },
+          "routes": {
+            "/html": {
+              "count": 13192,
+              "p50_us": 1096,
+              "p95_us": 2136,
+              "p99_us": 3272
+            },
+            "/htmx": {
+              "count": 13191,
+              "p50_us": 1065,
+              "p95_us": 2111,
+              "p99_us": 3235
+            }
+          },
+          "rps": 6593.596341868852,
+          "seconds": 4.001306515,
+          "server_cpu_ms": 4460,
+          "client_cpu_ms": 1910,
+          "peak_sample_kib": 127996,
+          "end": {
+            "rss": 127232,
+            "anon": 38060,
+            "pss": 124839,
+            "binary": 45392,
+            "peak": 128012
+          }
+        }
+      },
+      "idle_cpu_ms": 10,
+      "settled": {
+        "rss": 111628,
+        "anon": 22456,
+        "pss": 109235,
+        "binary": 45392,
+        "peak": 128012
+      }
+    },
+    {
+      "round": 1,
+      "mode": "jit",
+      "idle": {
+        "rss": 232704,
+        "anon": 109304,
+        "pss": 230274,
+        "binary": 121064,
+        "peak": 254636
+      },
+      "phases": {
+        "api": {
+          "all": {
+            "count": 68020,
+            "p50_us": 601,
+            "p95_us": 1184,
+            "p99_us": 3375
+          },
+          "routes": {
+            "/api/recent-contacts": {
+              "count": 68020,
+              "p50_us": 601,
+              "p95_us": 1184,
+              "p99_us": 3375
+            }
+          },
+          "rps": 11335.577423474993,
+          "seconds": 6.000576544,
+          "server_cpu_ms": 3730,
+          "client_cpu_ms": 3570,
+          "peak_sample_kib": 269844,
+          "end": {
+            "rss": 253544,
+            "anon": 130080,
+            "pss": 251110,
+            "binary": 121128,
+            "peak": 271052
+          }
+        },
+        "ssr": {
+          "all": {
+            "count": 16334,
+            "p50_us": 4952,
+            "p95_us": 13100,
+            "p99_us": 19593
+          },
+          "routes": {
+            "/angular": {
+              "count": 4082,
+              "p50_us": 5374,
+              "p95_us": 12795,
+              "p99_us": 19493
+            },
+            "/react": {
+              "count": 4083,
+              "p50_us": 3602,
+              "p95_us": 9892,
+              "p99_us": 15730
+            },
+            "/svelte": {
+              "count": 4082,
+              "p50_us": 5362,
+              "p95_us": 14184,
+              "p99_us": 19779
+            },
+            "/vue": {
+              "count": 4087,
+              "p50_us": 5678,
+              "p95_us": 14432,
+              "p99_us": 23480
+            }
+          },
+          "rps": 1360.1887854630393,
+          "seconds": 12.008627166,
+          "server_cpu_ms": 14620,
+          "client_cpu_ms": 1880,
+          "peak_sample_kib": 394948,
+          "end": {
+            "rss": 379108,
+            "anon": 253752,
+            "pss": 376610,
+            "binary": 122956,
+            "peak": 394744
+          }
+        },
+        "static": {
+          "all": {
+            "count": 18867,
+            "p50_us": 1428,
+            "p95_us": 3612,
+            "p99_us": 6247
+          },
+          "routes": {
+            "/html": {
+              "count": 9434,
+              "p50_us": 1447,
+              "p95_us": 3656,
+              "p99_us": 6322
+            },
+            "/htmx": {
+              "count": 9433,
+              "p50_us": 1410,
+              "p95_us": 3563,
+              "p99_us": 6112
+            }
+          },
+          "rps": 4715.178610146026,
+          "seconds": 4.001333048,
+          "server_cpu_ms": 4420,
+          "client_cpu_ms": 1620,
+          "peak_sample_kib": 349724,
+          "end": {
+            "rss": 327700,
+            "anon": 202216,
+            "pss": 325202,
+            "binary": 123084,
+            "peak": 395784
+          }
+        }
+      },
+      "idle_cpu_ms": 20,
+      "settled": {
+        "rss": 305084,
+        "anon": 179600,
+        "pss": 302586,
+        "binary": 123084,
+        "peak": 395784
+      }
+    },
+    {
+      "round": 2,
+      "mode": "shared",
+      "idle": {
+        "rss": 100256,
+        "anon": 16852,
+        "pss": 97782,
+        "binary": 44028,
+        "peak": 101776
+      },
+      "phases": {
+        "api": {
+          "all": {
+            "count": 62049,
+            "p50_us": 676,
+            "p95_us": 1384,
+            "p99_us": 2393
+          },
+          "routes": {
+            "/api/recent-contacts": {
+              "count": 62049,
+              "p50_us": 676,
+              "p95_us": 1384,
+              "p99_us": 2393
+            }
+          },
+          "rps": 10340.127189566967,
+          "seconds": 6.000796592,
+          "server_cpu_ms": 4360,
+          "client_cpu_ms": 3630,
+          "peak_sample_kib": 108116,
+          "end": {
+            "rss": 104156,
+            "anon": 20368,
+            "pss": 101682,
+            "binary": 44348,
+            "peak": 109252
+          }
+        },
+        "ssr": {
+          "all": {
+            "count": 15580,
+            "p50_us": 5590,
+            "p95_us": 12397,
+            "p99_us": 16161
+          },
+          "routes": {
+            "/angular": {
+              "count": 3896,
+              "p50_us": 5965,
+              "p95_us": 13051,
+              "p99_us": 16696
+            },
+            "/react": {
+              "count": 3895,
+              "p50_us": 3988,
+              "p95_us": 10546,
+              "p99_us": 13945
+            },
+            "/svelte": {
+              "count": 3895,
+              "p50_us": 6203,
+              "p95_us": 12732,
+              "p99_us": 17058
+            },
+            "/vue": {
+              "count": 3894,
+              "p50_us": 6297,
+              "p95_us": 12667,
+              "p99_us": 16356
+            }
+          },
+          "rps": 1297.5589825715092,
+          "seconds": 12.0071613,
+          "server_cpu_ms": 12210,
+          "client_cpu_ms": 1830,
+          "peak_sample_kib": 122080,
+          "end": {
+            "rss": 121836,
+            "anon": 32640,
+            "pss": 119362,
+            "binary": 45404,
+            "peak": 121848
+          }
+        },
+        "static": {
+          "all": {
+            "count": 20515,
+            "p50_us": 1362,
+            "p95_us": 2864,
+            "p99_us": 4616
+          },
+          "routes": {
+            "/html": {
+              "count": 10260,
+              "p50_us": 1387,
+              "p95_us": 2879,
+              "p99_us": 4710
+            },
+            "/htmx": {
+              "count": 10255,
+              "p50_us": 1333,
+              "p95_us": 2850,
+              "p99_us": 4520
+            }
+          },
+          "rps": 5125.955728761227,
+          "seconds": 4.002180488,
+          "server_cpu_ms": 4290,
+          "client_cpu_ms": 1820,
+          "peak_sample_kib": 124532,
+          "end": {
+            "rss": 123172,
+            "anon": 33912,
+            "pss": 120698,
+            "binary": 45404,
+            "peak": 125528
+          }
+        }
+      },
+      "idle_cpu_ms": 10,
+      "settled": {
+        "rss": 109292,
+        "anon": 20032,
+        "pss": 106818,
+        "binary": 45404,
+        "peak": 125528
+      }
+    },
+    {
+      "round": 2,
+      "mode": "jit",
+      "idle": {
+        "rss": 243060,
+        "anon": 119372,
+        "pss": 240602,
+        "binary": 121332,
+        "peak": 250648
+      },
+      "phases": {
+        "api": {
+          "all": {
+            "count": 85750,
+            "p50_us": 518,
+            "p95_us": 842,
+            "p99_us": 1340
+          },
+          "routes": {
+            "/api/recent-contacts": {
+              "count": 85750,
+              "p50_us": 518,
+              "p95_us": 842,
+              "p99_us": 1340
+            }
+          },
+          "rps": 14289.67775786794,
+          "seconds": 6.00083511,
+          "server_cpu_ms": 3720,
+          "client_cpu_ms": 3820,
+          "peak_sample_kib": 267448,
+          "end": {
+            "rss": 249260,
+            "anon": 125508,
+            "pss": 246801,
+            "binary": 121396,
+            "peak": 272824
+          }
+        },
+        "ssr": {
+          "all": {
+            "count": 15951,
+            "p50_us": 5206,
+            "p95_us": 12788,
+            "p99_us": 18995
+          },
+          "routes": {
+            "/angular": {
+              "count": 3986,
+              "p50_us": 5467,
+              "p95_us": 12385,
+              "p99_us": 17944
+            },
+            "/react": {
+              "count": 3988,
+              "p50_us": 3768,
+              "p95_us": 9894,
+              "p99_us": 14700
+            },
+            "/svelte": {
+              "count": 3988,
+              "p50_us": 5824,
+              "p95_us": 14285,
+              "p99_us": 19719
+            },
+            "/vue": {
+              "count": 3989,
+              "p50_us": 6005,
+              "p95_us": 13784,
+              "p99_us": 20943
+            }
+          },
+          "rps": 1328.9173006810777,
+          "seconds": 12.003004244,
+          "server_cpu_ms": 14770,
+          "client_cpu_ms": 1980,
+          "peak_sample_kib": 402148,
+          "end": {
+            "rss": 363304,
+            "anon": 237820,
+            "pss": 360846,
+            "binary": 123128,
+            "peak": 401880
+          }
+        },
+        "static": {
+          "all": {
+            "count": 22178,
+            "p50_us": 1246,
+            "p95_us": 2658,
+            "p99_us": 4801
+          },
+          "routes": {
+            "/html": {
+              "count": 11091,
+              "p50_us": 1267,
+              "p95_us": 2615,
+              "p99_us": 4774
+            },
+            "/htmx": {
+              "count": 11087,
+              "p50_us": 1227,
+              "p95_us": 2707,
+              "p99_us": 4859
+            }
+          },
+          "rps": 5543.151053404338,
+          "seconds": 4.000973415,
+          "server_cpu_ms": 4560,
+          "client_cpu_ms": 1930,
+          "peak_sample_kib": 389740,
+          "end": {
+            "rss": 325756,
+            "anon": 200080,
+            "pss": 323235,
+            "binary": 123256,
+            "peak": 401880
+          }
+        }
+      },
+      "idle_cpu_ms": 10,
+      "settled": {
+        "rss": 300252,
+        "anon": 174576,
+        "pss": 297731,
+        "binary": 123256,
+        "peak": 401880
+      }
+    },
+    {
+      "round": 2,
+      "mode": "after1",
+      "idle": {
+        "rss": 99460,
+        "anon": 14548,
+        "pss": 96965,
+        "binary": 82460,
+        "peak": 102256
+      },
+      "phases": {
+        "api": {
+          "all": {
+            "count": 72598,
+            "p50_us": 600,
+            "p95_us": 1051,
+            "p99_us": 1607
+          },
+          "routes": {
+            "/api/recent-contacts": {
+              "count": 72598,
+              "p50_us": 600,
+              "p95_us": 1051,
+              "p99_us": 1607
+            }
+          },
+          "rps": 12097.38484987136,
+          "seconds": 6.001131724,
+          "server_cpu_ms": 4200,
+          "client_cpu_ms": 3450,
+          "peak_sample_kib": 109192,
+          "end": {
+            "rss": 104668,
+            "anon": 19372,
+            "pss": 102173,
+            "binary": 82844,
+            "peak": 109740
+          }
+        },
+        "ssr": {
+          "all": {
+            "count": 16089,
+            "p50_us": 5208,
+            "p95_us": 12945,
+            "p99_us": 17422
+          },
+          "routes": {
+            "/angular": {
+              "count": 4022,
+              "p50_us": 5686,
+              "p95_us": 12821,
+              "p99_us": 17738
+            },
+            "/react": {
+              "count": 4024,
+              "p50_us": 3903,
+              "p95_us": 10172,
+              "p99_us": 13733
+            },
+            "/svelte": {
+              "count": 4022,
+              "p50_us": 5577,
+              "p95_us": 13831,
+              "p99_us": 18431
+            },
+            "/vue": {
+              "count": 4021,
+              "p50_us": 5701,
+              "p95_us": 13470,
+              "p99_us": 18204
+            }
+          },
+          "rps": 1340.4128402615345,
+          "seconds": 12.003018411,
+          "server_cpu_ms": 12160,
+          "client_cpu_ms": 1770,
+          "peak_sample_kib": 122588,
+          "end": {
+            "rss": 122588,
+            "anon": 32112,
+            "pss": 120116,
+            "binary": 88028,
+            "peak": 122588
+          }
+        },
+        "static": {
+          "all": {
+            "count": 26681,
+            "p50_us": 1096,
+            "p95_us": 1994,
+            "p99_us": 2761
+          },
+          "routes": {
+            "/html": {
+              "count": 13339,
+              "p50_us": 1114,
+              "p95_us": 2005,
+              "p99_us": 2745
+            },
+            "/htmx": {
+              "count": 13342,
+              "p50_us": 1076,
+              "p95_us": 1988,
+              "p99_us": 2772
+            }
+          },
+          "rps": 6668.021973809759,
+          "seconds": 4.001336544,
+          "server_cpu_ms": 4440,
+          "client_cpu_ms": 1940,
+          "peak_sample_kib": 124932,
+          "end": {
+            "rss": 123928,
+            "anon": 33452,
+            "pss": 121456,
+            "binary": 88028,
+            "peak": 126380
+          }
+        }
+      },
+      "idle_cpu_ms": 20,
+      "settled": {
+        "rss": 110492,
+        "anon": 20016,
+        "pss": 108020,
+        "binary": 88028,
+        "peak": 126380
+      }
+    }
+  ]
+}

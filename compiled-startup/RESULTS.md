@@ -427,3 +427,142 @@ kept the page timestamps and the second timestamp advanced. Both rebuilt the
 pair. The test checks timestamp preservation at build time. It does not wait
 for a live page refresh. Timings are single observations per step. See
 [build digests and measurements](results/native-reuse.json).
+
+## CRM sustained load and idle memory, 2026-12-30
+
+Linux x64 WSL2 with patched Bun 1.5.0+absolute.1 (9749a871a). CRM be13ab95
+uses an in-memory contact list. The three modes use the same signed npm
+package [b291a57f](https://github.com/absolutejs/absolutejs/commit/b291a57f3661cf9ebda860c18c9c455c9f1e37ad).
+Shared AOT uses the matching runtime and program directly. The npm receipt
+covers the package. These local measurements are separate observations.
+See the [raw samples and executable hashes](results/crm-load.json).
+
+### Throughput and response latency
+
+1,030,678 measured responses passed validation. The browser workflow ran separately.
+Three new server processes per mode ran in rotating order with a fresh home
+and archive. Each process handled one API probe, then eight persistent
+connections with one outstanding request each. Each phase warmed for 1.5 s
+before measurement. The API ran for 6 s, the mixed SSR phase for 12 s, and
+HTML/HTMX for 4 s in that order. Bun ran on CPUs 0 and 2, the Go 1.22.2
+client on 4 and 6. A 4 GiB cgroup covered the run.
+
+Rows give median requests per second and range across the three runs.
+Latency values are medians of per-run nearest-rank percentiles measured
+through the last byte, including loopback and queue time. Server CPU is
+estimated from Linux process ticks. The client used at most
+0.64 of two cores in a measured phase.
+
+| Workload | Format | Req/s (range) | p50 ms | p95 ms | p99 ms | CPU µs/req |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| API | JIT | 14,065 (11,336–14,290) | 0.531 | 0.842 | 1.340 | 43.4 |
+| API | Standalone AOT | 12,097 (11,681–13,887) | 0.600 | 1.051 | 1.607 | 56.6 |
+| API | Shared AOT | 11,239 (10,340–15,421) | 0.645 | 1.145 | 1.771 | 59.0 |
+| SSR | JIT | 1,329 (1,272–1,360) | 5.206 | 13.100 | 18.995 | 926.0 |
+| SSR | Standalone AOT | 1,340 (1,067–1,674) | 5.208 | 12.945 | 17.422 | 755.8 |
+| SSR | Shared AOT | 1,298 (1,115–1,753) | 5.590 | 12.397 | 16.161 | 783.7 |
+| HTML / HTMX | JIT | 5,543 (4,715–5,731) | 1.246 | 2.658 | 4.988 | 205.6 |
+| HTML / HTMX | Standalone AOT | 6,668 (4,145–6,905) | 1.096 | 1.994 | 2.982 | 166.4 |
+| HTML / HTMX | Shared AOT | 5,126 (4,023–6,594) | 1.362 | 2.864 | 4.616 | 209.1 |
+
+Per-route p95 during the mixed SSR phase, in milliseconds. Each connection
+cycles through all four pages, so each route shares the server with the others.
+
+| Route | JIT | Standalone AOT | Shared AOT |
+| --- | ---: | ---: | ---: |
+| /react | 9.894 | 10.172 | 10.546 |
+| /vue | 13.979 | 13.470 | 12.667 |
+| /svelte | 14.184 | 13.831 | 12.732 |
+| /angular | 12.795 | 12.821 | 13.051 |
+
+### Server memory
+
+Median process RSS in MiB one second after the initial API call, the Linux
+high-water mark over the run, then RSS and anonymous memory three seconds
+after load stopped. Idle CPU is the total CPU time in that last three-second
+window at tick resolution. PSS and per-phase values are in the raw data.
+
+| Format | Initial | Peak | After load | Anonymous after load | Idle CPU ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| JIT | 235.7 | 392.5 | 294.9 | 171.7 | 10 |
+| Standalone AOT | 98.1 | 123.5 | 107.6 | 19.5 | 20 |
+| Shared AOT | 97.0 | 122.6 | 106.7 | 20.8 | 10 |
+
+### Investigating the earlier archive RSS increase
+
+Two independent standalone AOT builds per revision used the same inputs.
+Each binary was 243,677,552 bytes. There were eight launches per build and
+archive state, plus four seed launches. Each cell below is the median paired
+change in KiB from 63bf76e5 to b291a57f over 16 pairs per state. Positive means
+the newer executable used more. The RSS components come from Linux smaps.
+Their medians need not sum to the median total. The two builds and this one
+host limit how far the differences generalize.
+
+| Archive | Snapshot | Total RSS | Executable mappings | Anonymous | Peak so far |
+| --- | --- | ---: | ---: | ---: | ---: |
+| fresh | TCP ready | +506 | +334 | -26 | -550 |
+| fresh | First API response | +1026 | +1046 | -32 | +1026 |
+| fresh | 350 ms later | +808 | +1046 | -58 | +1060 |
+| retained | TCP ready | +252 | +216 | -6 | +332 |
+| retained | First API response | +762 | +966 | -194 | +762 |
+| retained | 350 ms later | +1150 | +966 | +26 | +824 |
+
+A [separate fresh-archive pass](results/crm-mappings.json) measured the same
+four binaries after the first API response. Each build pair ran eight times
+in alternating order. The ELF `.bun` offset separates the runtime from the
+appended payload. Code means executable mappings, data means all remaining
+mappings of the same file. These are resident pages, including any pages
+faulted in with their neighbors.
+
+| Paired RSS difference, KiB | Runtime code | Runtime data | Payload code | Payload data |
+| --- | ---: | ---: | ---: | ---: |
+| Pair 1 | +736 | +0 | -4 | -256 |
+| Pair 2 | +8 | +64 | -76 | +400 |
+
+The earlier 1.8 MiB increase was smaller in the new builds. First-response
+RSS increased by about 1.0 MiB fresh and 0.7 MiB retained. Most of that
+difference tracked executable residency. Anonymous memory did not increase
+at that point. Each binary had the same file size. The follow-up shows
+different contributions across the two pairs. It does not identify a single
+segment or establish that the batched writes caused the change. Retained
+launches skip those writes. This is a comparison of two AOT revisions,
+separate from the much larger memory difference between JIT and AOT.
+
+### What the comparison supports
+
+On this CRM, median standalone AOT peak RSS was 69% lower than JIT.
+The reduction held across all three rounds. All 18 Chromium lead workflows
+passed across React, Vue, Svelte, Angular, HTML and HTMX after the load run.
+The app rendered on request with zero prerendered pages. The load test
+measures HTTP latency, including transport and queueing. It cannot isolate
+framework render time. These short windows do not establish long-term
+memory stability or production capacity.
+
+The standalone AOT API median was 14% lower in requests per second and its
+p95 was 25% higher. It trailed JIT in two of three rounds. Standalone AOT
+SSR throughput changed by −16%, +23% and +1% relative to the JIT run in
+each round. The median across rounds hides this variation. Keep the JIT
+default while investigating the API result and repeating on a dedicated host.
+
+### Alternating standalone SSR repeat
+
+The [SSR-only repeat](results/crm-ssr-pairs.json) used the same two standalone
+executables and eight adjacent pairs, reversing launch order each pair.
+Each new process served one API probe, warmed up for 1.5 s and ran the mixed
+SSR phase for 6 s. All 125,564 measured responses passed validation.
+The last column is the median of paired AOT minus JIT differences with the
+two-sided sign interval. For eight pairs the conservative interval spans the
+observed minimum and maximum. Repeated runs of the same binaries on one WSL2
+host may share load and filesystem effects.
+
+| Metric | JIT median | AOT median | Paired change (interval) |
+| --- | ---: | ---: | ---: |
+| req/s | 1121.44 | 1259.60 | +161.27 (-314.99 to +500.05) |
+| p95 ms | 15.61 | 13.51 | -2.69 (-6.14 to +3.07) |
+| p99 ms | 21.85 | 17.74 | -5.03 (-11.19 to +2.21) |
+| CPU us/req | 1145.53 | 806.65 | -360.37 (-536.32 to +16.56) |
+
+Standalone AOT served more requests in seven of eight pairs. Its p95 was
+lower in seven pairs. Both intervals include zero. The short repeat favors
+AOT directionally, but the size and even the direction of the difference
+varied. The most consistent finding across the experiments is lower memory.

@@ -1,0 +1,272 @@
+{
+  "artifacts": {
+    "before1": "e6411dfd721555078516d8cb16cb97095ac0886365d20b9d7031fad1b979c0a7",
+    "after1": "e594fa34cd3bcb1f2354295a3f458532774a857e1a3994d0b7bfb490d1740a00",
+    "after2": "335455cf67ab4523f6976123250c9e84f5631128a3b94c7ee3389dcc93a64a39",
+    "before2": "a10b829f235494983bbcaf442b1c79c6c2f316648796269b73f4a344924402ca"
+  },
+  "offsets": {
+    "before1": 158920704,
+    "after1": 158920704,
+    "after2": 158920704,
+    "before2": 158920704
+  },
+  "rows": [
+    {
+      "round": 0,
+      "mode": "before1",
+      "runtime_code": 36916,
+      "runtime_data": 7076,
+      "payload_code": 13140,
+      "payload_data": 25076
+    },
+    {
+      "round": 0,
+      "mode": "after1",
+      "runtime_code": 37652,
+      "runtime_data": 7076,
+      "payload_code": 13276,
+      "payload_data": 24820
+    },
+    {
+      "round": 0,
+      "mode": "after2",
+      "runtime_code": 36996,
+      "runtime_data": 7140,
+      "payload_code": 13268,
+      "payload_data": 25172
+    },
+    {
+      "round": 0,
+      "mode": "before2",
+      "runtime_code": 36988,
+      "runtime_data": 7076,
+      "payload_code": 13276,
+      "payload_data": 24772
+    },
+    {
+      "round": 1,
+      "mode": "before2",
+      "runtime_code": 36988,
+      "runtime_data": 7076,
+      "payload_code": 13276,
+      "payload_data": 24772
+    },
+    {
+      "round": 1,
+      "mode": "after2",
+      "runtime_code": 36996,
+      "runtime_data": 7140,
+      "payload_code": 13268,
+      "payload_data": 25140
+    },
+    {
+      "round": 1,
+      "mode": "after1",
+      "runtime_code": 37652,
+      "runtime_data": 7076,
+      "payload_code": 13136,
+      "payload_data": 24836
+    },
+    {
+      "round": 1,
+      "mode": "before1",
+      "runtime_code": 36916,
+      "runtime_data": 7076,
+      "payload_code": 13332,
+      "payload_data": 25076
+    },
+    {
+      "round": 2,
+      "mode": "before1",
+      "runtime_code": 36916,
+      "runtime_data": 7076,
+      "payload_code": 13332,
+      "payload_data": 25076
+    },
+    {
+      "round": 2,
+      "mode": "after1",
+      "runtime_code": 37652,
+      "runtime_data": 7076,
+      "payload_code": 13276,
+      "payload_data": 24820
+    },
+    {
+      "round": 2,
+      "mode": "after2",
+      "runtime_code": 36996,
+      "runtime_data": 7140,
+      "payload_code": 13152,
+      "payload_data": 25172
+    },
+    {
+      "round": 2,
+      "mode": "before2",
+      "runtime_code": 36988,
+      "runtime_data": 7076,
+      "payload_code": 13268,
+      "payload_data": 24820
+    },
+    {
+      "round": 3,
+      "mode": "before2",
+      "runtime_code": 36988,
+      "runtime_data": 7076,
+      "payload_code": 13344,
+      "payload_data": 24836
+    },
+    {
+      "round": 3,
+      "mode": "after2",
+      "runtime_code": 36996,
+      "runtime_data": 7140,
+      "payload_code": 13152,
+      "payload_data": 25172
+    },
+    {
+      "round": 3,
+      "mode": "after1",
+      "runtime_code": 37652,
+      "runtime_data": 7076,
+      "payload_code": 13136,
+      "payload_data": 24836
+    },
+    {
+      "round": 3,
+      "mode": "before1",
+      "runtime_code": 36916,
+      "runtime_data": 7076,
+      "payload_code": 13140,
+      "payload_data": 25076
+    },
+    {
+      "round": 4,
+      "mode": "before1",
+      "runtime_code": 36916,
+      "runtime_data": 7076,
+      "payload_code": 13140,
+      "payload_data": 25076
+    },
+    {
+      "round": 4,
+      "mode": "after1",
+      "runtime_code": 37652,
+      "runtime_data": 7076,
+      "payload_code": 13264,
+      "payload_data": 24776
+    },
+    {
+      "round": 4,
+      "mode": "after2",
+      "runtime_code": 36996,
+      "runtime_data": 7140,
+      "payload_code": 13268,
+      "payload_data": 25200
+    },
+    {
+      "round": 4,
+      "mode": "before2",
+      "runtime_code": 36988,
+      "runtime_data": 7076,
+      "payload_code": 13164,
+      "payload_data": 24772
+    },
+    {
+      "round": 5,
+      "mode": "before2",
+      "runtime_code": 36988,
+      "runtime_data": 7076,
+      "payload_code": 13344,
+      "payload_data": 24772
+    },
+    {
+      "round": 5,
+      "mode": "after2",
+      "runtime_code": 36996,
+      "runtime_data": 7140,
+      "payload_code": 13268,
+      "payload_data": 25188
+    },
+    {
+      "round": 5,
+      "mode": "after1",
+      "runtime_code": 37652,
+      "runtime_data": 7076,
+      "payload_code": 13136,
+      "payload_data": 24836
+    },
+    {
+      "round": 5,
+      "mode": "before1",
+      "runtime_code": 36916,
+      "runtime_data": 7076,
+      "payload_code": 13140,
+      "payload_data": 25076
+    },
+    {
+      "round": 6,
+      "mode": "before1",
+      "runtime_code": 36916,
+      "runtime_data": 7076,
+      "payload_code": 13332,
+      "payload_data": 25076
+    },
+    {
+      "round": 6,
+      "mode": "after1",
+      "runtime_code": 37652,
+      "runtime_data": 7076,
+      "payload_code": 13264,
+      "payload_data": 24804
+    },
+    {
+      "round": 6,
+      "mode": "after2",
+      "runtime_code": 36996,
+      "runtime_data": 7140,
+      "payload_code": 13152,
+      "payload_data": 25172
+    },
+    {
+      "round": 6,
+      "mode": "before2",
+      "runtime_code": 36988,
+      "runtime_data": 7076,
+      "payload_code": 13344,
+      "payload_data": 24772
+    },
+    {
+      "round": 7,
+      "mode": "before2",
+      "runtime_code": 36988,
+      "runtime_data": 7076,
+      "payload_code": 13344,
+      "payload_data": 24772
+    },
+    {
+      "round": 7,
+      "mode": "after2",
+      "runtime_code": 36996,
+      "runtime_data": 7140,
+      "payload_code": 13268,
+      "payload_data": 25200
+    },
+    {
+      "round": 7,
+      "mode": "after1",
+      "runtime_code": 37652,
+      "runtime_data": 7076,
+      "payload_code": 13328,
+      "payload_data": 24836
+    },
+    {
+      "round": 7,
+      "mode": "before1",
+      "runtime_code": 36916,
+      "runtime_data": 7076,
+      "payload_code": 13268,
+      "payload_data": 25124
+    }
+  ]
+}

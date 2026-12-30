@@ -294,3 +294,81 @@ way for each runtime check. The build reads a local content file outside the
 project to model a changing content service. Only the HTML it renders enters
 the package. The runtime has no content path and would display “runtime” if
 it regenerated either page. Delete the disposable directories after use.
+
+## Linux CRM sustained load and memory
+
+Run on a quiet Linux x64 glibc host with Bun 1.5.0+absolute.1 first on PATH.
+Use Python 3.11+, Go 1.22+, GNU tar, taskset, a user systemd session and
+the verified local packages from the archive comparison. Check CPU topology
+first. This fixture pins the server to CPUs 0 and 2 and the Go client to 4
+and 6 on four distinct physical cores. The shell variables below are absolute
+paths. Start from this directory.
+
+```bash
+bench=$PWD
+work=$(mktemp -d)
+go test crm-load.go crm-load_test.go
+go build -o "$work/client" crm-load.go
+cd "$work"
+export TELEMETRY_OFF=1 ABSOLUTE_BUILD_WORKERS=2
+systemd-run --user --scope -p MemoryHigh=3G -p MemoryMax=4G -p MemorySwapMax=1G taskset -c 0,2 bash "$bench/archive-build.sh" "$receipts" "$examples" --load
+systemd-run --user --scope -p MemoryHigh=3G -p MemoryMax=4G -p MemorySwapMax=1G taskset -c 0,2,4,6 python3 -B "$bench/crm_load.py" . >load.json
+cd "$bench"
+python3 -B crm_load_stats.py
+python3 -B -m unittest
+```
+
+The stats command reads the committed results. To inspect a new run,
+use `python3 -B -c 'import json,sys,crm_load_stats as s;print(json.dumps(s.summary(json.load(sys.stdin)),indent=2))' <"$work/load.json"`.
+Completed samples in the scratch directory are reusable only with matching
+binary digests and the same host, harness and settings. Use a fresh directory
+when any input changes. Keep binaries local and remove the disposable
+directory after saving results. No external service or database is used.
+
+For the separate browser checks, use the AbsoluteJS checkout with Playwright
+and Chromium installed. Run once after the measurements with the same Bun on
+PATH and `app` set to the absolute checkout path.
+
+```bash
+mkdir "$work/smoke-bin"
+ln -s ../jit/site "$work/smoke-bin/jit"
+ln -s ../after1/site "$work/smoke-bin/aot"
+ln -s ../after1/site.aot "$work/smoke-bin/aot.aot"
+python3 -B crm_browser.py "$work/smoke-bin" "$app"
+```
+
+The eight HTTP/1.1 clients each issue one request at a time. The driver checks
+the status and consumes the full body. It validates empty contacts and an
+integer cursor on the API, and lead capture text, a form and a closing HTML
+tag on pages. Failed responses abort the run. SSR and HTML/HTMX each cycle
+through routes in a fixed order with staggered starting positions. Reported
+latencies include loopback transport, queuing and body reads. They exclude
+the subsequent client validation. The load generator is closed-loop, so
+these figures describe a fixed concurrency and do not predict queue growth
+at a fixed arrival rate.
+
+To split the standalone executable mappings further, run a separate Linux
+pass with binutils installed and the original work directory intact.
+
+```bash
+systemd-run --user --scope -p MemoryHigh=3G -p MemoryMax=4G -p MemorySwapMax=1G taskset -c 0,2 python3 -B crm_mappings.py "$work" >"$work/mappings.json"
+python3 -B crm_mappings.py
+```
+
+The second command summarizes committed samples. The script reads the ELF
+`.bun` section offset from each binary and groups its Linux smaps entries
+by file offset and execute permission. A mapping crossing the boundary
+fails the check. The counts describe resident pages by mapping and do
+not distinguish executed instructions from pages faulted in together.
+
+For a shorter dynamic SSR repeat, run the next command after other probes
+have finished. The script uses eight alternating pairs of fresh standalone
+servers with only an API probe before the SSR warm-up. The final command
+prints the committed results as JIT median, AOT median, median paired
+change (AOT minus JIT), lower and upper sign interval bounds, and count
+of positive changes.
+
+```bash
+systemd-run --user --scope -p MemoryHigh=3G -p MemoryMax=4G -p MemorySwapMax=1G taskset -c 0,2,4,6 python3 -B crm_ssr_pairs.py "$work" >"$work/pairs.json"
+python3 -B crm_ssr_pairs.py
+```
