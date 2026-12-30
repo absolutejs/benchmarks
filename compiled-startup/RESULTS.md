@@ -1483,3 +1483,13 @@ The rerun also passed 149 focused unit tests and 25 server integration
 tests covering guard enforcement and on-demand revalidation. The guard
 and revalidation suites use production servers separately from the
 isolated executable matrix. Windows remains untested here.
+
+### Wider framework checks
+
+The full Bun 1.4.4 unit run under a 1,800 MiB cap with one build worker
+had 4,721 passes, four skips and four failures. Doctor, Compute relocation
+and Vue worker invalidation passed individually with normal worker settings.
+The API client test for an encoded slash failed in isolation on both the
+parent and fixed sources under Bun 1.4.4 and patched 1.5.0. Reproduce with
+`bun test ./tests/unit/client/apiClient.test.ts` in the framework checkout.
+Keep this open before release. Typecheck and client bundle isolation passed.
