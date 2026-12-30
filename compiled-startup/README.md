@@ -212,3 +212,30 @@ systemd-run --user --scope -p MemoryHigh=3G -p MemoryMax=4G -p MemorySwapMax=1G 
 The run produces a private working directory with logs and both builds. Only the sanitized `crm-fixed.json` is intended for sharing. The report verifies AOT file digests against the local manifest and records observed artifact hashes. The package signature covers the npm archive. It does not authenticate this browser run or the application executables.
 
 The browser checks now verify the submitted name and email, watch for hydration errors and require the Vue and Svelte vendor requests in compiled modes to share a single graph prefix. The historical vendor probe is separate. The production regression performs no request rewriting. The command fails if server output includes an unhandled rejection or an unexpected nonzero server exit.
+
+## CRM warm builds and standalone AOT repeat
+
+Run these Linux benchmarks sequentially. The scripts require the local signed archives for `a76df54d`, `21ad466c` and `f8206aee` under their full commit IDs. Verify their receipts with the trusted package key first. The runners pin their SHA-256 digests. Put the local Bun 1.5.0+absolute.1 on PATH. Use Bash, Python 3.11+, GNU time and an examples checkout containing the two revisions below.
+
+```bash
+# Start in compiled-startup, with examples set to the absolute Git checkout path.
+set -euo pipefail
+bench=$PWD
+receipts="$HOME/abs/absolutejs/.git/local-receipts"
+export TELEMETRY_OFF=1 ABSOLUTE_BUILD_WORKERS=2
+work=$(mktemp -d)
+cd "$work"
+git -C "$examples" archive be13ab9574ec20b685b433862b3e23967d026728 crm | tar x
+scope=(systemd-run --user --scope -p MemoryHigh=3G -p MemoryMax=4G -p MemorySwapMax=1G taskset -c 0,2)
+"${scope[@]}" bash "$bench/crm-warm.sh" "$receipts"
+"${scope[@]}" bash "$bench/crm-repeat.sh" "$receipts" "$examples"
+"${scope[@]}" python3 -B "$bench/crm_warm.py" . >crm-warm.json
+```
+
+Each current compiler/revision starts in the same clean application path, with a copy of a common dependency install and one signed framework archive. The next compile retains the output directory, caches and previous output files. The third changes the shared tagline. Each compile starts a new process. Clean refers to project state. The OS page cache and package cache are left intact. AOT produces standalone and shared files in one command. The script preserves every output before overwriting the same filename. It checks input hashes, verifies AOT files and runtime against the local manifests, then loads React, Vue and Svelte directly from each standalone, shared and JIT output and verifies the expected tagline and form. These checks cover server rendering. The separate browser suite covers hydration.
+
+The historical run rebuilds the two packages on the original CRM commit `859677f5` to revisit the earlier four pairs. Startup groups use 48 paired launches each. Within each six-round block every permutation of the three groups runs once, in seeded random order. Baseline and candidate alternate first position within each group. Each process starts in an empty home and temporary directory. Timing ends at the first complete response from the empty contacts API, which must pass schema checks. The runner reads process memory 200 ms later. Timing includes OS file caching. It excludes browser work and initialization from persistent application data.
+
+Keep raw logs, binaries and local dependency paths private. To report a new run, review the sanitized JSON before copying it into `results/crm-warm.json`. From compiled-startup, run `python3 -B crm_stats.py` and `python3 -B -m unittest`. The recorded package signatures cover npm archives only. Application output digests and measurements are unsigned observations.
+
+To check the initial unchanged JIT result, run `"${scope[@]}" python3 -B "$bench/crm_jit_repeat.py" . >crm-jit-repeat.json` after the commands above. Each project's last build includes the tagline edit. The script moves those trees back to their original build path in alternating order and compiles without further edits. It collects four pairs, then checks all eight outputs for the edited content. Keep this follow-up separate from the first unchanged rebuild. Review its summary JSON alongside the first run before recording results.

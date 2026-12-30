@@ -1,0 +1,85 @@
+{
+  "source": "78d6ba76e4e240be06022b942ab45c6094b4abfc4f7335267e30198b463a104b",
+  "builds": [
+    {
+      "iteration": 0,
+      "version": "before",
+      "seconds": 17.57,
+      "peak_kib": 1096680,
+      "cpu_seconds": 16.77,
+      "assets_seconds": 3.03,
+      "compile_seconds": 3.01,
+      "sha256": "3620fd90b25a3b93ef6bb9098cf290dced9e3b6c4eae8a5b9eef59c23b0980e9"
+    },
+    {
+      "iteration": 0,
+      "version": "after",
+      "seconds": 18.79,
+      "peak_kib": 657452,
+      "cpu_seconds": 16.75,
+      "assets_seconds": 3.37,
+      "compile_seconds": 2.33,
+      "sha256": "1ef2c86ee631f71dafae5103be582f6ef9ee541847b9f9c1f97e66159e38f908"
+    },
+    {
+      "iteration": 1,
+      "version": "after",
+      "seconds": 12.22,
+      "peak_kib": 648244,
+      "cpu_seconds": 15.49,
+      "assets_seconds": 3.35,
+      "compile_seconds": 1.97,
+      "sha256": "cf04649f7ffea225c543fc2a54590b5b420789636d0ce84b128a6fff871560ba"
+    },
+    {
+      "iteration": 1,
+      "version": "before",
+      "seconds": 13.91,
+      "peak_kib": 1202956,
+      "cpu_seconds": 16.67,
+      "assets_seconds": 3.4,
+      "compile_seconds": 2.89,
+      "sha256": "dd6798f199aaa85b8cccecd2f63edb2b713be7b282a1971994bd5694f4119655"
+    },
+    {
+      "iteration": 2,
+      "version": "before",
+      "seconds": 12.5,
+      "peak_kib": 1189204,
+      "cpu_seconds": 16.45,
+      "assets_seconds": 2.93,
+      "compile_seconds": 2.72,
+      "sha256": "0ebe5fedf598067602fd487dbb21c40f3faa2b636ca625c1afd3d32e01947bec"
+    },
+    {
+      "iteration": 2,
+      "version": "after",
+      "seconds": 10.51,
+      "peak_kib": 666728,
+      "cpu_seconds": 13.57,
+      "assets_seconds": 3.01,
+      "compile_seconds": 1.62,
+      "sha256": "08460451966d144a7afcf0cfb6c13509444b234b79304f6c7d24b33edf7a56da"
+    },
+    {
+      "iteration": 3,
+      "version": "after",
+      "seconds": 10.72,
+      "peak_kib": 640584,
+      "cpu_seconds": 13.64,
+      "assets_seconds": 2.73,
+      "compile_seconds": 2.04,
+      "sha256": "e2bbc43c44ae08e176b7240d555dd9283d6e4aec1458277b5269a2533c7cbd65"
+    },
+    {
+      "iteration": 3,
+      "version": "before",
+      "seconds": 15.15,
+      "peak_kib": 1180880,
+      "cpu_seconds": 16.91,
+      "assets_seconds": 3.03,
+      "compile_seconds": 2.46,
+      "sha256": "338302c2075a4388191d0fff64f06af66472eecaf9c9875337c328fd84af8d8c"
+    }
+  ]
+}

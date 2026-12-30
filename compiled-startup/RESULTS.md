@@ -265,3 +265,54 @@ All **24 browser workflows passed** on Linux x64 WSL2 with local Bun 1.5.0+absol
 The framework passed 113 tests across 19 integration suites, including Vue tabs spanning four compiled releases, plus eight offline AOT checks. Both Bun 1.4.4 and the patched runtime passed the ten client graph unit tests. The example's pinned dependencies passed a separate build and typecheck. The [run record](results/crm-fixed.json) includes artifact digests and single builds for reproducibility. This run did not repeat the startup comparison or evaluate Windows. See the [reproduction steps](README.md#crm-production-regression).
 
 The example omits the optional Svelte prop checker. A separate disposable copy with the framework's svelte2tsx 0.7.52 also passed the candidate typecheck with server-side Svelte props enabled. The original CRM lockfile remains unchanged.
+
+## CRM warm builds and standalone AOT repeat
+
+On Linux x64 WSL2 with Bun 1.5.0+absolute.1, the [baseline](https://github.com/absolutejs/absolutejs/commit/a76df54d27a64f06efdc1badfd66a6ca8d815a77) and [fixed framework](https://github.com/absolutejs/absolutejs/commit/f8206aee450ea104b01c6e218eb2146c59b2f00c) compiled the [same CRM](https://github.com/absolutejs/examples/commit/be13ab9574ec20b685b433862b3e23967d026728) with Elysia 2.0.0-rc.1. Both used two logical CPUs, two build workers, a 3 GiB memory pressure threshold and a 4 GiB scope limit. The same machine also rebuilt the original comparison separately. The three npm archives were checked against signed receipts and their source trees, proof hashes and diagnostic hashes. See the [reproduction instructions](README.md#crm-warm-builds-and-standalone-aot-repeat) and [measurements](results/crm-warm.json).
+
+### Clean build, unchanged rebuild and one edit
+
+Each cell shows baseline → fixed. The clean application has no existing output. The unchanged rebuild retains project caches and output files. The edited rebuild changes one shared TypeScript string used by multiple pages. Each row represents one build per version, so the wall times are directional. Peak RSS is GNU time's process maximum, excluding any sum across simultaneous workers. CPU time combines user and system seconds. The final stage is the CLI's rounded time from entrypoint generation through executable creation.
+
+| Mode | State | Wall seconds | Peak RSS MiB | CPU seconds | Assets seconds | Final stage seconds |
+|---|---|---:|---:|---:|---:|---:|
+| JIT | Clean | 22.44 → 14.77 | 1257 → 782 | 25.89 → 21.94 | 8.20 → 7.61 | 3.06 → 1.85 |
+| JIT | Unchanged | 11.89 → 13.67 | 1178 → 665 | 14.93 → 13.79 | 3.20 → 2.70 | 2.30 → 1.62 |
+| JIT | Edited | 13.76 → 12.78 | 1187 → 765 | 18.77 → 18.21 | 4.92 → 5.71 | 2.85 → 1.55 |
+| AOT pair | Clean | 84.66 → 58.56 | 1287 → 1055 | 143.08 → 100.50 | 6.72 → 6.97 | 75 → 48.68 |
+| AOT pair | Unchanged | 73.73 → 53.57 | 1126 → 973 | 122.97 → 90.75 | 3.03 → 2.32 | 67 → 48.29 |
+| AOT pair | Edited | 73.17 → 63.44 | 1257 → 1028 | 122.83 → 108.90 | 5.21 → 4.87 | 65 → 55.76 |
+
+The candidate lowered peak RSS in every case. Its unchanged AOT rebuild saved 4.65 seconds in assets relative to its own clean build, while the final stage saved only 0.39 seconds. The [pair builder](https://github.com/absolutejs/absolutejs/blob/f8206aee450ea104b01c6e218eb2146c59b2f00c/src/cli/compileAot.ts) invokes Bun twice, first embedding the runtime and then emitting the shared program. Both calls still run on unchanged input. Together with entrypoint generation and packaging, that stage accounts for 90% of the candidate's unchanged rebuild. The edited AOT build took longer than the candidate's clean build. Do not extrapolate unchanged-build savings to typical edits.
+
+The highest-value follow-up for repeated identical builds is to measure verified reuse of the complete output pair. Include the source, resolved dependencies, generated inputs, target, configuration, toolchain, native assets, private diagnostics and both output digests in the reuse decision. The observed hashes differ across clean and unchanged AOT outputs, so equal source alone is insufficient. A changed input must invalidate reuse.
+
+### Standalone startup across 144 matched pairs
+
+The earlier four-pair comparison showed a 10.1 ms median paired slowdown. The historical group below rebuilds those [earlier sources](https://github.com/absolutejs/examples/commit/859677f56bd6f1636516c5aa550e720e3df08a07) with a76df54d and [21ad466c](https://github.com/absolutejs/absolutejs/commit/21ad466c30d82790c6130ab4a4f833ecd35d3d31). The original executables were discarded. The rebuilt files differ slightly in size. The two current groups compare a76df54d and f8206aee on the corrected CRM. All 288 launches returned a valid empty contacts response. Warm describes the compiler's project state. Every server launch used a fresh home with ordinary filesystem caching.
+
+| Group | Median response ms | Median paired change ms | 95% interval ms | Faster pairs | p95 ms | Median peak RSS MiB |
+|---|---:|---:|---:|---:|---:|---:|
+| Historical | 97.49 → 99.96 | +4.00 | −0.69 to +10.91 | 17/48 | 127.07 → 185.29 | 106.05 → 101.58 |
+| Current clean | 99.04 → 100.49 | +2.64 | −1.90 to +4.71 | 20/48 | 129.00 → 134.28 | 101.68 → 98.89 |
+| Current unchanged | 102.97 → 99.59 | +0.99 | −2.24 to +4.40 | 22/48 | 152.38 → 151.09 | 105.84 → 98.62 |
+
+Paired changes subtract the baseline within each round before taking the median. Independent column medians can move in the opposite direction. Each interval uses the 17th and 32nd ordered differences out of 48, a sign-based interval assuming independent pairs. These are single-machine estimates from repeated launches of one build per cell. Shared host conditions and binary layout can affect them. The historical p95 is sensitive to three candidate responses over 180 ms. Its median paired difference was +8.29 ms when the baseline launched first and +0.20 ms in reverse order.
+
+The earlier 10 ms difference did not hold at that magnitude on the corrected CRM. All response intervals include zero, so a smaller regression remains possible. The newer binary used less peak process RSS in all 144 pairs. The probe reads the Linux high-water mark 200 ms after the first response.
+
+**Readiness merits a separate check.** Median paired time to TCP connection increased by 1.36, 1.43 and 1.42 ms respectively. Only the current unchanged group had a TCP interval above zero (+0.61 to +3.31 ms). Median differences from connection to response were +2.03, +0.44 and −1.53 ms. The harness polls at approximately 1 ms and these phase comparisons are exploratory. Profile process startup to socket binding across independent builds before attributing the difference to the runtime or application.
+
+### Unchanged JIT follow-up
+
+The first unchanged JIT result was 1.78 seconds slower despite a 1.14 second CPU saving. To check it, the same two warmed project trees were returned to the original compile path after the edit, then rebuilt four times each without changing inputs. The [four pairs](results/crm-jit-repeat.json) alternated which revision built first.
+
+| Metric | Baseline median | Fixed median | Median paired change |
+|---|---:|---:|---:|
+| Wall time | 14.53 s | 11.47 s | −1.84 s |
+| CPU time | 16.72 s | 14.57 s | −2.03 s |
+| Peak process RSS | 1157 MiB | 638 MiB | −519 MiB |
+| Asset stage | 3.03 s | 3.18 s | +0.01 s |
+| Final stage | 2.81 s | 2.00 s | −0.80 s |
+
+Wall time changed by +1.22, −1.69, −1.99 and −4.43 seconds. The initial wall-time regression was inconsistent. Memory fell in every pair. These four additional pairs use the edited source and already warm caches. The initial unchanged build remains separate. Across the 18 current outputs and eight extra JIT executables, all 78 server-rendered page checks returned the expected tagline and form, including the source change on every edited build.
