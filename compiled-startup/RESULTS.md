@@ -1114,3 +1114,28 @@ standalone in the trim run had explicit trim enabled. This exercise
 did not cover the packed native suite, arbitrary plugins, rare APIs,
 Windows or a rebuilt patched runtime. Keep explicit trim experimental
 and disabled by default. No throughput or peak memory claim is implied.
+
+## Matched Linux patched runtime rebuild
+
+On 2026-12-30 we ran the [patched comparison](README.md#matched-linux-patched-runtime-rebuild)
+with the same signed CLI and Elysia rc.13 setup as above. Both Bun builds
+have the same patched source tree and revision. The rebuild enables
+`--trimmable=on` at link time. Its [signed archive record](https://github.com/absolutejs/patched-bun/blob/ed0ba946e6fca391fc41b263c0034b834ceaa5c7/evidence/1.5.0%2Babsolute.1/linux-x64-trimmable.txt)
+binds the new compiler to the recipe. The [local measurements](results/crm-trimmable.json)
+include both compiler hashes. The server JS matched byte for byte across
+the three builds in this run. Compare within this run because the build
+path differs from the earlier stock comparison.
+
+| Linux x64 AOT | Standalone bytes | Shared program bytes |
+|---|---:|---:|
+| Original patched candidate | 245,336,432 | 86,363,731 |
+| Rebuilt candidate, default AOT | 226,716,856 | 86,363,731 |
+| Rebuilt candidate, explicit standalone trim | 222,093,176 | 86,363,731 |
+
+The default AOT standalone saved 17.8 MiB (7.6%). Explicit API trimming
+saved another 4.4 MiB (2.0% of the rebuilt default). The shared programs
+all used matching external runtimes and had no explicit trim setting.
+All 36 Chromium workflows passed across three pairs and the six CRM
+frontends. The trim report still lists 169 blockers and 24 removals.
+Keep explicit trimming off pending native, plugin and infrequent API
+coverage. These size comparisons do not measure speed or memory use.

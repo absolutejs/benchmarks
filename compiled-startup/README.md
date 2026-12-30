@@ -691,3 +691,23 @@ For a separate Linux release check, run
 directory for each compiler. It builds and executes a minimal program both
 ways and requires an explanation and a smaller trimmed executable. The
 original patched candidate fails this check with `NoTrimTable`.
+
+## Matched Linux patched runtime rebuild
+
+Use the same CRM checkout, original candidate on PATH and signed package
+as in [the size probe](#crm-tree-shaking-and-runtime-trimming). Stop after
+`api-build.sh` with the routes option. Set `updated` to the absolute path
+of the new binary extracted from the authenticated Linux archive. Verify its
+[signed record](https://github.com/absolutejs/patched-bun/tree/ed0ba946e6fca391fc41b263c0034b834ceaa5c7/evidence/1.5.0%2Babsolute.1)
+first. The two runtimes share a revision string.
+
+```bash
+bash "$bench/compare-trimmable.sh" "$updated" "$HOME/abs/absolutejs"
+```
+
+The probe keeps the original template, compares production server JS
+byte-for-byte, checks each manifest against the correct runtime and both
+artifacts, and runs six Chromium workflows per format on each pair. Keep
+the working directory private. Only share the reviewed size summary after
+the command succeeds. The signed runtime record covers the Bun archives.
+The CRM binaries and browser measurements are local observations.

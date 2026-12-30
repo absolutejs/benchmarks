@@ -1,0 +1,32 @@
+{
+  "original": "0a879d426a206a753394fb6fc922511a1f19b932bba880a3f9c8762112909e12",
+  "rebuilt": "3e2f17786366c9f8e5a77288d5d269693b71be5fec49e7da24d3e4deccc65436",
+  "server": "e3f4a15d7530c20b9fa5489441a244a0796a6baf833f3f62eb7ffb83f5ac70d3",
+  "bytes": {
+    "crm-aot": {
+      "server": 21079588,
+      "standalone": 245336432,
+      "shared": 86363731
+    },
+    "rebuilt": {
+      "server": 21079588,
+      "standalone": 226716856,
+      "shared": 86363731
+    },
+    "trim": {
+      "server": 21079588,
+      "standalone": 222093176,
+      "shared": 86363731
+    }
+  },
+  "report_lines": {
+    "kept": 258,
+    "removed": 24,
+    "blocked": {
+      "dynamic-import": 92,
+      "eval": 31,
+      "native-code": 5,
+      "runtime-code": 41
+    }
+  }
+}
