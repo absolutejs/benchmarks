@@ -8,6 +8,7 @@ case $(git rev-parse HEAD) in
     c17bfed5eaef49070814bb38a4a1a9d07a81aba8) hash=70e1fa409baa420fa640aed5122ce730d08458cd4c7beae26c8a6cebd2286847 ;;
     c91096a8e5c5076974b3251e3cb76b598b8454f8) hash=7a4af891cf3715dd8c5cffc6afd5f8f1158c237aaa8fe99391c3242739df21a0 ;;
     a7ebe6d8db4d77898900827e2602c343a752d202) hash=344f2dd4e7c039eb0e99a92e7442dff4fe1bdb4710c64930933e7a76b1f33e53 ;;
+    bf9113736349ef38d3399abb9e0f4a4a35567b40) hash=0208f7492a41f2e57b15bed3749ae5cd7d2b24d6a2bcdeb319a3ecde6cb25e2e ;;
     *) echo 'Unexpected AbsoluteJS revision' >&2; exit 1 ;;
 esac
 echo "$hash  $archive" | sha256sum -c

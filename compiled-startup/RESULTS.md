@@ -1444,3 +1444,42 @@ matched their checks, including 15 expected Rust failures. The original
 package acceptance tests also passed 44 JIT and 68 paired AOT assertions,
 then another 68 on the static pair. This is filesystem isolation on one
 Linux kernel. Windows, other ABIs, other addons and PAAS rollout remain open.
+
+## Implicit prerender capture
+
+2026-12-30, WSL2 Linux x64. The [framework fix](https://github.com/absolutejs/absolutejs/commit/bf9113736349ef38d3399abb9e0f4a4a35567b40)
+uses the same Elysia 2.0.0-rc.13 and trimmable Bun 1.5.0+absolute.1 as
+the [native audit](#linux-native-dependency-audit). Two local Bun 1.4.2
+package builds matched. The verified package SHA-256 is
+`0208f7492a41f2e57b15bed3749ae5cd7d2b24d6a2bcdeb319a3ecde6cb25e2e`.
+The package receipt covers the framework archive. The launch observations
+below come from separate local test apps.
+
+The capture worker runs before compile generates pages. With no static
+configuration, the empty build now reserves a synchronous request hook in
+the same position as the page lookup. The launcher sets the same flag for
+both AOT formats. When pages exist the real lookup runs. An empty build
+avoids disk lookups and revalidation setup. Elysia still checks application
+hook changes and can compile changed handlers at runtime.
+
+| Implicit configuration | Original warnings per serving launch | Fixed | HTTP checks |
+| --- | ---: | ---: | ---: |
+| JIT | 0 | 0 | 70 |
+| Standalone AOT | 11 | 0 | 70 |
+| Shared AOT | 11 | 0 | 70 |
+
+[Implicit results](results/prerender-capture.json) cover five serving
+launches and two expected startup rejections per format. The original
+two AOT formats logged 110 warnings across those serving launches. The
+same routes now serve without warnings. This measures route fallback
+and correctness. It does not quantify a startup time improvement.
+
+The [explicit static control](results/prerender-capture-static.json)
+also recorded zero warnings across both AOT outputs and 140 HTTP checks.
+In total all 35 launches and 350 HTTP checks matched the original
+expectations, including ten startup rejections and 15 deliberate Rust
+failures. The package tests passed 44 JIT and 68 assertions per AOT pair.
+The rerun also passed 149 focused unit tests and 25 server integration
+tests covering guard enforcement and on-demand revalidation. The guard
+and revalidation suites use production servers separately from the
+isolated executable matrix. Windows remains untested here.

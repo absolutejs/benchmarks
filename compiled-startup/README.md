@@ -924,3 +924,10 @@ local log for that mode and case. A working /dev/null is required because
 process workers discard stdin. An early test mount denied reads on the
 device, which caused EACCES during posix_spawn. The runner binds the
 device explicitly. No shell or system Bun was needed to fix that failure.
+
+For the [prerender capture regression](RESULTS.md#implicit-prerender-capture),
+run the same command with the fixed framework checkout and its matching
+verified package. The runner selects the regression check by commit and
+rejects any Elysia route drift warning, including in the implicit case.
+The older revision retains its original behavior so it can reproduce the
+failure. Compare the `drift` and `http_checks` fields per case.

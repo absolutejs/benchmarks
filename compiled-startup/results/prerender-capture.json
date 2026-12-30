@@ -1,0 +1,433 @@
+{
+  "static_routes_all": false,
+  "executables": {
+    "jit": {
+      "bytes": 171846072,
+      "needed": [
+        "ld-linux-x86-64.so.2",
+        "libc.so.6",
+        "libdl.so.2",
+        "libm.so.6",
+        "libpthread.so.0"
+      ],
+      "origin": false
+    },
+    "aot": {
+      "bytes": 167529656,
+      "needed": [
+        "ld-linux-x86-64.so.2",
+        "libc.so.6",
+        "libdl.so.2",
+        "libm.so.6",
+        "libpthread.so.0"
+      ],
+      "origin": false
+    },
+    "bun": {
+      "bytes": 159222320,
+      "needed": [
+        "ld-linux-x86-64.so.2",
+        "libc.so.6",
+        "libdl.so.2",
+        "libm.so.6",
+        "libpthread.so.0"
+      ],
+      "origin": false
+    }
+  },
+  "shared_bytes": 27102076,
+  "results": [
+    {
+      "mode": "jit",
+      "inventory": {
+        "groups": {
+          "other": {
+            "files": 73,
+            "bytes": 699845
+          },
+          "server.js": {
+            "files": 1,
+            "bytes": 11290953
+          },
+          "node_modules": {
+            "files": 1298,
+            "bytes": 24258559
+          },
+          ".absolute-compute": {
+            "files": 9,
+            "bytes": 934387
+          }
+        },
+        "compute_entries": 9,
+        "native": {
+          "square.native/square.so": {
+            "bytes": 15296,
+            "needed": [
+              "libmultiply.so.1"
+            ],
+            "origin": true
+          },
+          "square.native/libmultiply.so.1": {
+            "bytes": 15112,
+            "needed": [],
+            "origin": false
+          },
+          "total.native/x86_64-unknown-linux-gnu.so": {
+            "bytes": 398328,
+            "needed": [
+              "ld-linux-x86-64.so.2",
+              "libc.so.6",
+              "libgcc_s.so.1"
+            ],
+            "origin": false
+          },
+          "images.native/x86_64-unknown-linux-gnu.so": {
+            "bytes": 395544,
+            "needed": [
+              "ld-linux-x86-64.so.2",
+              "libc.so.6",
+              "libgcc_s.so.1"
+            ],
+            "origin": false
+          }
+        },
+        "addon": {
+          "bytes": 15736,
+          "needed": [
+            "libc.so.6"
+          ],
+          "origin": false
+        },
+        "ready": true,
+        "private": true
+      },
+      "cases": {
+        "cold": {
+          "retention_warning": true,
+          "drift": 0,
+          "compute_rejected": false,
+          "storage_error": false,
+          "missing_gcc": false,
+          "http_checks": 14,
+          "failed_routes": []
+        },
+        "warm": {
+          "retention_warning": true,
+          "drift": 0,
+          "compute_rejected": false,
+          "storage_error": false,
+          "missing_gcc": false,
+          "http_checks": 14,
+          "failed_routes": []
+        },
+        "sealed": {
+          "retention_warning": true,
+          "drift": 0,
+          "compute_rejected": false,
+          "storage_error": false,
+          "missing_gcc": false,
+          "http_checks": 14,
+          "failed_routes": []
+        },
+        "no-gcc": {
+          "retention_warning": true,
+          "drift": 0,
+          "compute_rejected": false,
+          "storage_error": false,
+          "missing_gcc": true,
+          "http_checks": 14,
+          "failed_routes": [
+            "total",
+            "empty",
+            "images"
+          ]
+        },
+        "no-tmp": {
+          "retention_warning": true,
+          "drift": 0,
+          "compute_rejected": false,
+          "storage_error": true,
+          "missing_gcc": false,
+          "http_checks": 0,
+          "failed_routes": [],
+          "startup_exit": 1
+        },
+        "archive": {
+          "retention_warning": false,
+          "drift": 0,
+          "compute_rejected": false,
+          "storage_error": false,
+          "missing_gcc": false,
+          "http_checks": 14,
+          "failed_routes": []
+        },
+        "missing": {
+          "retention_warning": true,
+          "drift": 0,
+          "compute_rejected": true,
+          "storage_error": false,
+          "missing_gcc": false,
+          "http_checks": 0,
+          "failed_routes": [],
+          "startup_exit": 1
+        }
+      }
+    },
+    {
+      "mode": "aot",
+      "inventory": {
+        "groups": {
+          "other": {
+            "files": 73,
+            "bytes": 699828
+          },
+          ".absolute-compute": {
+            "files": 9,
+            "bytes": 934387
+          }
+        },
+        "compute_entries": 9,
+        "native": {
+          "square.native/square.so": {
+            "bytes": 15296,
+            "needed": [
+              "libmultiply.so.1"
+            ],
+            "origin": true
+          },
+          "square.native/libmultiply.so.1": {
+            "bytes": 15112,
+            "needed": [],
+            "origin": false
+          },
+          "total.native/x86_64-unknown-linux-gnu.so": {
+            "bytes": 398328,
+            "needed": [
+              "ld-linux-x86-64.so.2",
+              "libc.so.6",
+              "libgcc_s.so.1"
+            ],
+            "origin": false
+          },
+          "images.native/x86_64-unknown-linux-gnu.so": {
+            "bytes": 395544,
+            "needed": [
+              "ld-linux-x86-64.so.2",
+              "libc.so.6",
+              "libgcc_s.so.1"
+            ],
+            "origin": false
+          }
+        },
+        "addon": {
+          "bytes": 15736,
+          "needed": [
+            "libc.so.6"
+          ],
+          "origin": false
+        },
+        "ready": true,
+        "private": true
+      },
+      "cases": {
+        "cold": {
+          "retention_warning": true,
+          "drift": 0,
+          "compute_rejected": false,
+          "storage_error": false,
+          "missing_gcc": false,
+          "http_checks": 14,
+          "failed_routes": []
+        },
+        "warm": {
+          "retention_warning": true,
+          "drift": 0,
+          "compute_rejected": false,
+          "storage_error": false,
+          "missing_gcc": false,
+          "http_checks": 14,
+          "failed_routes": []
+        },
+        "sealed": {
+          "retention_warning": true,
+          "drift": 0,
+          "compute_rejected": false,
+          "storage_error": false,
+          "missing_gcc": false,
+          "http_checks": 14,
+          "failed_routes": []
+        },
+        "no-gcc": {
+          "retention_warning": true,
+          "drift": 0,
+          "compute_rejected": false,
+          "storage_error": false,
+          "missing_gcc": true,
+          "http_checks": 14,
+          "failed_routes": [
+            "total",
+            "empty",
+            "images"
+          ]
+        },
+        "no-tmp": {
+          "retention_warning": true,
+          "drift": 0,
+          "compute_rejected": false,
+          "storage_error": true,
+          "missing_gcc": false,
+          "http_checks": 0,
+          "failed_routes": [],
+          "startup_exit": 1
+        },
+        "archive": {
+          "retention_warning": false,
+          "drift": 0,
+          "compute_rejected": false,
+          "storage_error": false,
+          "missing_gcc": false,
+          "http_checks": 14,
+          "failed_routes": []
+        },
+        "missing": {
+          "retention_warning": true,
+          "drift": 0,
+          "compute_rejected": true,
+          "storage_error": false,
+          "missing_gcc": false,
+          "http_checks": 0,
+          "failed_routes": [],
+          "startup_exit": 1
+        }
+      }
+    },
+    {
+      "mode": "shared",
+      "inventory": {
+        "groups": {
+          "other": {
+            "files": 73,
+            "bytes": 699828
+          },
+          ".absolute-compute": {
+            "files": 9,
+            "bytes": 934387
+          }
+        },
+        "compute_entries": 9,
+        "native": {
+          "square.native/square.so": {
+            "bytes": 15296,
+            "needed": [
+              "libmultiply.so.1"
+            ],
+            "origin": true
+          },
+          "square.native/libmultiply.so.1": {
+            "bytes": 15112,
+            "needed": [],
+            "origin": false
+          },
+          "total.native/x86_64-unknown-linux-gnu.so": {
+            "bytes": 398328,
+            "needed": [
+              "ld-linux-x86-64.so.2",
+              "libc.so.6",
+              "libgcc_s.so.1"
+            ],
+            "origin": false
+          },
+          "images.native/x86_64-unknown-linux-gnu.so": {
+            "bytes": 395544,
+            "needed": [
+              "ld-linux-x86-64.so.2",
+              "libc.so.6",
+              "libgcc_s.so.1"
+            ],
+            "origin": false
+          }
+        },
+        "addon": {
+          "bytes": 15736,
+          "needed": [
+            "libc.so.6"
+          ],
+          "origin": false
+        },
+        "ready": true,
+        "private": true
+      },
+      "cases": {
+        "cold": {
+          "retention_warning": true,
+          "drift": 0,
+          "compute_rejected": false,
+          "storage_error": false,
+          "missing_gcc": false,
+          "http_checks": 14,
+          "failed_routes": []
+        },
+        "warm": {
+          "retention_warning": true,
+          "drift": 0,
+          "compute_rejected": false,
+          "storage_error": false,
+          "missing_gcc": false,
+          "http_checks": 14,
+          "failed_routes": []
+        },
+        "sealed": {
+          "retention_warning": true,
+          "drift": 0,
+          "compute_rejected": false,
+          "storage_error": false,
+          "missing_gcc": false,
+          "http_checks": 14,
+          "failed_routes": []
+        },
+        "no-gcc": {
+          "retention_warning": true,
+          "drift": 0,
+          "compute_rejected": false,
+          "storage_error": false,
+          "missing_gcc": true,
+          "http_checks": 14,
+          "failed_routes": [
+            "total",
+            "empty",
+            "images"
+          ]
+        },
+        "no-tmp": {
+          "retention_warning": true,
+          "drift": 0,
+          "compute_rejected": false,
+          "storage_error": true,
+          "missing_gcc": false,
+          "http_checks": 0,
+          "failed_routes": [],
+          "startup_exit": 1
+        },
+        "archive": {
+          "retention_warning": false,
+          "drift": 0,
+          "compute_rejected": false,
+          "storage_error": false,
+          "missing_gcc": false,
+          "http_checks": 14,
+          "failed_routes": []
+        },
+        "missing": {
+          "retention_warning": true,
+          "drift": 0,
+          "compute_rejected": true,
+          "storage_error": false,
+          "missing_gcc": false,
+          "http_checks": 0,
+          "failed_routes": [],
+          "startup_exit": 1
+        }
+      }
+    }
+  ]
+}

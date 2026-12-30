@@ -166,8 +166,8 @@ def audit(mode):
                 raise RuntimeError(f"{mode} {case}: inspect local fixture log")
             if case=="archive" and not any(p.is_file() for p in (folder/"archive").rglob("*")):
                 raise RuntimeError("archive override did not retain client assets")
-            if static and data["drift"]:
-                raise ValueError(f"{mode} {case}: explicit static capture unexpectedly fell back")
+            if (static or require_replay) and data["drift"]:
+                raise ValueError(f"{mode} {case}: route capture unexpectedly fell back")
             cases[case]=data
             if case=="cold":
                 sizes=inventory(folder)
@@ -185,7 +185,8 @@ def audit(mode):
 if __name__=="__main__":
     if {name for _,name in socket.if_nameindex()}!={"lo"}:
         sys.exit("Run inside an isolated loopback-only network")
-    static = sys.argv[3:] == ["--static"]
+    static = "--static" in sys.argv[3:]
+    require_replay = "--require-replay" in sys.argv[3:]
     modes = ("aot","shared") if static else ("jit","aot","shared")
     binaries = [root/"aot",runtime] if static else [root/"jit",root/"aot",runtime]
     manifest=json.loads((root/"aot.aot.json").read_text())
