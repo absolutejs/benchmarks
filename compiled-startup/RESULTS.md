@@ -1264,3 +1264,46 @@ The native fixture passed 68 assertions with shared and standalone AOT,
 and 44 in JIT. The pinned CRM example at `be13ab95` passed all 18 browser
 workflows across React, Vue, Svelte, Angular, HTML and HTMX. Each server
 logged a completed drain after the browser run.
+
+## Linux relocation and runtime configuration
+
+2026-12-30, Linux x64, Elysia 2.0.0-rc.13.
+[Framework change](https://github.com/absolutejs/absolutejs/commit/4e7ab94187d453daf3d3ce6a97f1f4a479dd6cda)
+built twice with Bun 1.4.2. The identical signed package has SHA-256
+`49c993a87b5ef2d7029cec2b1f44d8316d06d4f8042eeab736aa59bac0767091`.
+The compiler and shared runtime were patched Bun 1.5.0+absolute.1
+`3e2f17786366c9f8e5a77288d5d269693b71be5fec49e7da24d3e4deccc65436`.
+The runtime observations are separate from the framework package receipt.
+
+| Fixture output | Default bytes | Disk loading enabled, bytes | Difference |
+| --- | ---: | ---: | ---: |
+| Standalone AOT | 180,169,912 | 180,210,872 | +40,960 |
+| Shared program | 39,814,218 | 39,855,222 | +41,004 |
+
+These are single builds of a small fixture with distinct output names.
+The JIT binary was 167,414,200 bytes. The shared program needs a matching
+runtime. External settings and plugin files are excluded from these sizes.
+
+[All 40 launches](results/relocation.json) passed. Each format ran eight
+cases with the original app directory moved away. The two shared variants
+used the verified CLI launcher and a local manifest digest recorded at
+build time. The bare launch needed no settings or disk modules.
+
+* A literal lazy import worked in all five variants. Environment overrides
+  won over the external JSON file. Relative paths resolved from
+  `ABSOLUTE_LAUNCH_DIR` even after the working directory changed.
+* Both default AOT programs rejected a present external plugin. JIT and
+  both explicitly enabled AOT programs loaded the plugin and its sibling
+  dependency. Missing files produced a distinct missing-module diagnostic.
+  Plugin errors were confined to the affected requests.
+* Missing settings, invalid JSON and invalid application settings produced
+  one initialization diagnostic and generic uncached 503 responses on
+  runtime routes, including readiness. Embedded CSS stayed available.
+  Healthy servers still returned 404 for unknown routes.
+* SIGTERM before the first HTTP request drained and exited 143 without
+  loading the app. Concurrent initial requests evaluated the app once.
+
+A diagnostic assertion in the first pass conflated absent files with
+blocked files. The full rerun checked those cases separately against
+the same artifacts. No compiler or framework change was needed for that
+distinction.

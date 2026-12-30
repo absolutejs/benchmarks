@@ -821,3 +821,35 @@ signals, after the request handler logs its start. Normal SIGTERM has a
 350 ms readiness window. SIGINT skips the window. The long handler exceeds
 the two-second drain budget, or receives a second SIGTERM during grace.
 The JSON lines contain check outcomes. Keep raw stacks and artifacts local.
+
+## Relocation and runtime configuration
+
+Use the verified Linux x64 runtime, package and revision in RESULTS.md.
+Prepare a clean framework checkout, frozen dependencies, extracted package
+and self-link as in the production diagnostics instructions. From that
+checkout run the following with the patched Bun on PATH.
+
+```bash
+set -euo pipefail
+work=$(mktemp -d)
+bash "$bench/relocate-build.sh" "$work/release"
+python3 -B "$bench/relocate_probe.py" "$work/release" >"$work/checks.jsonl"
+```
+
+The build writes a JIT binary and two AOT pairs. Only the second pair
+permits loading code from disk. The script moves the original source tree
+away before the probe. Each launch uses a fresh working directory with
+spaces in its name, no application dependencies, and a separate HOME and
+TMPDIR. Each shared launch uses the framework CLI with the manifest pin
+saved during the local build, the shared program and the exact runtime.
+The manifest does not authenticate the test settings or the plugin.
+Use only disposable, operator-controlled inputs.
+
+Cold shutdown opens a TCP connection without sending an HTTP request.
+For the other cases a stylesheet request precedes three concurrent
+requests for readiness, the configured label and a lazy module. Then
+the probe invokes the plugin twice, repeats the label request and asks
+for an unknown route. The status arrays follow this order starting with
+readiness. A final stylesheet request checks that embedded assets still
+work. The probe exits nonzero on any unexpected check. Keep the build
+directory and raw logs private.
