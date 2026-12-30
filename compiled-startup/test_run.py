@@ -1,5 +1,6 @@
 import unittest
 from run import validate, phases
+from static_phases import static_phases
 
 
 class TestRun(unittest.TestCase):
@@ -24,6 +25,15 @@ ABS_PHASE loaded 2700"""
         with self.assertRaises(KeyError):
             phases("ABS_PHASE runtime 1", "verify0")
 
+    def test_static_awaits_exclude_intervening_work(self):
+        log = """ABS_PHASE mount 30
+ABS_PHASE mounted 91.5
+ABS_PHASE compress 113
+ABS_PHASE done 118"""
+        self.assertEqual(static_phases(log, "profiles"), dict(mount=61.5, compression_scan=5))
+        with self.assertRaises(KeyError):
+            static_phases("ABS_PHASE mount 0", "profiles")
+
     def test_verification(self):
         marks = "ABS_PHASE runtime 3\nABS_PHASE program 18\nABS_PHASE probe 22\nABS_PHASE verified 29"
         self.assertEqual(phases(marks, "verify1"), dict(runtime=15, program=4, probe=7))
@@ -45,6 +55,26 @@ class TestRecordedData(unittest.TestCase):
                 expected = ["previous", "current"]
                 self.assertEqual(modes, expected[::-1] if i % 2 else expected)
 
+    def test_static_pairs(self):
+        import json
+        from pathlib import Path
+
+        root = Path(__file__).parent / "results"
+        for workload in ("mixed", "crm"):
+            data = json.loads((root / f"{workload}-static.json").read_text())
+            self.assertEqual(data["workload"], workload)
+            self.assertNotEqual(data["sha256"]["profiles"], data["sha256"]["optimized"])
+            for i in range(4):
+                batch = [r for r in data["samples"] if r["iteration"] == i]
+                modes = ["profiles", "optimized"]
+                if i % 2:
+                    modes.reverse()
+                self.assertEqual([(r["mode"], r["cache"]) for r in batch],
+                                 [(mode, state) for mode in modes for state in ("fresh", "restart")])
+                for row in batch:
+                    self.assertEqual(set(row["phases_ms"]), {"mount", "compression_scan"})
+                    self.assertLess(sum(row["phases_ms"].values()), row["first_ms"])
+
     def test_complete_rounds(self):
         import json
         from pathlib import Path
@@ -53,6 +83,7 @@ class TestRecordedData(unittest.TestCase):
         for filename, size, rounds in [("mixed", 8, 5), ("crm", 4, 5),
                                        ("mixed-followup", 5, 5), ("crm-followup", 5, 5),
                                        ("mixed-launchers", 2, 5), ("crm-launchers", 2, 5),
+                                       ("mixed-static", 4, 4), ("crm-static", 4, 4),
                                        ("mixed-dirs", 2, 4), ("crm-dirs", 2, 4)]:
             rows = json.loads((root / (filename + ".json")).read_text())["samples"]
             self.assertEqual(len(rows), size * rounds)

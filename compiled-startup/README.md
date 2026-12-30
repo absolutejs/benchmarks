@@ -46,3 +46,22 @@ python3 -B report.py "$work/mixed.json" "$work/crm.json"
 ```
 
 To compare startup verifiers in isolation, add `--compare-launcher /path/to/previous/dist/cli/index.js` to either followup.py invocation. Use the original signed package from 393efd1d and the same dependencies as the new package. Each pair alternates launch order and uses one manifest, runtime and program. The output records both CLI entry hashes. Use the signed archive checksums in build.sh to verify the complete packages.
+
+## JIT static route registration and compression discovery
+
+Use the same Linux prerequisites as above. The comparison uses the same application fixtures, CLI flags, dependencies and four alternating rounds. Each binary gets a fresh extraction directory and an immediate restart per round. The clocks surround the static mount and compression plugin awaits in the server bundle. They exclude work between them. The raw CPU, kernel, hash and process records are in [mixed-static.json](results/mixed-static.json) and [crm-static.json](results/crm-static.json).
+
+```bash
+receipts="$HOME/abs/absolutejs/.git/local-receipts"
+work=$(mktemp -d)
+taskset -c 0,2 bash static-build.sh "$work/build" ~/abs/absolutejs ~/abs/examples \
+  "$receipts/a76df54d27a64f06efdc1badfd66a6ca8d815a77/"*.tgz \
+  "$receipts/5725b6f8571eedd91f4adad4bbd65be7d1ad2a65/"*.tgz ~/.bvm/versions/1.4.4/bun
+for app in mixed crm; do
+  taskset -c 0,2 python3 -B static_phases.py "$app" "$work/build/profiles/$app" "$work/build/optimized/$app" >"$work/$app.json"
+done
+taskset -c 0,2 python3 -B static_routes.py "$work/build"
+python3 -B report.py "$work/mixed.json" "$work/crm.json"
+```
+
+The signed package digests identify the inputs before instrumentation. Neither signature covers the edited measurement copies. For browser validation use an unmodified package and the matching framework checkout with `scripts/testMixedAot.sh`.

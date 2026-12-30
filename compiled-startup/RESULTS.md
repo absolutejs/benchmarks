@@ -67,3 +67,24 @@ The CRM measurement uses the unchanged 4353fe87 example with the dependency subs
 ### Alternating launchers on identical artifacts
 
 In a separate 20-launch comparison, the two signed package CLIs took turns starting the same program with the same pinned manifest and runtime. The new launcher improved first response in all five pairs on each workload. [Mixed](results/mixed-launchers.json) medians fell from 603 to 432 ms and [CRM](results/crm-launchers.json) from 534 to 345 ms. Use these within-run differences to assess launch verification. Absolute times vary between runs. The launcher reads synchronously before starting the server. This does not evaluate concurrent launches in a long-lived host.
+
+## Isolating JIT static route registration
+
+[Baseline a76df54d](https://github.com/absolutejs/absolutejs/commit/a76df54d27a64f06efdc1badfd66a6ca8d815a77) → [candidate 5725b6f8](https://github.com/absolutejs/absolutejs/commit/5725b6f8571eedd91f4adad4bbd65be7d1ad2a65). Both variants ran in alternating order on the same WSL2 x64 host, Bun 1.5.0+absolute.1, CPUs 0 and 2, in a 4 GiB scope. The four rounds include a new extraction directory and a restart using the same directory. All 32 launches returned the expected dynamic response.
+
+Each cell shows baseline → candidate medians. The last column counts rounds where the candidate gave the first complete response sooner.
+
+| Workload | Static mount ms | Compression discovery ms | First response ms | RSS MiB | Faster rounds |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Mixed islands](results/mixed-static.json), fresh | 338.5 → 60.2 | 25.7 → 6.1 | 3669.9 → 2802.5 | 311.1 → 300.4 | 4/4 |
+| [Mixed islands](results/mixed-static.json), restart | 346.1 → 66.2 | 30.1 → 17.2 | 1605.7 → 1213.9 | 218.2 → 211.6 | 4/4 |
+| [CRM contacts](results/crm-static.json), fresh | 991.9 → 100.2 | 55.6 → 5.0 | 6905.2 → 5719.5 | 416.2 → 377.8 | 4/4 |
+| [CRM contacts](results/crm-static.json), restart | 1151.1 → 91.2 | 80.8 → 6.3 | 2314.7 → 1262.1 | 244.2 → 214.4 | 4/4 |
+
+Route registration dominated the two measured phases. The candidate tells the static plugin to ignore the extracted root dependency tree before registering routes. The plugin still enumerates file paths. The precompressed asset walk skips that directory entirely. Runtime imports still use the extracted dependencies. These changes do not reduce the amount extracted.
+
+The phase timers measure separate awaits inside server startup. RSS is a process sample 200 ms after the response. Absolute times varied from earlier runs, including work outside the measured phases. Compare within this run and avoid attributing the entire response delta to static mounting. No cold-disk, Windows, throughput or AOT speed claim.
+
+Separate checks found the Vue and Svelte package manifests on disk in both JIT applications and verified HTTP 404 for each manifest on the candidate. The uninstrumented signed framework package passed the mixed browser suite on JIT and both AOT formats, including native addon, WASM, streaming, hydration and exact HTML and JSON checks. See the [reproduction steps](README.md#jit-static-route-registration-and-compression-discovery).
+
+The separate route probe also logged an Angular server-side relative fetch error on both versions of the original CRM fixture despite HTTP 200. The timed contacts endpoint does not render Angular. A [separate example change](https://github.com/absolutejs/examples/commit/742b64680ff865c087745f46ef9bb953cd55a985) passed standalone JIT SSR, Chromium polling and lead submission without this error. It was excluded from the timed comparison.

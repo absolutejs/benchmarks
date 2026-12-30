@@ -50,7 +50,7 @@ def phases(log, mode):
     return {}
 
 
-def measure(workload, mode, command, cwd):
+def measure(workload, mode, command, cwd, parse_phases=phases):
     with socket.socket() as probe:
         probe.bind(("127.0.0.1", 0))
         port = probe.getsockname()[1]
@@ -87,7 +87,7 @@ def measure(workload, mode, command, cwd):
                 proc.kill()
                 proc.wait()
         log.seek(0)
-        detail = phases(log.read().decode(errors="replace"), mode)
+        detail = parse_phases(log.read().decode(errors="replace"), mode)
     return dict(mode=mode, tcp_ms=(ready-start)/1e6, first_ms=(end-start)/1e6,
                 rss_kib=rss, phases_ms=detail)
 

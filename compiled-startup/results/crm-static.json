@@ -1,0 +1,206 @@
+{
+  "workload": "crm",
+  "kernel": "6.18.58.1-microsoft-standard-WSL2",
+  "cpus": [
+    0,
+    2
+  ],
+  "sha256": {
+    "profiles": "07e171bd92ffec0dbb114097e7e37a1d7df9112e21f37e492e08436ca77c2d5e",
+    "optimized": "e555ce4e44b1aca32758c93311851e6c4e5aa78323ee2f7358aa6db63e734bdc"
+  },
+  "samples": [
+    {
+      "mode": "profiles",
+      "tcp_ms": 341.683939,
+      "first_ms": 7247.722166,
+      "rss_kib": 404972,
+      "phases_ms": {
+        "mount": 1305.5366629999999,
+        "compression_scan": 49.03981300000032
+      },
+      "cache": "fresh",
+      "iteration": 0
+    },
+    {
+      "mode": "profiles",
+      "tcp_ms": 260.009167,
+      "first_ms": 1826.188062,
+      "rss_kib": 238676,
+      "phases_ms": {
+        "mount": 581.436539,
+        "compression_scan": 91.56304099999988
+      },
+      "cache": "restart",
+      "iteration": 0
+    },
+    {
+      "mode": "optimized",
+      "tcp_ms": 267.427574,
+      "first_ms": 5971.960306,
+      "rss_kib": 387164,
+      "phases_ms": {
+        "mount": 119.15407700000014,
+        "compression_scan": 10.952954999999747
+      },
+      "cache": "fresh",
+      "iteration": 0
+    },
+    {
+      "mode": "optimized",
+      "tcp_ms": 302.855003,
+      "first_ms": 1150.575284,
+      "rss_kib": 219420,
+      "phases_ms": {
+        "mount": 82.2173600000001,
+        "compression_scan": 7.075334000000112
+      },
+      "cache": "restart",
+      "iteration": 0
+    },
+    {
+      "mode": "optimized",
+      "tcp_ms": 302.39979,
+      "first_ms": 5347.019443,
+      "rss_kib": 386828,
+      "phases_ms": {
+        "mount": 99.45875799999976,
+        "compression_scan": 4.695069000000331
+      },
+      "cache": "fresh",
+      "iteration": 1
+    },
+    {
+      "mode": "optimized",
+      "tcp_ms": 402.968388,
+      "first_ms": 1274.854385,
+      "rss_kib": 219612,
+      "phases_ms": {
+        "mount": 84.33170700000005,
+        "compression_scan": 4.552895000000035
+      },
+      "cache": "restart",
+      "iteration": 1
+    },
+    {
+      "mode": "profiles",
+      "tcp_ms": 305.567265,
+      "first_ms": 6840.203294,
+      "rss_kib": 433260,
+      "phases_ms": {
+        "mount": 848.665524,
+        "compression_scan": 65.87830800000029
+      },
+      "cache": "fresh",
+      "iteration": 1
+    },
+    {
+      "mode": "profiles",
+      "tcp_ms": 272.771081,
+      "first_ms": 2225.535272,
+      "rss_kib": 261404,
+      "phases_ms": {
+        "mount": 1037.82445,
+        "compression_scan": 93.92662700000005
+      },
+      "cache": "restart",
+      "iteration": 1
+    },
+    {
+      "mode": "profiles",
+      "tcp_ms": 324.829739,
+      "first_ms": 6970.098561,
+      "rss_kib": 419076,
+      "phases_ms": {
+        "mount": 818.9166560000003,
+        "compression_scan": 62.067174999999224
+      },
+      "cache": "fresh",
+      "iteration": 2
+    },
+    {
+      "mode": "profiles",
+      "tcp_ms": 257.640243,
+      "first_ms": 2447.220546,
+      "rss_kib": 233552,
+      "phases_ms": {
+        "mount": 1264.380235,
+        "compression_scan": 50.61822499999971
+      },
+      "cache": "restart",
+      "iteration": 2
+    },
+    {
+      "mode": "optimized",
+      "tcp_ms": 335.110271,
+      "first_ms": 5545.194786,
+      "rss_kib": 387000,
+      "phases_ms": {
+        "mount": 97.98980500000016,
+        "compression_scan": 3.6959600000000137
+      },
+      "cache": "fresh",
+      "iteration": 2
+    },
+    {
+      "mode": "optimized",
+      "tcp_ms": 290.777504,
+      "first_ms": 1249.419353,
+      "rss_kib": 219688,
+      "phases_ms": {
+        "mount": 114.83079599999996,
+        "compression_scan": 9.661223999999947
+      },
+      "cache": "restart",
+      "iteration": 2
+    },
+    {
+      "mode": "optimized",
+      "tcp_ms": 334.964717,
+      "first_ms": 5893.8074,
+      "rss_kib": 385388,
+      "phases_ms": {
+        "mount": 100.95158300000003,
+        "compression_scan": 5.256242000000384
+      },
+      "cache": "fresh",
+      "iteration": 3
+    },
+    {
+      "mode": "optimized",
+      "tcp_ms": 276.961833,
+      "first_ms": 1288.283008,
+      "rss_kib": 219092,
+      "phases_ms": {
+        "mount": 97.99007099999994,
+        "compression_scan": 5.455298999999968
+      },
+      "cache": "restart",
+      "iteration": 3
+    },
+    {
+      "mode": "profiles",
+      "tcp_ms": 277.011104,
+      "first_ms": 6067.273844,
+      "rss_kib": 437320,
+      "phases_ms": {
+        "mount": 1135.2104470000004,
+        "compression_scan": 46.376610000000255
+      },
+      "cache": "fresh",
+      "iteration": 3
+    },
+    {
+      "mode": "profiles",
+      "tcp_ms": 225.630657,
+      "first_ms": 2403.932226,
+      "rss_kib": 265284,
+      "phases_ms": {
+        "mount": 1310.7595179999998,
+        "compression_scan": 70.12566100000004
+      },
+      "cache": "restart",
+      "iteration": 3
+    }
+  ]
+}
