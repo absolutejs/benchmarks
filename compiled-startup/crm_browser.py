@@ -15,7 +15,9 @@ app = Path(sys.argv[2]).resolve()
 script = Path(__file__).resolve().with_name("crm-browser.mjs")
 failed = []
 probe_args = []
-if sys.argv[3:]:
+if sys.argv[3:] == ["--aot-pair"]:
+    MODES = ("aot", "shared")
+elif sys.argv[3:]:
     if sys.argv[3:] != ["--vendor-probe"]:
         sys.exit("unknown option")
     graph, = (root/"jit-tree/dist/_absolute/assets").iterdir()

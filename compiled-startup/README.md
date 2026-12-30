@@ -239,3 +239,31 @@ The historical run rebuilds the two packages on the original CRM commit `859677f
 Keep raw logs, binaries and local dependency paths private. To report a new run, review the sanitized JSON before copying it into `results/crm-warm.json`. From compiled-startup, run `python3 -B crm_stats.py` and `python3 -B -m unittest`. The recorded package signatures cover npm archives only. Application output digests and measurements are unsigned observations.
 
 To check the initial unchanged JIT result, run `"${scope[@]}" python3 -B "$bench/crm_jit_repeat.py" . >crm-jit-repeat.json` after the commands above. Each project's last build includes the tagline edit. The script moves those trees back to their original build path in alternating order and compiles without further edits. It collects four pairs, then checks all eight outputs for the edited content. Keep this follow-up separate from the first unchanged rebuild. Review its summary JSON alongside the first run before recording results.
+
+## Linux CRM socket phases and local AOT reuse
+
+Use WSL2 or Linux x64 with glibc, GNU time, GCC, Python 3.11+, OpenSSL and the patched Bun 1.5.0+absolute.1 first on PATH. Use trusted, locally verified archives under `$receipts/<commit>/*.tgz`. Set `examples` to the examples checkout and `app` to an AbsoluteJS checkout with Playwright and Chromium installed. Start in this directory. The commands use disposable directories outside the project.
+
+```bash
+bench=$PWD
+export ABSOLUTE_BUILD_WORKERS=2 TELEMETRY_OFF=1
+cd "$(mktemp -d)"
+git -C "$examples" archive be13ab9574ec20b685b433862b3e23967d026728 crm | tar x
+(cd crm && bun add --ignore-scripts "$receipts"/a76df54d*/*.tgz elysia@2.0.0-rc.1)
+mv crm/node_modules modules
+mv modules/@absolutejs/absolute base
+mv crm template
+bash "$bench/listen-build.sh" "$receipts"
+gcc -Wall -Wextra -Werror -O2 -fPIC -shared "$bench/listen-probe.c" -o probe.so -ldl
+python3 -B "$bench/listen_probe.py" . >listen.json
+python3 -B "$bench/listen_probe.py" . --retained >listen-retained.json
+cd "$(mktemp -d)"
+bash "$bench/crm-reuse.sh" "$receipts"/63bf76e5*/*.tgz "$examples" "$app"
+python3 -B "$bench/crm_reuse.py" . "$receipts"/63bf76e5*/*.tgz >crm-reuse.json
+```
+
+Run under a two-CPU affinity and 4 GiB memory limit to match the recorded setup.
+The probe uses LD_PRELOAD on the local test servers only. The retained run seeds
+one separate archive per build. Run `python3 -B listen_stats.py` in the benchmark
+directory to summarize committed results. Keep the temporary key, builds and raw
+logs local and discard them after collecting results.

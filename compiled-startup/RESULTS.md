@@ -316,3 +316,56 @@ The first unchanged JIT result was 1.78 seconds slower despite a 1.14 second CPU
 | Final stage | 2.81 s | 2.00 s | −0.80 s |
 
 Wall time changed by +1.22, −1.69, −1.99 and −4.43 seconds. The initial wall-time regression was inconsistent. Memory fell in every pair. These four additional pairs use the edited source and already warm caches. The initial unchanged build remains separate. Across the 18 current outputs and eight extra JIT executables, all 78 server-rendered page checks returned the expected tagline and form, including the source change on every edited build.
+
+## CRM time to listen, 2026-12-30
+
+Two independent builds per revision compared a76df54d with f8206aee on Linux
+x64. Each archive setting used the same four executables, with 40 alternating
+pairs per build comparison and 320 validated launches overall. The retained run
+followed the fresh run and excluded four seed launches. Times are milliseconds
+from process launch to successful listen. Intervals use a two-sided sign test
+with nominal coverage of at least 95% for independent pairs.
+
+| Archive | Pair | Before median | After median | Median paired change (interval) |
+| --- | --- | ---: | ---: | ---: |
+| Fresh | 1 | 33.03 | 35.93 | +2.40 (+1.13 to +3.85) |
+| Fresh | 2 | 32.72 | 35.35 | +3.17 (+2.34 to +3.68) |
+| Retained | 1 | 17.44 | 17.87 | −0.33 (−0.99 to +0.63) |
+| Retained | 2 | 16.44 | 17.28 | +0.36 (−0.34 to +1.02) |
+
+With fresh archives the extra time falls between the loader constructor and
+successful bind (+2.41 and +3.07 ms). Bind to listen changed by less than
+0.03 ms in either comparison. The browser graph grew from 49 to 53 paths.
+The server awaits archive writes before binding, and retaining the archive
+removed the clear difference. This implicates initial asset population.
+Separate run order, host load and filesystem caches limit attribution to any
+specific write. First complete response changes were noisier (+2.16 and
++3.21 ms fresh, +0.54 and +1.69 ms retained). These measurements predate
+the local reuse option.
+
+## Local AOT reuse, 2026-12-30
+
+Installed the signed AbsoluteJS package from 63bf76e5 in CRM be13ab95 on
+WSL2 x64 with patched Bun 1.5.0+absolute.1. One sequential run used two CPUs,
+a 4 GiB limit and the same dedicated local key. GNU time measured the full CLI.
+
+| Build | Seconds | Peak RSS (KiB) | Verified hit |
+| --- | ---: | ---: | --- |
+| initial | 69.83 | 1110108 | no |
+| repeat1 | 9.53 | 637184 | yes |
+| repeat2 | 9.65 | 634468 | yes |
+| repeat3 | 9.59 | 635352 | yes |
+| edited | 79.40 | 1064352 | no |
+
+The three unchanged runs took a median 9.59 s. Their median peak
+RSS was 635352 KiB. All four output digests matched the initial build. Changing
+the shared tagline forced both native builds and changed all four digests.
+The initial run includes cold work. This comparison does not isolate the
+incremental cost of signing or predict performance for other projects.
+
+After the last hit and again after editing, both standalone and direct shared
+programs passed the six browser workflows (React, Vue, Svelte, Angular, HTML
+and HTMX). HTTP checks confirmed the expected tagline and form on React, Vue
+and Svelte. CRM rendered on demand with zero prerendered pages. These local
+observations are separate from the signed npm package receipt. See
+[output digests and measurements](results/crm-reuse.json).

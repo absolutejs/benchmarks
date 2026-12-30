@@ -1,0 +1,1450 @@
+{
+  "artifacts": {
+    "before1": "4262041d0e119ccf5a6e0fe1bc2a0e8f8c496b1b2d42e5211a446d2eb5462f8c",
+    "after1": "aa3655f8bfa08c72363a474e7418510f4cf8aff8880710afe9ac94de9d9e7f71",
+    "before2": "8150838b691352b05a52f6ebe03c775f2b10e22d89cfedd6d3e3afcc7881a7ac",
+    "after2": "dfb326cc709075d51d700fd432a8dd64a570b8a2d8289bf7d9066e1834f4b7dd"
+  },
+  "samples": [
+    {
+      "round": 0,
+      "build": "before1",
+      "load": 0.875705,
+      "bind": 19.237593,
+      "listen": 20.456942,
+      "connect": 21.651506,
+      "first": 96.467902
+    },
+    {
+      "round": 0,
+      "build": "after1",
+      "load": 1.331601,
+      "bind": 17.174094,
+      "listen": 18.491187,
+      "connect": 20.345589,
+      "first": 96.323748
+    },
+    {
+      "round": 0,
+      "build": "before2",
+      "load": 1.614523,
+      "bind": 17.879094,
+      "listen": 19.118927,
+      "connect": 20.264743,
+      "first": 88.000214
+    },
+    {
+      "round": 0,
+      "build": "after2",
+      "load": 1.21641,
+      "bind": 16.498334,
+      "listen": 17.510379,
+      "connect": 19.216307,
+      "first": 86.0473
+    },
+    {
+      "round": 1,
+      "build": "after2",
+      "load": 0.869642,
+      "bind": 15.486135,
+      "listen": 17.141111,
+      "connect": 19.124309,
+      "first": 85.675074
+    },
+    {
+      "round": 1,
+      "build": "before2",
+      "load": 1.020725,
+      "bind": 14.374875,
+      "listen": 15.879825,
+      "connect": 17.590196,
+      "first": 83.92266
+    },
+    {
+      "round": 1,
+      "build": "after1",
+      "load": 0.971259,
+      "bind": 15.280299,
+      "listen": 16.410237,
+      "connect": 17.784591,
+      "first": 85.482658
+    },
+    {
+      "round": 1,
+      "build": "before1",
+      "load": 1.378244,
+      "bind": 15.882651,
+      "listen": 16.889585,
+      "connect": 18.631127,
+      "first": 84.251291
+    },
+    {
+      "round": 2,
+      "build": "before2",
+      "load": 0.986001,
+      "bind": 16.188545,
+      "listen": 17.320693,
+      "connect": 17.712075,
+      "first": 89.740668
+    },
+    {
+      "round": 2,
+      "build": "after2",
+      "load": 1.220918,
+      "bind": 16.062998,
+      "listen": 17.226688,
+      "connect": 17.862593,
+      "first": 81.797639
+    },
+    {
+      "round": 2,
+      "build": "before1",
+      "load": 0.940245,
+      "bind": 16.777748,
+      "listen": 17.829042,
+      "connect": 18.427722,
+      "first": 92.691368
+    },
+    {
+      "round": 2,
+      "build": "after1",
+      "load": 0.821398,
+      "bind": 14.88674,
+      "listen": 15.935552,
+      "connect": 16.376789,
+      "first": 82.896156
+    },
+    {
+      "round": 3,
+      "build": "after1",
+      "load": 1.202561,
+      "bind": 15.005134,
+      "listen": 16.291371,
+      "connect": 18.217603,
+      "first": 89.089346
+    },
+    {
+      "round": 3,
+      "build": "before1",
+      "load": 0.821171,
+      "bind": 15.919482,
+      "listen": 17.149031,
+      "connect": 18.408347,
+      "first": 108.100908
+    },
+    {
+      "round": 3,
+      "build": "after2",
+      "load": 0.90298,
+      "bind": 14.052848,
+      "listen": 15.059692,
+      "connect": 16.920887,
+      "first": 79.125272
+    },
+    {
+      "round": 3,
+      "build": "before2",
+      "load": 1.191053,
+      "bind": 13.409374,
+      "listen": 14.38285,
+      "connect": 15.990713,
+      "first": 76.28084
+    },
+    {
+      "round": 4,
+      "build": "before2",
+      "load": 0.89536,
+      "bind": 13.567799,
+      "listen": 14.676655,
+      "connect": 15.280737,
+      "first": 78.760787
+    },
+    {
+      "round": 4,
+      "build": "after2",
+      "load": 1.162599,
+      "bind": 14.524524,
+      "listen": 15.96075,
+      "connect": 17.264977,
+      "first": 92.79532
+    },
+    {
+      "round": 4,
+      "build": "before1",
+      "load": 1.055112,
+      "bind": 19.24359,
+      "listen": 20.388806,
+      "connect": 21.954777,
+      "first": 85.5905
+    },
+    {
+      "round": 4,
+      "build": "after1",
+      "load": 1.062884,
+      "bind": 15.314332,
+      "listen": 16.492384,
+      "connect": 17.80014,
+      "first": 80.954075
+    },
+    {
+      "round": 5,
+      "build": "after1",
+      "load": 0.807006,
+      "bind": 14.974171,
+      "listen": 16.186613,
+      "connect": 17.524087,
+      "first": 89.945984
+    },
+    {
+      "round": 5,
+      "build": "before1",
+      "load": 0.817866,
+      "bind": 14.459655,
+      "listen": 15.700818,
+      "connect": 16.641654,
+      "first": 79.688442
+    },
+    {
+      "round": 5,
+      "build": "after2",
+      "load": 1.128384,
+      "bind": 14.218909,
+      "listen": 15.56007,
+      "connect": 16.87099,
+      "first": 81.091697
+    },
+    {
+      "round": 5,
+      "build": "before2",
+      "load": 1.239746,
+      "bind": 14.073093,
+      "listen": 15.259163,
+      "connect": 16.934103,
+      "first": 75.163752
+    },
+    {
+      "round": 6,
+      "build": "before1",
+      "load": 0.833347,
+      "bind": 14.847241,
+      "listen": 16.009214,
+      "connect": 16.693026,
+      "first": 84.891718
+    },
+    {
+      "round": 6,
+      "build": "after1",
+      "load": 1.041438,
+      "bind": 14.237654,
+      "listen": 15.570636,
+      "connect": 16.285287,
+      "first": 79.181027
+    },
+    {
+      "round": 6,
+      "build": "before2",
+      "load": 1.039595,
+      "bind": 14.563786,
+      "listen": 15.623145,
+      "connect": 17.369602,
+      "first": 81.69501
+    },
+    {
+      "round": 6,
+      "build": "after2",
+      "load": 0.986361,
+      "bind": 13.825222,
+      "listen": 15.258204,
+      "connect": 15.916761,
+      "first": 78.677418
+    },
+    {
+      "round": 7,
+      "build": "after2",
+      "load": 1.024902,
+      "bind": 13.653759,
+      "listen": 14.870279,
+      "connect": 15.481236,
+      "first": 83.565039
+    },
+    {
+      "round": 7,
+      "build": "before2",
+      "load": 0.886122,
+      "bind": 14.537011,
+      "listen": 15.913613,
+      "connect": 17.643108,
+      "first": 80.301378
+    },
+    {
+      "round": 7,
+      "build": "after1",
+      "load": 1.208906,
+      "bind": 15.380529,
+      "listen": 16.731032,
+      "connect": 17.990485,
+      "first": 99.682193
+    },
+    {
+      "round": 7,
+      "build": "before1",
+      "load": 1.279668,
+      "bind": 16.212527,
+      "listen": 17.521294,
+      "connect": 19.515258,
+      "first": 87.937897
+    },
+    {
+      "round": 8,
+      "build": "before2",
+      "load": 0.828151,
+      "bind": 13.143921,
+      "listen": 14.620799,
+      "connect": 15.53513,
+      "first": 82.422207
+    },
+    {
+      "round": 8,
+      "build": "after2",
+      "load": 0.867804,
+      "bind": 14.214347,
+      "listen": 15.331789,
+      "connect": 15.948157,
+      "first": 87.871845
+    },
+    {
+      "round": 8,
+      "build": "before1",
+      "load": 0.872895,
+      "bind": 15.189097,
+      "listen": 16.216185,
+      "connect": 17.478405,
+      "first": 86.280804
+    },
+    {
+      "round": 8,
+      "build": "after1",
+      "load": 1.270653,
+      "bind": 18.018689,
+      "listen": 19.114603,
+      "connect": 20.941626,
+      "first": 96.120197
+    },
+    {
+      "round": 9,
+      "build": "after1",
+      "load": 1.39069,
+      "bind": 16.322839,
+      "listen": 17.606773,
+      "connect": 18.965169,
+      "first": 112.751151
+    },
+    {
+      "round": 9,
+      "build": "before1",
+      "load": 1.075424,
+      "bind": 22.474178,
+      "listen": 23.662389,
+      "connect": 23.888664,
+      "first": 137.077273
+    },
+    {
+      "round": 9,
+      "build": "after2",
+      "load": 1.427207,
+      "bind": 18.611033,
+      "listen": 19.968755,
+      "connect": 21.638262,
+      "first": 120.661746
+    },
+    {
+      "round": 9,
+      "build": "before2",
+      "load": 1.106619,
+      "bind": 18.889616,
+      "listen": 20.309462,
+      "connect": 23.244911,
+      "first": 114.059794
+    },
+    {
+      "round": 10,
+      "build": "before2",
+      "load": 1.521901,
+      "bind": 22.513344,
+      "listen": 23.673376,
+      "connect": 24.237677,
+      "first": 123.246075
+    },
+    {
+      "round": 10,
+      "build": "after2",
+      "load": 1.107088,
+      "bind": 17.399876,
+      "listen": 18.707698,
+      "connect": 20.108244,
+      "first": 133.831881
+    },
+    {
+      "round": 10,
+      "build": "before1",
+      "load": 1.932091,
+      "bind": 21.942742,
+      "listen": 22.907447,
+      "connect": 23.348985,
+      "first": 128.209327
+    },
+    {
+      "round": 10,
+      "build": "after1",
+      "load": 1.434155,
+      "bind": 19.468983,
+      "listen": 20.915893,
+      "connect": 21.522892,
+      "first": 110.604881
+    },
+    {
+      "round": 11,
+      "build": "after2",
+      "load": 1.031545,
+      "bind": 15.252142,
+      "listen": 16.636831,
+      "connect": 16.992686,
+      "first": 85.978804
+    },
+    {
+      "round": 11,
+      "build": "before2",
+      "load": 0.88519,
+      "bind": 14.794688,
+      "listen": 16.272934,
+      "connect": 18.090815,
+      "first": 84.611041
+    },
+    {
+      "round": 11,
+      "build": "after1",
+      "load": 0.854825,
+      "bind": 14.138696,
+      "listen": 15.747338,
+      "connect": 16.448861,
+      "first": 90.168066
+    },
+    {
+      "round": 11,
+      "build": "before1",
+      "load": 0.99082,
+      "bind": 15.709602,
+      "listen": 16.968901,
+      "connect": 18.613242,
+      "first": 90.441464
+    },
+    {
+      "round": 12,
+      "build": "before2",
+      "load": 1.175734,
+      "bind": 14.268077,
+      "listen": 15.486877,
+      "connect": 17.255193,
+      "first": 91.101092
+    },
+    {
+      "round": 12,
+      "build": "after2",
+      "load": 0.869448,
+      "bind": 16.339429,
+      "listen": 17.624992,
+      "connect": 18.389906,
+      "first": 111.023027
+    },
+    {
+      "round": 12,
+      "build": "before1",
+      "load": 1.034981,
+      "bind": 20.429518,
+      "listen": 21.469659,
+      "connect": 23.176259,
+      "first": 119.434087
+    },
+    {
+      "round": 12,
+      "build": "after1",
+      "load": 1.178471,
+      "bind": 13.871577,
+      "listen": 15.04248,
+      "connect": 18.694891,
+      "first": 93.914794
+    },
+    {
+      "round": 13,
+      "build": "after2",
+      "load": 1.221607,
+      "bind": 21.36078,
+      "listen": 22.61647,
+      "connect": 23.270155,
+      "first": 106.485411
+    },
+    {
+      "round": 13,
+      "build": "before2",
+      "load": 1.327223,
+      "bind": 14.293222,
+      "listen": 15.624745,
+      "connect": 15.994985,
+      "first": 96.905512
+    },
+    {
+      "round": 13,
+      "build": "after1",
+      "load": 1.143417,
+      "bind": 20.576793,
+      "listen": 22.129638,
+      "connect": 23.992529,
+      "first": 101.556766
+    },
+    {
+      "round": 13,
+      "build": "before1",
+      "load": 1.306045,
+      "bind": 16.193211,
+      "listen": 17.226249,
+      "connect": 19.241014,
+      "first": 102.549924
+    },
+    {
+      "round": 14,
+      "build": "before2",
+      "load": 1.132129,
+      "bind": 19.237813,
+      "listen": 20.654694,
+      "connect": 22.282004,
+      "first": 116.121711
+    },
+    {
+      "round": 14,
+      "build": "after2",
+      "load": 1.227701,
+      "bind": 18.381613,
+      "listen": 19.593096,
+      "connect": 20.739611,
+      "first": 102.17977
+    },
+    {
+      "round": 14,
+      "build": "before1",
+      "load": 1.007012,
+      "bind": 15.207366,
+      "listen": 16.310015,
+      "connect": 17.931981,
+      "first": 83.958838
+    },
+    {
+      "round": 14,
+      "build": "after1",
+      "load": 1.189603,
+      "bind": 14.547547,
+      "listen": 16.090104,
+      "connect": 16.950486,
+      "first": 97.123885
+    },
+    {
+      "round": 15,
+      "build": "after1",
+      "load": 1.193695,
+      "bind": 20.688622,
+      "listen": 21.886868,
+      "connect": 22.929025,
+      "first": 92.357145
+    },
+    {
+      "round": 15,
+      "build": "before1",
+      "load": 0.847786,
+      "bind": 14.483574,
+      "listen": 15.540616,
+      "connect": 16.434353,
+      "first": 86.894583
+    },
+    {
+      "round": 15,
+      "build": "after2",
+      "load": 0.972788,
+      "bind": 15.300875,
+      "listen": 16.569171,
+      "connect": 17.866781,
+      "first": 78.813776
+    },
+    {
+      "round": 15,
+      "build": "before2",
+      "load": 0.815509,
+      "bind": 14.969104,
+      "listen": 15.888266,
+      "connect": 16.776019,
+      "first": 78.926507
+    },
+    {
+      "round": 16,
+      "build": "before1",
+      "load": 1.053441,
+      "bind": 14.33944,
+      "listen": 15.306963,
+      "connect": 16.863868,
+      "first": 93.795045
+    },
+    {
+      "round": 16,
+      "build": "after1",
+      "load": 0.8203,
+      "bind": 19.036518,
+      "listen": 20.727332,
+      "connect": 22.114283,
+      "first": 107.369678
+    },
+    {
+      "round": 16,
+      "build": "before2",
+      "load": 0.961155,
+      "bind": 19.694706,
+      "listen": 20.821165,
+      "connect": 24.520668,
+      "first": 98.680964
+    },
+    {
+      "round": 16,
+      "build": "after2",
+      "load": 0.925794,
+      "bind": 17.316682,
+      "listen": 18.43974,
+      "connect": 20.321634,
+      "first": 88.952932
+    },
+    {
+      "round": 17,
+      "build": "after2",
+      "load": 0.92763,
+      "bind": 15.72147,
+      "listen": 17.12437,
+      "connect": 18.401695,
+      "first": 93.073459
+    },
+    {
+      "round": 17,
+      "build": "before2",
+      "load": 1.315281,
+      "bind": 16.777548,
+      "listen": 17.780397,
+      "connect": 18.135747,
+      "first": 109.774698
+    },
+    {
+      "round": 17,
+      "build": "after1",
+      "load": 1.141966,
+      "bind": 20.454536,
+      "listen": 21.519212,
+      "connect": 22.685491,
+      "first": 104.429971
+    },
+    {
+      "round": 17,
+      "build": "before1",
+      "load": 0.830614,
+      "bind": 21.299235,
+      "listen": 22.456215,
+      "connect": 23.337452,
+      "first": 124.461564
+    },
+    {
+      "round": 18,
+      "build": "before1",
+      "load": 0.90724,
+      "bind": 16.782486,
+      "listen": 18.294143,
+      "connect": 20.31279,
+      "first": 93.142947
+    },
+    {
+      "round": 18,
+      "build": "after1",
+      "load": 0.907412,
+      "bind": 14.456853,
+      "listen": 15.548585,
+      "connect": 16.975724,
+      "first": 80.088079
+    },
+    {
+      "round": 18,
+      "build": "before2",
+      "load": 0.817683,
+      "bind": 13.862401,
+      "listen": 14.986034,
+      "connect": 15.218314,
+      "first": 80.343808
+    },
+    {
+      "round": 18,
+      "build": "after2",
+      "load": 0.854879,
+      "bind": 14.508,
+      "listen": 16.008901,
+      "connect": 17.640243,
+      "first": 82.515816
+    },
+    {
+      "round": 19,
+      "build": "after2",
+      "load": 0.869034,
+      "bind": 14.20388,
+      "listen": 15.354351,
+      "connect": 15.559771,
+      "first": 84.707229
+    },
+    {
+      "round": 19,
+      "build": "before2",
+      "load": 0.90936,
+      "bind": 15.702231,
+      "listen": 16.759365,
+      "connect": 17.161401,
+      "first": 78.73359
+    },
+    {
+      "round": 19,
+      "build": "after1",
+      "load": 1.01683,
+      "bind": 17.312763,
+      "listen": 18.4318,
+      "connect": 20.02319,
+      "first": 91.537197
+    },
+    {
+      "round": 19,
+      "build": "before1",
+      "load": 0.997248,
+      "bind": 15.859525,
+      "listen": 16.871381,
+      "connect": 18.246432,
+      "first": 100.365191
+    },
+    {
+      "round": 20,
+      "build": "before2",
+      "load": 1.175322,
+      "bind": 14.144024,
+      "listen": 15.209724,
+      "connect": 17.198082,
+      "first": 86.006477
+    },
+    {
+      "round": 20,
+      "build": "after2",
+      "load": 1.069494,
+      "bind": 15.799226,
+      "listen": 17.262707,
+      "connect": 20.717365,
+      "first": 95.587722
+    },
+    {
+      "round": 20,
+      "build": "before1",
+      "load": 0.967484,
+      "bind": 16.859248,
+      "listen": 17.858338,
+      "connect": 21.515338,
+      "first": 93.560627
+    },
+    {
+      "round": 20,
+      "build": "after1",
+      "load": 0.920364,
+      "bind": 16.603369,
+      "listen": 17.92778,
+      "connect": 19.926543,
+      "first": 92.061004
+    },
+    {
+      "round": 21,
+      "build": "after1",
+      "load": 1.388493,
+      "bind": 16.37023,
+      "listen": 17.555847,
+      "connect": 18.315891,
+      "first": 90.026977
+    },
+    {
+      "round": 21,
+      "build": "before1",
+      "load": 1.120904,
+      "bind": 16.017929,
+      "listen": 16.984569,
+      "connect": 19.0886,
+      "first": 99.760148
+    },
+    {
+      "round": 21,
+      "build": "after2",
+      "load": 0.858764,
+      "bind": 15.672162,
+      "listen": 17.102695,
+      "connect": 19.134569,
+      "first": 96.760351
+    },
+    {
+      "round": 21,
+      "build": "before2",
+      "load": 1.058882,
+      "bind": 13.633505,
+      "listen": 14.840437,
+      "connect": 15.489351,
+      "first": 79.73111
+    },
+    {
+      "round": 22,
+      "build": "before1",
+      "load": 1.119625,
+      "bind": 14.942735,
+      "listen": 15.993746,
+      "connect": 17.194129,
+      "first": 85.483216
+    },
+    {
+      "round": 22,
+      "build": "after1",
+      "load": 1.758573,
+      "bind": 16.636118,
+      "listen": 17.814681,
+      "connect": 19.975672,
+      "first": 89.125573
+    },
+    {
+      "round": 22,
+      "build": "before2",
+      "load": 1.15726,
+      "bind": 15.03214,
+      "listen": 15.952808,
+      "connect": 17.290265,
+      "first": 80.552397
+    },
+    {
+      "round": 22,
+      "build": "after2",
+      "load": 1.118334,
+      "bind": 17.250773,
+      "listen": 18.829997,
+      "connect": 20.071328,
+      "first": 97.811622
+    },
+    {
+      "round": 23,
+      "build": "after2",
+      "load": 1.027139,
+      "bind": 15.997308,
+      "listen": 17.29696,
+      "connect": 19.522411,
+      "first": 85.87091
+    },
+    {
+      "round": 23,
+      "build": "before2",
+      "load": 1.244451,
+      "bind": 15.715288,
+      "listen": 17.040382,
+      "connect": 19.159777,
+      "first": 98.070308
+    },
+    {
+      "round": 23,
+      "build": "after1",
+      "load": 1.485468,
+      "bind": 19.755889,
+      "listen": 21.118575,
+      "connect": 24.490181,
+      "first": 123.873841
+    },
+    {
+      "round": 23,
+      "build": "before1",
+      "load": 1.432644,
+      "bind": 19.028284,
+      "listen": 20.394321,
+      "connect": 20.836323,
+      "first": 118.420018
+    },
+    {
+      "round": 24,
+      "build": "before1",
+      "load": 2.30438,
+      "bind": 22.85291,
+      "listen": 24.334664,
+      "connect": 26.416758,
+      "first": 112.393995
+    },
+    {
+      "round": 24,
+      "build": "after1",
+      "load": 1.531203,
+      "bind": 17.218342,
+      "listen": 18.719284,
+      "connect": 20.245029,
+      "first": 100.795515
+    },
+    {
+      "round": 24,
+      "build": "before2",
+      "load": 1.379756,
+      "bind": 17.044433,
+      "listen": 18.3868,
+      "connect": 19.410845,
+      "first": 119.882616
+    },
+    {
+      "round": 24,
+      "build": "after2",
+      "load": 0.881252,
+      "bind": 18.011231,
+      "listen": 19.233967,
+      "connect": 20.94697,
+      "first": 103.042376
+    },
+    {
+      "round": 25,
+      "build": "after2",
+      "load": 1.670799,
+      "bind": 16.821859,
+      "listen": 17.965784,
+      "connect": 19.82945,
+      "first": 94.97358
+    },
+    {
+      "round": 25,
+      "build": "before2",
+      "load": 1.40138,
+      "bind": 18.448466,
+      "listen": 19.748901,
+      "connect": 20.749933,
+      "first": 114.938865
+    },
+    {
+      "round": 25,
+      "build": "after1",
+      "load": 1.408213,
+      "bind": 16.598928,
+      "listen": 18.178432,
+      "connect": 20.493887,
+      "first": 99.139772
+    },
+    {
+      "round": 25,
+      "build": "before1",
+      "load": 1.11504,
+      "bind": 16.839742,
+      "listen": 17.832923,
+      "connect": 18.22851,
+      "first": 97.454778
+    },
+    {
+      "round": 26,
+      "build": "before1",
+      "load": 0.998988,
+      "bind": 15.971511,
+      "listen": 17.363052,
+      "connect": 18.604853,
+      "first": 132.976612
+    },
+    {
+      "round": 26,
+      "build": "after1",
+      "load": 1.048611,
+      "bind": 19.513402,
+      "listen": 20.311463,
+      "connect": 21.062722,
+      "first": 135.271692
+    },
+    {
+      "round": 26,
+      "build": "before2",
+      "load": 1.156252,
+      "bind": 17.852887,
+      "listen": 19.712626,
+      "connect": 20.736733,
+      "first": 113.916988
+    },
+    {
+      "round": 26,
+      "build": "after2",
+      "load": 0.883626,
+      "bind": 17.519816,
+      "listen": 18.524017,
+      "connect": 19.031468,
+      "first": 112.148384
+    },
+    {
+      "round": 27,
+      "build": "after1",
+      "load": 1.122712,
+      "bind": 19.669956,
+      "listen": 20.718534,
+      "connect": 24.336366,
+      "first": 117.649452
+    },
+    {
+      "round": 27,
+      "build": "before1",
+      "load": 0.8976,
+      "bind": 17.762385,
+      "listen": 18.922586,
+      "connect": 19.699376,
+      "first": 113.173893
+    },
+    {
+      "round": 27,
+      "build": "after2",
+      "load": 1.061791,
+      "bind": 17.236462,
+      "listen": 18.728648,
+      "connect": 20.467674,
+      "first": 98.664055
+    },
+    {
+      "round": 27,
+      "build": "before2",
+      "load": 0.856272,
+      "bind": 15.90032,
+      "listen": 16.986215,
+      "connect": 18.593636,
+      "first": 90.843329
+    },
+    {
+      "round": 28,
+      "build": "before2",
+      "load": 0.871429,
+      "bind": 15.355482,
+      "listen": 16.442329,
+      "connect": 18.252517,
+      "first": 88.458722
+    },
+    {
+      "round": 28,
+      "build": "after2",
+      "load": 1.330408,
+      "bind": 17.224912,
+      "listen": 18.346355,
+      "connect": 19.787962,
+      "first": 92.377284
+    },
+    {
+      "round": 28,
+      "build": "before1",
+      "load": 1.453811,
+      "bind": 15.851247,
+      "listen": 17.215485,
+      "connect": 19.40001,
+      "first": 84.329277
+    },
+    {
+      "round": 28,
+      "build": "after1",
+      "load": 1.191179,
+      "bind": 18.703428,
+      "listen": 30.760507,
+      "connect": 32.116673,
+      "first": 99.574998
+    },
+    {
+      "round": 29,
+      "build": "after1",
+      "load": 1.214995,
+      "bind": 15.478955,
+      "listen": 16.701041,
+      "connect": 18.293335,
+      "first": 88.087156
+    },
+    {
+      "round": 29,
+      "build": "before1",
+      "load": 0.82337,
+      "bind": 15.015703,
+      "listen": 16.068497,
+      "connect": 16.799851,
+      "first": 86.523576
+    },
+    {
+      "round": 29,
+      "build": "after2",
+      "load": 1.15952,
+      "bind": 14.13733,
+      "listen": 15.740679,
+      "connect": 17.047987,
+      "first": 81.864857
+    },
+    {
+      "round": 29,
+      "build": "before2",
+      "load": 0.834897,
+      "bind": 14.171252,
+      "listen": 15.375716,
+      "connect": 17.469334,
+      "first": 87.37748
+    },
+    {
+      "round": 30,
+      "build": "before1",
+      "load": 0.952383,
+      "bind": 14.203369,
+      "listen": 15.244388,
+      "connect": 16.822637,
+      "first": 82.442101
+    },
+    {
+      "round": 30,
+      "build": "after1",
+      "load": 1.10799,
+      "bind": 14.445109,
+      "listen": 15.735823,
+      "connect": 17.072839,
+      "first": 83.885384
+    },
+    {
+      "round": 30,
+      "build": "before2",
+      "load": 0.824297,
+      "bind": 13.095126,
+      "listen": 14.283891,
+      "connect": 16.457432,
+      "first": 79.281583
+    },
+    {
+      "round": 30,
+      "build": "after2",
+      "load": 1.595496,
+      "bind": 18.11085,
+      "listen": 19.252534,
+      "connect": 19.735061,
+      "first": 112.419301
+    },
+    {
+      "round": 31,
+      "build": "after1",
+      "load": 0.998938,
+      "bind": 17.255174,
+      "listen": 18.55895,
+      "connect": 20.180218,
+      "first": 97.384826
+    },
+    {
+      "round": 31,
+      "build": "before1",
+      "load": 0.906089,
+      "bind": 14.462936,
+      "listen": 15.787904,
+      "connect": 16.800753,
+      "first": 91.008321
+    },
+    {
+      "round": 31,
+      "build": "after2",
+      "load": 0.958639,
+      "bind": 15.360807,
+      "listen": 16.393384,
+      "connect": 19.26907,
+      "first": 84.600188
+    },
+    {
+      "round": 31,
+      "build": "before2",
+      "load": 1.225125,
+      "bind": 14.806901,
+      "listen": 16.186445,
+      "connect": 17.39984,
+      "first": 101.884706
+    },
+    {
+      "round": 32,
+      "build": "before2",
+      "load": 1.457039,
+      "bind": 22.55857,
+      "listen": 23.524739,
+      "connect": 24.422525,
+      "first": 122.152328
+    },
+    {
+      "round": 32,
+      "build": "after2",
+      "load": 1.041529,
+      "bind": 17.617029,
+      "listen": 19.30838,
+      "connect": 19.898492,
+      "first": 110.05985
+    },
+    {
+      "round": 32,
+      "build": "before1",
+      "load": 1.257124,
+      "bind": 19.577141,
+      "listen": 20.779311,
+      "connect": 22.454119,
+      "first": 110.889643
+    },
+    {
+      "round": 32,
+      "build": "after1",
+      "load": 1.501932,
+      "bind": 18.666461,
+      "listen": 19.97937,
+      "connect": 20.54455,
+      "first": 122.798415
+    },
+    {
+      "round": 33,
+      "build": "after2",
+      "load": 1.967597,
+      "bind": 20.131781,
+      "listen": 21.40928,
+      "connect": 23.546852,
+      "first": 104.812275
+    },
+    {
+      "round": 33,
+      "build": "before2",
+      "load": 1.281558,
+      "bind": 17.59058,
+      "listen": 19.056091,
+      "connect": 21.307001,
+      "first": 102.956423
+    },
+    {
+      "round": 33,
+      "build": "after1",
+      "load": 1.283471,
+      "bind": 19.542657,
+      "listen": 20.80127,
+      "connect": 21.246146,
+      "first": 99.629196
+    },
+    {
+      "round": 33,
+      "build": "before1",
+      "load": 1.185248,
+      "bind": 17.654498,
+      "listen": 18.782345,
+      "connect": 20.813136,
+      "first": 105.964876
+    },
+    {
+      "round": 34,
+      "build": "before2",
+      "load": 0.849444,
+      "bind": 17.009371,
+      "listen": 18.168006,
+      "connect": 20.156102,
+      "first": 96.50507
+    },
+    {
+      "round": 34,
+      "build": "after2",
+      "load": 1.259166,
+      "bind": 17.149923,
+      "listen": 18.622237,
+      "connect": 20.317799,
+      "first": 97.78187
+    },
+    {
+      "round": 34,
+      "build": "before1",
+      "load": 1.430641,
+      "bind": 21.31102,
+      "listen": 22.848887,
+      "connect": 23.893399,
+      "first": 109.996066
+    },
+    {
+      "round": 34,
+      "build": "after1",
+      "load": 1.017529,
+      "bind": 14.524376,
+      "listen": 15.702932,
+      "connect": 16.42103,
+      "first": 97.472017
+    },
+    {
+      "round": 35,
+      "build": "after1",
+      "load": 1.162287,
+      "bind": 17.982586,
+      "listen": 19.447723,
+      "connect": 20.939947,
+      "first": 104.760181
+    },
+    {
+      "round": 35,
+      "build": "before1",
+      "load": 1.20559,
+      "bind": 19.336338,
+      "listen": 20.543716,
+      "connect": 21.004012,
+      "first": 100.51238
+    },
+    {
+      "round": 35,
+      "build": "after2",
+      "load": 1.058741,
+      "bind": 15.929111,
+      "listen": 17.466655,
+      "connect": 18.455756,
+      "first": 94.383085
+    },
+    {
+      "round": 35,
+      "build": "before2",
+      "load": 0.934155,
+      "bind": 14.274155,
+      "listen": 15.634511,
+      "connect": 15.902537,
+      "first": 87.492858
+    },
+    {
+      "round": 36,
+      "build": "before2",
+      "load": 1.324462,
+      "bind": 17.626811,
+      "listen": 18.956653,
+      "connect": 19.331357,
+      "first": 102.735672
+    },
+    {
+      "round": 36,
+      "build": "after2",
+      "load": 1.411661,
+      "bind": 19.056618,
+      "listen": 20.355249,
+      "connect": 21.204886,
+      "first": 104.35924
+    },
+    {
+      "round": 36,
+      "build": "before1",
+      "load": 1.677263,
+      "bind": 17.320031,
+      "listen": 18.589791,
+      "connect": 19.472377,
+      "first": 99.801814
+    },
+    {
+      "round": 36,
+      "build": "after1",
+      "load": 0.829569,
+      "bind": 16.299026,
+      "listen": 17.599533,
+      "connect": 18.445205,
+      "first": 105.571935
+    },
+    {
+      "round": 37,
+      "build": "after2",
+      "load": 0.9358,
+      "bind": 15.146397,
+      "listen": 16.235851,
+      "connect": 18.139765,
+      "first": 91.467546
+    },
+    {
+      "round": 37,
+      "build": "before2",
+      "load": 2.442921,
+      "bind": 22.537175,
+      "listen": 23.754026,
+      "connect": 25.254564,
+      "first": 101.283415
+    },
+    {
+      "round": 37,
+      "build": "after1",
+      "load": 0.881363,
+      "bind": 14.023175,
+      "listen": 15.313166,
+      "connect": 16.054826,
+      "first": 104.965719
+    },
+    {
+      "round": 37,
+      "build": "before1",
+      "load": 1.27782,
+      "bind": 15.886594,
+      "listen": 16.942921,
+      "connect": 17.240737,
+      "first": 105.661225
+    },
+    {
+      "round": 38,
+      "build": "before1",
+      "load": 2.325824,
+      "bind": 21.433348,
+      "listen": 22.599459,
+      "connect": 23.459723,
+      "first": 108.429042
+    },
+    {
+      "round": 38,
+      "build": "after1",
+      "load": 1.423625,
+      "bind": 18.488044,
+      "listen": 19.776339,
+      "connect": 24.383745,
+      "first": 112.464364
+    },
+    {
+      "round": 38,
+      "build": "before2",
+      "load": 1.680618,
+      "bind": 15.350176,
+      "listen": 16.488775,
+      "connect": 18.105583,
+      "first": 104.239352
+    },
+    {
+      "round": 38,
+      "build": "after2",
+      "load": 0.742001,
+      "bind": 15.371189,
+      "listen": 16.658455,
+      "connect": 17.689442,
+      "first": 83.445184
+    },
+    {
+      "round": 39,
+      "build": "after1",
+      "load": 1.044987,
+      "bind": 16.042801,
+      "listen": 17.260988,
+      "connect": 18.189193,
+      "first": 89.858138
+    },
+    {
+      "round": 39,
+      "build": "before1",
+      "load": 1.045662,
+      "bind": 14.79268,
+      "listen": 16.23958,
+      "connect": 16.787446,
+      "first": 97.021296
+    },
+    {
+      "round": 39,
+      "build": "after2",
+      "load": 0.853816,
+      "bind": 14.467099,
+      "listen": 15.47504,
+      "connect": 15.931569,
+      "first": 82.984667
+    },
+    {
+      "round": 39,
+      "build": "before2",
+      "load": 0.979029,
+      "bind": 15.421696,
+      "listen": 16.440462,
+      "connect": 17.180481,
+      "first": 98.057899
+    }
+  ]
+}

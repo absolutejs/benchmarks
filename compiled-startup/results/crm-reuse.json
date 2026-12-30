@@ -1,0 +1,60 @@
+{
+  "package_sha256": "5e91455ddf446c0ba6ec3e29bdfe9f3ef6140bb25938ff60183a95edf2820ab7",
+  "builds": {
+    "initial": {
+      "seconds": 69.83,
+      "peak_kib": 1110108,
+      "reused": false,
+      "sha256": {
+        "aot": "5f4a80963d5748edea2f954f4fbbff5d10adfee8f0cffe31bc4659cce85d64bf",
+        "aot.aot": "d13830131e5a20532989bb366316d8d217b065148edb639138d10752c0cc9654",
+        "aot.aot.json": "4ac20048b3ead8831d3c9b290623a87098ab5274f4b50435cc4a14764631296d",
+        "aot.aot.receipt.sig": "ba5de8bec3db269c3a15187bbcd34469f5c0ee65b7a47c610c758264c48deeba"
+      }
+    },
+    "repeat1": {
+      "seconds": 9.53,
+      "peak_kib": 637184,
+      "reused": true,
+      "sha256": {
+        "aot": "5f4a80963d5748edea2f954f4fbbff5d10adfee8f0cffe31bc4659cce85d64bf",
+        "aot.aot": "d13830131e5a20532989bb366316d8d217b065148edb639138d10752c0cc9654",
+        "aot.aot.json": "4ac20048b3ead8831d3c9b290623a87098ab5274f4b50435cc4a14764631296d",
+        "aot.aot.receipt.sig": "ba5de8bec3db269c3a15187bbcd34469f5c0ee65b7a47c610c758264c48deeba"
+      }
+    },
+    "repeat2": {
+      "seconds": 9.65,
+      "peak_kib": 634468,
+      "reused": true,
+      "sha256": {
+        "aot": "5f4a80963d5748edea2f954f4fbbff5d10adfee8f0cffe31bc4659cce85d64bf",
+        "aot.aot": "d13830131e5a20532989bb366316d8d217b065148edb639138d10752c0cc9654",
+        "aot.aot.json": "4ac20048b3ead8831d3c9b290623a87098ab5274f4b50435cc4a14764631296d",
+        "aot.aot.receipt.sig": "ba5de8bec3db269c3a15187bbcd34469f5c0ee65b7a47c610c758264c48deeba"
+      }
+    },
+    "repeat3": {
+      "seconds": 9.59,
+      "peak_kib": 635352,
+      "reused": true,
+      "sha256": {
+        "aot": "5f4a80963d5748edea2f954f4fbbff5d10adfee8f0cffe31bc4659cce85d64bf",
+        "aot.aot": "d13830131e5a20532989bb366316d8d217b065148edb639138d10752c0cc9654",
+        "aot.aot.json": "4ac20048b3ead8831d3c9b290623a87098ab5274f4b50435cc4a14764631296d",
+        "aot.aot.receipt.sig": "ba5de8bec3db269c3a15187bbcd34469f5c0ee65b7a47c610c758264c48deeba"
+      }
+    },
+    "edited": {
+      "seconds": 79.4,
+      "peak_kib": 1064352,
+      "reused": false,
+      "sha256": {
+        "aot": "c5cfcda65b4bc856f6b588de716dcfa6027c460ee9f0ce7482ff292cf9042612",
+        "aot.aot": "64b8144b463031dfd1ff02feb4a9add42ebb4657cb539d393cc900d682337491",
+        "aot.aot.json": "5b5e56200e2734d83b585ef0638ad65980808479059a28f2307936cbdfe2c72c",
+        "aot.aot.receipt.sig": "396368e1999946870df6231c8d31c8a1a2a585b65a60a58756496af99b81a730"
+      }
+    }
+  }
+}
