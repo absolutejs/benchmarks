@@ -194,3 +194,21 @@ The timing harness alternates revision order, rotates the starting mode and vali
 The browser commands exit unsuccessfully on a broken workflow. The report keeps these failures in the historical record, and the unit tests check completeness and consistency of that record. The start checks exercise Angular last so an SSR process exit cannot mask HTML and HTMX.
 
 For a separate diagnosis run `python3 -B "$bench/crm_browser.py" after app --vendor-probe` from the same work directory. Playwright rewrites only the generated Vue and Svelte index imports of their vendor runtimes to the matching compiled graph URL. It verifies that at least one replacement happened per framework and exercises the lead workflow without requiring CSS. This experiment leaves the executable unchanged and is excluded from the compatibility counts.
+
+## CRM production regression
+
+Use the Linux setup above with a clean, installed AbsoluteJS checkout at `f8206aee`, including Playwright and Chromium. Supply a verified local npm package from that revision. The runner checks the archive digest against the recorded build. The examples repository must contain `be13ab95`. The script exports just the CRM from that commit and installs the package with the comparison's Elysia pin. The source checkout keeps its own lockfile.
+
+```bash
+# Start in compiled-startup with framework, examples and archive set to absolute paths.
+set -euo pipefail
+bench=$PWD
+work=$(mktemp -d)
+cd "$work"
+systemd-run --user --scope -p MemoryHigh=3G -p MemoryMax=4G -p MemorySwapMax=1G \
+  taskset -c 0,2 bash "$bench/crm-regression.sh" "$examples" "$framework" "$archive"
+```
+
+The run produces a private working directory with logs and both builds. Only the sanitized `crm-fixed.json` is intended for sharing. The report verifies AOT file digests against the local manifest and records observed artifact hashes. The package signature covers the npm archive. It does not authenticate this browser run or the application executables.
+
+The browser checks now verify the submitted name and email, watch for hydration errors and require the Vue and Svelte vendor requests in compiled modes to share a single graph prefix. The historical vendor probe is separate. The production regression performs no request rewriting. The command fails if server output includes an unhandled rejection or an unexpected nonzero server exit.

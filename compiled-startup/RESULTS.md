@@ -255,3 +255,13 @@ Both revisions yielded the same browser outcomes. Each cell covers server HTML, 
 **Separate page issues**. The Svelte example receives a CSS path but its component never emits a stylesheet link. On the shared candidate React returned the link in HTML, reported hydration error #418 and removed the link. The form worked when checked separately. Angular invokes a relative fetch in ngOnInit during SSR. The compiled server logged an unhandled rejection and continued. The start server exited with code 1. Running Angular last isolated that failure from HTML and HTMX.
 
 Keep the default change on hold until the real browser cases and server logs are clean. The isolated framework checks exercise a smaller application and do not cover this failure pattern.
+
+## CRM production regression
+
+The [framework change](https://github.com/absolutejs/absolutejs/commit/f8206aee450ea104b01c6e218eb2146c59b2f00c) includes generated browser indexes named in the manifest in the same compiled graph as page chunks. Server modules, dot directories beneath those indexes and unlisted scripts stay excluded. The [CRM changes](https://github.com/absolutejs/examples/commit/be13ab9574ec20b685b433862b3e23967d026728) use a complete React document, a Svelte head link and the existing Angular browser-only polling guard.
+
+All **24 browser workflows passed** on Linux x64 WSL2 with local Bun 1.5.0+absolute.1. Chromium exercised React, Vue, Svelte, Angular, HTML and HTMX under start, JIT, standalone AOT and direct shared AOT. The checks included server HTML, applied styles, the lead request payload, rendered contact and no document reload. The compiled Vue and Svelte pages each used a single versioned vendor prefix. No browser rewrite was active. The servers logged no unhandled rejection or invalid relative fetch. The root route redirects, so compilation produced no prerendered pages. These are runtime rendering checks.
+
+The framework passed 113 tests across 19 integration suites, including Vue tabs spanning four compiled releases, plus eight offline AOT checks. Both Bun 1.4.4 and the patched runtime passed the ten client graph unit tests. The example's pinned dependencies passed a separate build and typecheck. The [run record](results/crm-fixed.json) includes artifact digests and single builds for reproducibility. This run did not repeat the startup comparison or evaluate Windows. See the [reproduction steps](README.md#crm-production-regression).
+
+The example omits the optional Svelte prop checker. A separate disposable copy with the framework's svelte2tsx 0.7.52 also passed the candidate typecheck with server-side Svelte props enabled. The original CRM lockfile remains unchanged.

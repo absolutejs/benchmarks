@@ -27,6 +27,10 @@ try {
             });
         }
         page.setDefaultTimeout(12000);
+        page.on('console', message => {
+            if (/recoverable error|hydration (failed|mismatch)|hydration completed but contains mismatches/i.test(message.text()))
+                errors.push(message.text().slice(0,200));
+        });
         page.on('pageerror', e => errors.push(e.message));
         page.on('response', response => {
             if (response.status() >= 400) errors.push(response.status()+' '+new URL(response.url()).pathname);
@@ -53,9 +57,21 @@ try {
                 page.locator('.crm-form button[type=submit]').click()
             ]);
             assert.ok(result.ok(), 'lead submission returned '+result.status());
+            const payload = result.request().postDataJSON();
+            assert.equal(payload.email,email);
+            assert.equal(payload.firstName,'Local');
+            assert.equal(payload.lastName,name);
             await page.locator('.crm-contact').filter({hasText:email}).first().waitFor();
             assert.equal(await page.evaluate(() => globalThis.testDocument),true);
             assert.equal(await page.locator('.crm-form').isVisible(),true);
+            if (!diagnostic && mode !== 'start' && ['vue','svelte'].includes(name)) {
+                const vendors = await page.evaluate(framework => performance.getEntriesByType('resource')
+                    .map(r => new URL(r.name).pathname)
+                    .filter(path => path.includes('/'+framework+'/vendor/')),name);
+                assert.ok(vendors.length, 'missing runtime requests');
+                const graph = vendors[0].match(/^\/_absolute\/assets\/[a-f0-9]{64}\//)?.[0];
+                assert.ok(graph && vendors.every(path => path.startsWith(graph)), 'mixed vendor URLs');
+            }
             assert.deepEqual(errors,[]);
             console.log(name+' passed');
         } catch (error) {

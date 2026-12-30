@@ -1,0 +1,81 @@
+{
+  "pages": {
+    "start": {
+      "browser": {
+        "react": "passed",
+        "vue": "passed",
+        "svelte": "passed",
+        "html": "passed",
+        "htmx": "passed",
+        "angular": "passed"
+      },
+      "invalid_fetch": false,
+      "server_exit": false
+    },
+    "jit": {
+      "browser": {
+        "react": "passed",
+        "vue": "passed",
+        "svelte": "passed",
+        "angular": "passed",
+        "html": "passed",
+        "htmx": "passed"
+      },
+      "invalid_fetch": false,
+      "server_exit": false
+    },
+    "aot": {
+      "browser": {
+        "react": "passed",
+        "vue": "passed",
+        "svelte": "passed",
+        "angular": "passed",
+        "html": "passed",
+        "htmx": "passed"
+      },
+      "invalid_fetch": false,
+      "server_exit": false
+    },
+    "shared": {
+      "browser": {
+        "react": "passed",
+        "vue": "passed",
+        "svelte": "passed",
+        "angular": "passed",
+        "html": "passed",
+        "htmx": "passed"
+      },
+      "invalid_fetch": false,
+      "server_exit": false
+    }
+  },
+  "build": {
+    "costs": {
+      "jit": {
+        "seconds": 18.23,
+        "peak_kib": 818916
+      },
+      "aot": {
+        "seconds": 59.82,
+        "peak_kib": 1084516
+      }
+    },
+    "server_bytes": 18654290,
+    "angular_aot": 0,
+    "artifacts": {
+      "jit": {
+        "bytes": 228538736,
+        "sha256": "858d06413c44613740e2232e26aaf8b0530f600d4c64598202118906beb4f6a3"
+      },
+      "aot": {
+        "bytes": 243685744,
+        "sha256": "8f9f77e46d54fc2adc66601e35a6177afd1a9127f442eb909139af94fb4952df"
+      },
+      "shared": {
+        "bytes": 84712609,
+        "sha256": "c82a7d995b25291e267bbfdc74c28a550c9a869a33250fc11af6167fc4916cae"
+      }
+    }
+  },
+  "package_sha256": "6fed04c73ddbfd64a85ba8d577e182b9dfe58d88872b5c1f6f0a9e6fd077b3bb"
+}

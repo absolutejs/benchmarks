@@ -89,3 +89,18 @@ class TestProductionMatrix(unittest.TestCase):
             path.write_bytes(b"different")
             with self.assertRaises(ValueError):
                 inventory(*args, baseline=True, crm_baseline=True)
+
+    def test_fixed_crm(self):
+        from crm_result import check_modes
+        data = json.loads((RESULTS/"crm-fixed.json").read_text())
+        pages = data["pages"]
+        start = {"start": pages.pop("start")}
+        check_modes(pages, start)
+        self.assertEqual(set(data["build"]["artifacts"]), set(MODES))
+        pages["jit"]["invalid_fetch"] = True
+        with self.assertRaises(ValueError):
+            check_modes(pages, start)
+        pages["jit"]["invalid_fetch"] = False
+        pages["shared"]["browser"]["vue"] = "timeout"
+        with self.assertRaises(ValueError):
+            check_modes(pages, start)
