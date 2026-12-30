@@ -622,3 +622,37 @@ hashes before and after load. A separate diagnostic copy of the prebundle
 records successful handler reconstruction for the measured routes. The
 probe relies on the pinned Elysia implementation. Update the source
 anchor and recheck the dispatch path before changing versions.
+
+### Elysia AOT framework and native compatibility
+
+Start in this directory with an isolated AbsoluteJS checkout at
+`0372f51fc5e7341842529b0e368dbf5d47989072`. Set `app` to its absolute
+path and `archive` to its verified signed npm tarball. Use Bun 1.4.2 to
+install the frozen lockfile in that checkout, then put the patched Linux
+x64 Bun 1.5.0+absolute.1 first on PATH. The harness requires a self-link
+at `node_modules/@absolutejs/absolute`, Docker with a local
+`node:22-bookworm` image, Node with WebSocket support, Playwright Chromium,
+a C compiler, Rust and Cargo. The native package fixture installs fresh
+dependencies. Retain private logs outside the repository.
+
+```bash
+set -euo pipefail
+bench=$PWD
+work=$(mktemp -d)
+cd "$app"
+tar xzf "$archive" --strip-components=1 package/dist
+systemd-run --user --scope -p MemoryHigh=3G -p MemoryMax=4G -p MemorySwapMax=1G \
+  taskset -c 0,2,4,6 bash "$bench/route-matrix.sh" "$archive" "$work/logs"
+cd "$bench"
+python3 -B -m unittest
+```
+
+The runner checks the installed distribution against the archive and uses the compiler's own fixture generators from this revision.
+It enables route capture in disposable copies and uses the packaged CLI.
+The mixed site also exercises JIT. The HTML and HTMX test starts fresh
+processes with and without an extra runtime hook. The native test adapts
+the packed package acceptance test, omits optional dependencies and checks
+for the generated registration module. The analyzer rejects missing formats,
+unexpected Elysia warnings and skipped native checks. The intentional
+fallback is matched inside the markup container. The summary is unsigned
+test evidence and contains no executables, application code or credentials.

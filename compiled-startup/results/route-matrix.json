@@ -1,0 +1,57 @@
+{
+  "react": {
+    "formats": [
+      "standalone",
+      "shared"
+    ]
+  },
+  "vue": {
+    "formats": [
+      "standalone",
+      "shared"
+    ]
+  },
+  "svelte": {
+    "formats": [
+      "standalone",
+      "shared"
+    ]
+  },
+  "angular": {
+    "formats": [
+      "standalone",
+      "shared"
+    ]
+  },
+  "mixed": {
+    "formats": [
+      "jit",
+      "standalone",
+      "shared"
+    ],
+    "checks": [
+      "islands SSR and interaction passed",
+      "react SSR and hydration passed",
+      "vue SSR and hydration passed",
+      "svelte SSR and hydration passed",
+      "angular SSR and hydration passed",
+      "websocket passed",
+      "progressive SSR passed",
+      "addon 200 b6af799203c1934ae1a32ae7c7600607",
+      "wasm 200 42"
+    ]
+  },
+  "markup": {
+    "formats": [
+      "standalone",
+      "shared"
+    ]
+  },
+  "native": {
+    "formats": [
+      "standalone",
+      "shared"
+    ],
+    "assertions": 64
+  }
+}

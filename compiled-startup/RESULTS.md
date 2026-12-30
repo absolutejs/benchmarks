@@ -1018,3 +1018,40 @@ ordinary AOT. Captured AOT served fewer API requests per second than
 JIT in every round, while SSR process CPU per request and p95 latency
 were lower in every round. Keep capture opt-in and repeat the comparison
 on a dedicated machine before making a default decision.
+
+## Elysia AOT framework and native compatibility
+
+[Compatibility results](results/route-matrix.json) and
+[reproduction steps](README.md#elysia-aot-framework-and-native-compatibility).
+On Linux x64 under WSL2, the [signed compiler revision](https://github.com/absolutejs/absolutejs/commit/0372f51fc5e7341842529b0e368dbf5d47989072)
+passed with patched Bun 1.5.0+absolute.1 and Elysia 2.0.0-rc.13.
+The CLI's six active framework keys are covered. Ember remains paused.
+The package signature verified and all 1,588 installed distribution
+files matched the tarball with no extras. This report is supplemental
+test evidence. The package signature covers the npm archive only.
+
+| Fixture | Standalone AOT | Shared AOT | Checks |
+|---|---|---|---|
+| React, Vue, Svelte, Angular individually | Pass | Pass | Captured registration, dynamic page marker, API JSON and referenced JavaScript assets |
+| HTML and HTMX | Pass | Pass | UTF-8 page and fragment, runtime label and route parameter, 404, changed hook list and expected fallback warning |
+| Mixed site | Pass | Pass | Four interactive SSR pages, three islands on one React host, state retention, streaming, WebSocket echo, native addon and WASM |
+| Packed application | Pass | Pass | Compute thread and process workers, linked shared library, task recovery, runtime file, environment and tamper rejection |
+
+The isolated framework and markup tests ran offline with no checkout or
+application packages mounted. The shared variant also mounted the pinned
+runtime. The mixed site ran in containers with a loopback port for
+Chromium. Its JIT control passed the same checks, including 404s for
+private package files. The dynamic fixtures reported zero prerendered
+pages as intended. The normal runs showed no unexpected Elysia fallback
+warnings in the collected logs.
+
+The packed test installed without optional dependencies, tested prebuilt
+startup and then removed its application tree before launching the copied
+outputs. It passed 64 assertions across the prebuilt server and the AOT
+pair. It tested extraction and rejection of a modified native library on
+the host. Its optional WebView probe was disabled. Browser interaction
+coverage comes from the mixed-site Chromium checks.
+
+This matrix checks functionality on one operating system. It does not
+measure throughput, prove production readiness or cover the remaining
+deployment and diagnostics checks.
