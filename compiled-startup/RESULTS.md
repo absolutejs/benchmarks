@@ -884,3 +884,77 @@ The strongest difference between modes was peak RSS. Every candidate
 pair favored AOT for API and SSR memory. Throughput varied in both
 directions for both workloads. Repeat on a dedicated machine before
 changing defaults. This local run does not meet that gate.
+
+## Elysia rc.13 matched dispatch
+
+[AbsoluteJS c71b1f74](https://github.com/absolutejs/absolutejs/commit/c71b1f74abce88a3d38254a6535370bd3c9ca2da)
+updates development, overrides, migration fallback and packed template
+checks to Elysia 2.0.0-rc.13. The pinned fixture resolved a single
+Elysia installation and memoirist 1.2.5. The package peer range remains
+unchanged. All 187 focused framework checks passed. All 18 CRM browser
+workflows passed on JIT, standalone AOT and shared AOT. The CRM root
+rendered on demand. The diagnostic AOT build emitted compiler warnings
+including unresolved dynamic require targets and runtime regular
+expressions. The browser checks do not cover every optional dependency.
+
+[Raw data](results/dispatch-shape.json) and
+[reproduction steps](README.md#elysia-rc13-matched-dispatch).
+Eight rounds on Linux x64 WSL2 with Bun 1.5.0+absolute.1 alternate mode
+order and reverse factory order every two rounds. Each process warms up
+for 100,000 calls then measures 60,000. All 128 processes use the same
+contacts handler, create a Request and validate the JSON response on
+every call. One binary per mode serves all cases. The Elysia-generated
+route text and parameter list are compared at runtime before binding.
+The embedded case compiles that same factory as program source.
+The runtime-generated case invokes the factory Elysia normally creates
+through `new Function`.
+
+All cases preserve two request callbacks, one before-handle callback,
+one after-handle callback and three response mappers. All seven are
+synchronous around the async route. In `full` all are real. In `empty`
+all return undefined. In `request` only the two request callbacks are
+real. In `route` only the five route callbacks are real. The last two
+are diagnostic controls. Request context set by one stage can affect
+work in later stages, so their costs are not additive.
+
+Times are median elapsed microseconds per call. Changes are medians
+of paired percentage changes, with the full eight-pair range in brackets
+(the sign interval with at least 95% coverage assuming independent
+continuous pairs). Shared host activity can correlate observations.
+The first table compares modes and the second compares factories.
+
+| Real hook bodies | Factory | JIT | AOT | Paired change [sign interval] |
+|---|---|---:|---:|---:|
+| full | dynamic | 3.08 | 4.67 | +56.2% [+30.8, +110.8] |
+| full | embedded | 3.04 | 3.27 | +14.2% [-12.8, +37.2] |
+| empty | dynamic | 2.03 | 3.26 | +61.4% [+49.5, +104.6] |
+| empty | embedded | 1.84 | 2.08 | +11.9% [-6.9, +18.3] |
+| request | dynamic | 2.29 | 3.42 | +59.2% [+42.1, +71.2] |
+| request | embedded | 2.28 | 2.44 | +11.8% [-16.8, +21.4] |
+| route | dynamic | 2.69 | 4.09 | +54.6% [+36.9, +100.5] |
+| route | embedded | 2.44 | 2.63 | +17.4% [+4.1, +50.8] |
+
+| Real hook bodies | Mode | Dynamic | Embedded | Paired change [sign interval] |
+|---|---|---:|---:|---:|
+| full | jit | 3.08 | 3.04 | +1.1% [-17.0, +9.0] |
+| full | aot | 4.67 | 3.27 | -31.7% [-41.0, -17.6] |
+| empty | jit | 2.03 | 1.84 | -5.1% [-15.7, +20.2] |
+| empty | aot | 3.26 | 2.08 | -34.1% [-43.4, -32.1] |
+| request | jit | 2.29 | 2.28 | +1.5% [-6.4, +11.6] |
+| request | aot | 3.42 | 2.44 | -28.6% [-34.6, -26.7] |
+| route | jit | 2.69 | 2.44 | -7.9% [-13.6, +1.2] |
+| route | aot | 4.09 | 2.63 | -27.6% [-51.6, -13.6] |
+
+The dynamic factory showed a consistent AOT penalty even when every
+hook body was empty. Embedding the identical handler reduced elapsed
+time in every AOT pair across all four settings. With all real callbacks,
+the paired median reduction was 31.7%. JIT changed in both directions.
+This points to how the generated route executes under Bun AOT as a
+substantial contributor. It does not establish a Bun correctness bug,
+prove parity with JIT, or predict an HTTP throughput improvement.
+
+The comparison holds Elysia fixed at rc.13. It cannot measure the
+upgrade from rc.1. No production code uses these diagnostic substitutions.
+The next test is Elysia's shipped `elysia/plugin/aot/bun` with an explicit
+entry, verifying build-time capture, runtime route matching, fallback on
+drift, and real CRM HTTP and SSR traffic before changing defaults.

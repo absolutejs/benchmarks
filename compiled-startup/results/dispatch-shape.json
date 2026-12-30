@@ -1,0 +1,5128 @@
+{
+  "artifacts": {
+    "jit": "3c26129d92150174a62ab9d4b46d3301beb27de9b39966201be7eb32f4fd3dc1",
+    "aot": "d379b4c1342d53f912e7e47bd76d681fe71ae9b72054e5b538c36c6fcc767c6c"
+  },
+  "rows": [
+    {
+      "key": [
+        0,
+        "full",
+        "jit",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 3.6506833333333333,
+        "wall_us": 3.2074395499999997,
+        "n": 60000,
+        "shape": {
+          "mode": "full",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        0,
+        "full",
+        "jit",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 3.6881666666666666,
+        "wall_us": 3.256002566666668,
+        "n": 60000,
+        "shape": {
+          "mode": "full",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        0,
+        "full",
+        "aot",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 4.35965,
+        "wall_us": 4.1954974,
+        "n": 60000,
+        "shape": {
+          "mode": "full",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        0,
+        "full",
+        "aot",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 2.9487666666666668,
+        "wall_us": 2.837944733333333,
+        "n": 60000,
+        "shape": {
+          "mode": "full",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        0,
+        "empty",
+        "jit",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 2.25165,
+        "wall_us": 1.8518856833333333,
+        "n": 60000,
+        "shape": {
+          "mode": "empty",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        0,
+        "empty",
+        "jit",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 2.061733333333333,
+        "wall_us": 1.6600354999999998,
+        "n": 60000,
+        "shape": {
+          "mode": "empty",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        0,
+        "empty",
+        "aot",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 3.0382833333333332,
+        "wall_us": 2.9242185666666662,
+        "n": 60000,
+        "shape": {
+          "mode": "empty",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        0,
+        "empty",
+        "aot",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 1.9483166666666667,
+        "wall_us": 1.8730325166666664,
+        "n": 60000,
+        "shape": {
+          "mode": "empty",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        0,
+        "request",
+        "jit",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 2.3456166666666665,
+        "wall_us": 2.035796366666666,
+        "n": 60000,
+        "shape": {
+          "mode": "request",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        0,
+        "request",
+        "jit",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 2.35885,
+        "wall_us": 2.0375728666666664,
+        "n": 60000,
+        "shape": {
+          "mode": "request",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        0,
+        "request",
+        "aot",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 3.5265333333333335,
+        "wall_us": 3.393849933333333,
+        "n": 60000,
+        "shape": {
+          "mode": "request",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        0,
+        "request",
+        "aot",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 2.5269666666666666,
+        "wall_us": 2.4318582333333336,
+        "n": 60000,
+        "shape": {
+          "mode": "request",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        0,
+        "route",
+        "jit",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 2.83205,
+        "wall_us": 2.3916551499999996,
+        "n": 60000,
+        "shape": {
+          "mode": "route",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        0,
+        "route",
+        "jit",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 2.688816666666667,
+        "wall_us": 2.2251248166666673,
+        "n": 60000,
+        "shape": {
+          "mode": "route",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        0,
+        "route",
+        "aot",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 3.77205,
+        "wall_us": 3.6437985999999993,
+        "n": 60000,
+        "shape": {
+          "mode": "route",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        0,
+        "route",
+        "aot",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 2.7041333333333335,
+        "wall_us": 2.602540533333333,
+        "n": 60000,
+        "shape": {
+          "mode": "route",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        1,
+        "request",
+        "aot",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 3.5862833333333333,
+        "wall_us": 3.451535283333334,
+        "n": 60000,
+        "shape": {
+          "mode": "request",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        1,
+        "request",
+        "aot",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 2.3444666666666665,
+        "wall_us": 2.256279133333334,
+        "n": 60000,
+        "shape": {
+          "mode": "request",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        1,
+        "request",
+        "jit",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 2.76615,
+        "wall_us": 2.4295964833333334,
+        "n": 60000,
+        "shape": {
+          "mode": "request",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        1,
+        "request",
+        "jit",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 3.096783333333333,
+        "wall_us": 2.7114065500000013,
+        "n": 60000,
+        "shape": {
+          "mode": "request",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        1,
+        "route",
+        "aot",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 5.6506,
+        "wall_us": 5.503947816666667,
+        "n": 60000,
+        "shape": {
+          "mode": "route",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        1,
+        "route",
+        "aot",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 2.7592833333333333,
+        "wall_us": 2.6630416333333327,
+        "n": 60000,
+        "shape": {
+          "mode": "route",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        1,
+        "route",
+        "jit",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 3.2101166666666665,
+        "wall_us": 2.744783183333333,
+        "n": 60000,
+        "shape": {
+          "mode": "route",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        1,
+        "route",
+        "jit",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 2.9780166666666665,
+        "wall_us": 2.500686183333333,
+        "n": 60000,
+        "shape": {
+          "mode": "route",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        1,
+        "full",
+        "aot",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 5.549783333333333,
+        "wall_us": 5.353244633333333,
+        "n": 60000,
+        "shape": {
+          "mode": "full",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        1,
+        "full",
+        "aot",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 3.376933333333333,
+        "wall_us": 3.2557649500000005,
+        "n": 60000,
+        "shape": {
+          "mode": "full",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        1,
+        "full",
+        "jit",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 3.5025166666666667,
+        "wall_us": 3.0574402166666665,
+        "n": 60000,
+        "shape": {
+          "mode": "full",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        1,
+        "full",
+        "jit",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 3.5958,
+        "wall_us": 3.1942969833333335,
+        "n": 60000,
+        "shape": {
+          "mode": "full",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        1,
+        "empty",
+        "aot",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 3.7209,
+        "wall_us": 3.5872277833333337,
+        "n": 60000,
+        "shape": {
+          "mode": "empty",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        1,
+        "empty",
+        "aot",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 2.3067166666666665,
+        "wall_us": 2.2241596166666664,
+        "n": 60000,
+        "shape": {
+          "mode": "empty",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        1,
+        "empty",
+        "jit",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 2.7453833333333333,
+        "wall_us": 2.287932166666667,
+        "n": 60000,
+        "shape": {
+          "mode": "empty",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        1,
+        "empty",
+        "jit",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 2.38165,
+        "wall_us": 1.9288164666666658,
+        "n": 60000,
+        "shape": {
+          "mode": "empty",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        2,
+        "empty",
+        "jit",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 3.0285,
+        "wall_us": 2.5786120666666665,
+        "n": 60000,
+        "shape": {
+          "mode": "empty",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        2,
+        "empty",
+        "jit",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 2.69215,
+        "wall_us": 2.14554485,
+        "n": 60000,
+        "shape": {
+          "mode": "empty",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        2,
+        "empty",
+        "aot",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 2.48885,
+        "wall_us": 2.3996207500000004,
+        "n": 60000,
+        "shape": {
+          "mode": "empty",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        2,
+        "empty",
+        "aot",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 3.7436,
+        "wall_us": 3.60886595,
+        "n": 60000,
+        "shape": {
+          "mode": "empty",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        2,
+        "request",
+        "jit",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 2.9017666666666666,
+        "wall_us": 2.5611831000000005,
+        "n": 60000,
+        "shape": {
+          "mode": "request",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        2,
+        "request",
+        "jit",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 2.7430166666666667,
+        "wall_us": 2.395215083333333,
+        "n": 60000,
+        "shape": {
+          "mode": "request",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        2,
+        "request",
+        "aot",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 3.0207166666666665,
+        "wall_us": 2.914739850000001,
+        "n": 60000,
+        "shape": {
+          "mode": "request",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        2,
+        "request",
+        "aot",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 4.252133333333333,
+        "wall_us": 4.10077595,
+        "n": 60000,
+        "shape": {
+          "mode": "request",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        2,
+        "route",
+        "jit",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 3.179483333333333,
+        "wall_us": 2.693374583333332,
+        "n": 60000,
+        "shape": {
+          "mode": "route",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        2,
+        "route",
+        "jit",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 3.659283333333333,
+        "wall_us": 3.1189473666666667,
+        "n": 60000,
+        "shape": {
+          "mode": "route",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        2,
+        "route",
+        "aot",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 4.21265,
+        "wall_us": 4.061593950000001,
+        "n": 60000,
+        "shape": {
+          "mode": "route",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        2,
+        "route",
+        "aot",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 4.888583333333333,
+        "wall_us": 4.700107933333333,
+        "n": 60000,
+        "shape": {
+          "mode": "route",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        2,
+        "full",
+        "jit",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 3.5487,
+        "wall_us": 3.166539766666667,
+        "n": 60000,
+        "shape": {
+          "mode": "full",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        2,
+        "full",
+        "jit",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 3.2746166666666667,
+        "wall_us": 2.9050188166666677,
+        "n": 60000,
+        "shape": {
+          "mode": "full",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        2,
+        "full",
+        "aot",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 3.6270166666666666,
+        "wall_us": 3.481095316666666,
+        "n": 60000,
+        "shape": {
+          "mode": "full",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        2,
+        "full",
+        "aot",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 4.40075,
+        "wall_us": 4.223893349999999,
+        "n": 60000,
+        "shape": {
+          "mode": "full",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        3,
+        "route",
+        "aot",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 2.6510333333333334,
+        "wall_us": 2.544493566666666,
+        "n": 60000,
+        "shape": {
+          "mode": "route",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        3,
+        "route",
+        "aot",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 3.7443166666666667,
+        "wall_us": 3.5936898666666672,
+        "n": 60000,
+        "shape": {
+          "mode": "route",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        3,
+        "route",
+        "jit",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 2.8974166666666665,
+        "wall_us": 2.4440113000000006,
+        "n": 60000,
+        "shape": {
+          "mode": "route",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        3,
+        "route",
+        "jit",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 3.1267,
+        "wall_us": 2.6258686666666677,
+        "n": 60000,
+        "shape": {
+          "mode": "route",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        3,
+        "full",
+        "aot",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 3.4244666666666665,
+        "wall_us": 3.2869788666666673,
+        "n": 60000,
+        "shape": {
+          "mode": "full",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        3,
+        "full",
+        "aot",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 5.382666666666666,
+        "wall_us": 5.167846066666668,
+        "n": 60000,
+        "shape": {
+          "mode": "full",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        3,
+        "full",
+        "jit",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 3.3097833333333333,
+        "wall_us": 2.9210253166666673,
+        "n": 60000,
+        "shape": {
+          "mode": "full",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        3,
+        "full",
+        "jit",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 3.7249833333333333,
+        "wall_us": 3.29959165,
+        "n": 60000,
+        "shape": {
+          "mode": "full",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        3,
+        "empty",
+        "aot",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 2.40395,
+        "wall_us": 2.3154627000000003,
+        "n": 60000,
+        "shape": {
+          "mode": "empty",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        3,
+        "empty",
+        "aot",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 4.247083333333333,
+        "wall_us": 4.0911036166666666,
+        "n": 60000,
+        "shape": {
+          "mode": "empty",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        3,
+        "empty",
+        "jit",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 2.6982,
+        "wall_us": 2.2244688500000005,
+        "n": 60000,
+        "shape": {
+          "mode": "empty",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        3,
+        "empty",
+        "jit",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 2.740483333333333,
+        "wall_us": 2.2076541166666668,
+        "n": 60000,
+        "shape": {
+          "mode": "empty",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        3,
+        "request",
+        "aot",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 2.8981833333333333,
+        "wall_us": 2.791681833333333,
+        "n": 60000,
+        "shape": {
+          "mode": "request",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        3,
+        "request",
+        "aot",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 4.03765,
+        "wall_us": 3.8891262666666657,
+        "n": 60000,
+        "shape": {
+          "mode": "request",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        3,
+        "request",
+        "jit",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 2.9002333333333334,
+        "wall_us": 2.5737036666666673,
+        "n": 60000,
+        "shape": {
+          "mode": "request",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        3,
+        "request",
+        "jit",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 2.796,
+        "wall_us": 2.4689237833333344,
+        "n": 60000,
+        "shape": {
+          "mode": "request",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        4,
+        "request",
+        "jit",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 2.8876833333333334,
+        "wall_us": 2.573964133333334,
+        "n": 60000,
+        "shape": {
+          "mode": "request",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        4,
+        "request",
+        "jit",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 2.8001,
+        "wall_us": 2.409027149999999,
+        "n": 60000,
+        "shape": {
+          "mode": "request",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        4,
+        "request",
+        "aot",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 4.351416666666666,
+        "wall_us": 4.195169416666666,
+        "n": 60000,
+        "shape": {
+          "mode": "request",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        4,
+        "request",
+        "aot",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 3.036216666666667,
+        "wall_us": 2.9249856999999997,
+        "n": 60000,
+        "shape": {
+          "mode": "request",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        4,
+        "route",
+        "jit",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 3.4387333333333334,
+        "wall_us": 2.9601851666666654,
+        "n": 60000,
+        "shape": {
+          "mode": "route",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        4,
+        "route",
+        "jit",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 3.276283333333333,
+        "wall_us": 2.6859974,
+        "n": 60000,
+        "shape": {
+          "mode": "route",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        4,
+        "route",
+        "aot",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 4.77525,
+        "wall_us": 4.604889799999999,
+        "n": 60000,
+        "shape": {
+          "mode": "route",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        4,
+        "route",
+        "aot",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 3.70625,
+        "wall_us": 3.6138267166666664,
+        "n": 60000,
+        "shape": {
+          "mode": "route",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        4,
+        "full",
+        "jit",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 3.7696833333333335,
+        "wall_us": 3.349298516666666,
+        "n": 60000,
+        "shape": {
+          "mode": "full",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        4,
+        "full",
+        "jit",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 4.0185,
+        "wall_us": 3.597939983333333,
+        "n": 60000,
+        "shape": {
+          "mode": "full",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        4,
+        "full",
+        "aot",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 7.321516666666667,
+        "wall_us": 7.0608501499999985,
+        "n": 60000,
+        "shape": {
+          "mode": "full",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        4,
+        "full",
+        "aot",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 4.32115,
+        "wall_us": 4.167042733333333,
+        "n": 60000,
+        "shape": {
+          "mode": "full",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        4,
+        "empty",
+        "jit",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 2.820666666666667,
+        "wall_us": 2.356239016666666,
+        "n": 60000,
+        "shape": {
+          "mode": "empty",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        4,
+        "empty",
+        "jit",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 3.1984166666666667,
+        "wall_us": 2.757214199999999,
+        "n": 60000,
+        "shape": {
+          "mode": "empty",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        4,
+        "empty",
+        "aot",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 4.9987,
+        "wall_us": 4.820385299999999,
+        "n": 60000,
+        "shape": {
+          "mode": "empty",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        4,
+        "empty",
+        "aot",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 3.3821,
+        "wall_us": 3.261845283333334,
+        "n": 60000,
+        "shape": {
+          "mode": "empty",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        5,
+        "full",
+        "aot",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 5.3101666666666665,
+        "wall_us": 5.120815883333334,
+        "n": 60000,
+        "shape": {
+          "mode": "full",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        5,
+        "full",
+        "aot",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 3.6608833333333335,
+        "wall_us": 3.5306682000000005,
+        "n": 60000,
+        "shape": {
+          "mode": "full",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        5,
+        "full",
+        "jit",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 3.52025,
+        "wall_us": 3.1012739500000013,
+        "n": 60000,
+        "shape": {
+          "mode": "full",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        5,
+        "full",
+        "jit",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 2.9203666666666668,
+        "wall_us": 2.573423599999999,
+        "n": 60000,
+        "shape": {
+          "mode": "full",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        5,
+        "empty",
+        "aot",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 2.9679333333333333,
+        "wall_us": 2.8621214499999996,
+        "n": 60000,
+        "shape": {
+          "mode": "empty",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        5,
+        "empty",
+        "aot",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 2.01525,
+        "wall_us": 1.942328766666667,
+        "n": 60000,
+        "shape": {
+          "mode": "empty",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        5,
+        "empty",
+        "jit",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 2.25675,
+        "wall_us": 1.8204589999999996,
+        "n": 60000,
+        "shape": {
+          "mode": "empty",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        5,
+        "empty",
+        "jit",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 2.065916666666667,
+        "wall_us": 1.6922408333333332,
+        "n": 60000,
+        "shape": {
+          "mode": "empty",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        5,
+        "request",
+        "aot",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 3.36505,
+        "wall_us": 3.245009316666666,
+        "n": 60000,
+        "shape": {
+          "mode": "request",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        5,
+        "request",
+        "aot",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 2.37935,
+        "wall_us": 2.2950324499999994,
+        "n": 60000,
+        "shape": {
+          "mode": "request",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        5,
+        "request",
+        "jit",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 2.3974166666666665,
+        "wall_us": 2.0867903833333337,
+        "n": 60000,
+        "shape": {
+          "mode": "request",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        5,
+        "request",
+        "jit",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 2.4622,
+        "wall_us": 2.1457336166666665,
+        "n": 60000,
+        "shape": {
+          "mode": "request",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        5,
+        "route",
+        "aot",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 3.763316666666667,
+        "wall_us": 3.6269281833333338,
+        "n": 60000,
+        "shape": {
+          "mode": "route",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        5,
+        "route",
+        "aot",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 2.6919833333333334,
+        "wall_us": 2.5940534999999993,
+        "n": 60000,
+        "shape": {
+          "mode": "route",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        5,
+        "route",
+        "jit",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 2.7987333333333333,
+        "wall_us": 2.360983566666666,
+        "n": 60000,
+        "shape": {
+          "mode": "route",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        5,
+        "route",
+        "jit",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 2.7754833333333333,
+        "wall_us": 2.3486950999999996,
+        "n": 60000,
+        "shape": {
+          "mode": "route",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        6,
+        "route",
+        "jit",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 2.9127833333333335,
+        "wall_us": 2.4269596000000004,
+        "n": 60000,
+        "shape": {
+          "mode": "route",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        6,
+        "route",
+        "jit",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 3.237816666666667,
+        "wall_us": 2.7680149333333333,
+        "n": 60000,
+        "shape": {
+          "mode": "route",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        6,
+        "route",
+        "aot",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 3.45045,
+        "wall_us": 3.324645083333333,
+        "n": 60000,
+        "shape": {
+          "mode": "route",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        6,
+        "route",
+        "aot",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 4.712983333333334,
+        "wall_us": 4.5416663,
+        "n": 60000,
+        "shape": {
+          "mode": "route",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        6,
+        "full",
+        "jit",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 2.8120666666666665,
+        "wall_us": 2.4725785833333322,
+        "n": 60000,
+        "shape": {
+          "mode": "full",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        6,
+        "full",
+        "jit",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 2.7890333333333333,
+        "wall_us": 2.455558933333334,
+        "n": 60000,
+        "shape": {
+          "mode": "full",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        6,
+        "full",
+        "aot",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 3.0507166666666667,
+        "wall_us": 2.939498583333333,
+        "n": 60000,
+        "shape": {
+          "mode": "full",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        6,
+        "full",
+        "aot",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 3.9681333333333333,
+        "wall_us": 3.823814333333334,
+        "n": 60000,
+        "shape": {
+          "mode": "full",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        6,
+        "empty",
+        "jit",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 2.076783333333333,
+        "wall_us": 1.6943991999999999,
+        "n": 60000,
+        "shape": {
+          "mode": "empty",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        6,
+        "empty",
+        "jit",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 2.06115,
+        "wall_us": 1.7485806833333328,
+        "n": 60000,
+        "shape": {
+          "mode": "empty",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        6,
+        "empty",
+        "aot",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 1.9548,
+        "wall_us": 1.8807812666666668,
+        "n": 60000,
+        "shape": {
+          "mode": "empty",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        6,
+        "empty",
+        "aot",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 2.9924666666666666,
+        "wall_us": 2.8829927999999994,
+        "n": 60000,
+        "shape": {
+          "mode": "empty",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        6,
+        "request",
+        "jit",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 2.4177,
+        "wall_us": 2.111970450000001,
+        "n": 60000,
+        "shape": {
+          "mode": "request",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        6,
+        "request",
+        "jit",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 2.505,
+        "wall_us": 2.182375833333333,
+        "n": 60000,
+        "shape": {
+          "mode": "request",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        6,
+        "request",
+        "aot",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 2.4072666666666667,
+        "wall_us": 2.3184462,
+        "n": 60000,
+        "shape": {
+          "mode": "request",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        6,
+        "request",
+        "aot",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 3.327166666666667,
+        "wall_us": 3.204463949999999,
+        "n": 60000,
+        "shape": {
+          "mode": "request",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        7,
+        "empty",
+        "aot",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 1.97975,
+        "wall_us": 1.9064046499999998,
+        "n": 60000,
+        "shape": {
+          "mode": "empty",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        7,
+        "empty",
+        "aot",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 2.9743,
+        "wall_us": 2.864678683333333,
+        "n": 60000,
+        "shape": {
+          "mode": "empty",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        7,
+        "empty",
+        "jit",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 2.13415,
+        "wall_us": 1.7418538333333324,
+        "n": 60000,
+        "shape": {
+          "mode": "empty",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        7,
+        "empty",
+        "jit",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 2.345666666666667,
+        "wall_us": 1.91632595,
+        "n": 60000,
+        "shape": {
+          "mode": "empty",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        7,
+        "request",
+        "aot",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 2.5511833333333334,
+        "wall_us": 2.457007,
+        "n": 60000,
+        "shape": {
+          "mode": "request",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        7,
+        "request",
+        "aot",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 3.4782333333333333,
+        "wall_us": 3.3497568333333323,
+        "n": 60000,
+        "shape": {
+          "mode": "request",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        7,
+        "request",
+        "jit",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 2.3662,
+        "wall_us": 2.0474144333333326,
+        "n": 60000,
+        "shape": {
+          "mode": "request",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        7,
+        "request",
+        "jit",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 2.3987333333333334,
+        "wall_us": 2.0833944000000004,
+        "n": 60000,
+        "shape": {
+          "mode": "request",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        7,
+        "route",
+        "aot",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 2.6628,
+        "wall_us": 2.5644466000000006,
+        "n": 60000,
+        "shape": {
+          "mode": "route",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        7,
+        "route",
+        "aot",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 3.5788166666666665,
+        "wall_us": 3.4466924499999996,
+        "n": 60000,
+        "shape": {
+          "mode": "route",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        7,
+        "route",
+        "jit",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 2.5917,
+        "wall_us": 2.1764188666666664,
+        "n": 60000,
+        "shape": {
+          "mode": "route",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        7,
+        "route",
+        "jit",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 2.5675,
+        "wall_us": 2.1514608500000008,
+        "n": 60000,
+        "shape": {
+          "mode": "route",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        7,
+        "full",
+        "aot",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 3.2098333333333335,
+        "wall_us": 3.0952825666666666,
+        "n": 60000,
+        "shape": {
+          "mode": "full",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        7,
+        "full",
+        "aot",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 4.026083333333333,
+        "wall_us": 3.882287316666666,
+        "n": 60000,
+        "shape": {
+          "mode": "full",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        7,
+        "full",
+        "jit",
+        "embedded"
+      ],
+      "result": {
+        "cpu_us": 2.8444333333333334,
+        "wall_us": 2.495072016666666,
+        "n": 60000,
+        "shape": {
+          "mode": "full",
+          "embedded": true,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    },
+    {
+      "key": [
+        7,
+        "full",
+        "jit",
+        "dynamic"
+      ],
+      "result": {
+        "cpu_us": 2.883566666666667,
+        "wall_us": 2.542206083333333,
+        "n": 60000,
+        "shape": {
+          "mode": "full",
+          "embedded": false,
+          "slots": {
+            "request": [
+              "Function",
+              "Function"
+            ],
+            "bf": [
+              "Function"
+            ],
+            "af": [
+              "Function"
+            ],
+            "mr": [
+              "Function",
+              "Function",
+              "Function"
+            ]
+          },
+          "routes": 1,
+          "digest": "ea9c9f418379a4e633d5f4423cdf75a8892d45070d34e8cb8a3261d70b4ed593"
+        },
+        "plugin": true,
+        "omissions": 0,
+        "probeWrapped": false,
+        "probeDirect": "app"
+      }
+    }
+  ]
+}

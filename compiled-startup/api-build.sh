@@ -5,9 +5,17 @@ archive=$(realpath "$1")
 hash=d6ab84f37aaed0d5d99ca4d23520bd04524c11e2893a0b9aaf4363bb5458196f
 if [[ ${2:-} == hooks ]]; then hash=e334b209b0bb0d5d7cab9e07f4bfb15faa153570744aef3cb2c33ec108c9c43e; fi
 if [[ ${2:-} == protocol ]]; then hash=6be4c115ec46ed3d66082f62050a65ab81ff33e4b67272a1fbade44d1e680b25; fi
+elysia=2.0.0-rc.1
+if [[ ${2:-} == dispatch ]]; then
+    hash=43a3fac3bc3a48d34ac506477800ddf62e1c753109048553a78fe90b65f0480a
+    elysia=2.0.0-rc.13
+fi
 echo "$hash  $archive" | sha256sum -c
 export TELEMETRY_OFF=1 ABSOLUTE_BUILD_WORKERS=2
-(cd crm && bun add --ignore-scripts "$archive" elysia@2.0.0-rc.1)
+(cd crm && bun add --ignore-scripts "$archive" "elysia@$elysia")
+if [[ ${2:-} == dispatch ]]; then
+    (cd crm && bun -e 'if (require("./node_modules/elysia/package.json").version !== "2.0.0-rc.13") throw Error("unexpected Elysia")')
+fi
 mv crm template
 for mode in jit aot; do
     mkdir "crm-$mode"

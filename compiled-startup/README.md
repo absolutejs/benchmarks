@@ -537,3 +537,44 @@ two medians, paired median percentage change and sign interval endpoints.
 `wall`, `cpu` and `p95` are microseconds per request and `peak` is the
 process RSS high-water mark in MiB. The four omission cases use disposable
 direct-call diagnostics. Never disable the corresponding hooks for deployment.
+
+### Elysia rc.13 matched dispatch
+
+The `dispatch` preset pins AbsoluteJS `c71b1f74` and Elysia
+`2.0.0-rc.13`. The earlier presets keep their original pins so the
+old measurements remain reproducible. Use patched Linux x64 Bun
+1.5.0+absolute.1 on PATH, the examples checkout and a verified local
+package receipt as above. Keep the generated sources and executables local.
+
+```bash
+set -euo pipefail
+bench=$PWD
+work=$(mktemp -d)
+cd "$work"
+export TELEMETRY_OFF=1 ABSOLUTE_BUILD_WORKERS=2
+limits=(--user --scope -p MemoryHigh=3G -p MemoryMax=4G -p MemorySwapMax=1G)
+git -C "$examples" archive be13ab9574ec20b685b433862b3e23967d026728 crm | tar x
+systemd-run "${limits[@]}" taskset -c 0,2,4,6 bash "$bench/api-build.sh" "$receipts"/c71b1f74*/*.tgz dispatch
+systemd-run "${limits[@]}" taskset -c 0,2,4,6 bash "$bench/api-controls.sh"
+systemd-run "${limits[@]}" taskset -c 0,2,4,6 bash "$bench/dispatch-shape.sh"
+systemd-run "${limits[@]}" taskset -c 0,2,4,6 python3 -B "$bench/shape_pairs.py" . >measured.json
+cd "$bench"
+python3 -B -c 'import json,sys,shape_pairs as p; print(*p.summary(json.load(sys.stdin)),sep="\n")' <"$work/measured.json"
+python3 -B shape_pairs.py
+python3 -B -m unittest
+```
+
+The final two commands read committed data. A dynamic or embedded row
+compares JIT with AOT. A jit or aot row compares dynamic with embedded
+in that mode. The five numeric columns are the two median times in
+microseconds per call, the median paired percentage change, and its
+lower and upper sign interval endpoints.
+
+The diagnostic edits a disposable prebundle after route inference. It
+captures the generated JavaScript and binding list for the contacts
+route, then includes that same function in both binaries. Each process
+selects either the normal Elysia factory or the embedded function. It
+checks exact generated source equality at binding time. The dynamic
+factory is still constructed during warm-up in both cases. The results
+therefore concern warmed execution, excluding factory creation cost.
+Empty callbacks are test controls only. Never deploy these binaries.

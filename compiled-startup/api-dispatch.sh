@@ -72,6 +72,7 @@ const measuredBatch = await probeBatch(60000);
 console.log("DISPATCH "+JSON.stringify({...measuredBatch, plugin, omissions, probeWrapped, probeDirect}));
 process.exit(0);
 JS
+if [[ ${1:-} == --source-only ]]; then exit 0; fi
 if [[ ${1:-} == --pilot ]]; then
     sed -i 's/await probeBatch(100000);/await probeBatch(3000);/;s/await probeBatch(60000);/await probeBatch(12000);/' dispatch.js
 fi
