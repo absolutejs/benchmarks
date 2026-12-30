@@ -79,6 +79,7 @@ def measure(workload, mode, command, cwd, parse_phases=phases):
             time.sleep(.2)
             status = Path(f"/proc/{proc.pid}/status").read_text()
             rss = int(re.search(r"VmRSS:\s+(\d+)", status)[1])
+            peak = int(re.search(r"VmHWM:\s+(\d+)", status)[1])
         finally:
             proc.terminate()
             try:
@@ -89,7 +90,7 @@ def measure(workload, mode, command, cwd, parse_phases=phases):
         log.seek(0)
         detail = parse_phases(log.read().decode(errors="replace"), mode)
     return dict(mode=mode, tcp_ms=(ready-start)/1e6, first_ms=(end-start)/1e6,
-                rss_kib=rss, phases_ms=detail)
+                rss_kib=rss, peak_rss_kib=peak, phases_ms=detail)
 
 
 def main():

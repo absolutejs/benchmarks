@@ -65,3 +65,28 @@ python3 -B report.py "$work/mixed.json" "$work/crm.json"
 ```
 
 The signed package digests identify the inputs before instrumentation. Neither signature covers the edited measurement copies. For browser validation use an unmodified package and the matching framework checkout with `scripts/testMixedAot.sh`.
+
+## Matched AOT and JIT compiler comparisons
+
+Use Linux x64 with GNU time, the local patched Bun 1.5 candidate on PATH and a **disposable**, self-linked framework checkout at 5725b6f8 containing the earlier 393efd1d commit. The build scripts write the checkout's `dist` and verify the local framework package digests. They use the 393efd1d mixed fixture for every revision and require identical application source hashes. They reuse the same fixture path and dependencies, recreating the site for each compiler. The two extra opaque fixtures in later browser tests stay out of these timings.
+
+```bash
+# Start in compiled-startup.
+bench=$PWD
+receipts="$HOME/abs/absolutejs/.git/local-receipts"
+work=$(mktemp -d)
+git clone --no-checkout "$HOME/abs/absolutejs" "$work/framework"
+cd "$work/framework"
+git switch --detach 5725b6f8571eedd91f4adad4bbd65be7d1ad2a65
+~/.bvm/versions/1.4.4/bun install --frozen-lockfile --ignore-scripts
+ln -sfn ../.. node_modules/@absolutejs/absolute
+export ABSOLUTE_BUILD_WORKERS=2 TELEMETRY_OFF=1
+taskset -c 0,2 bash "$bench/aot-build.sh" "$work/artifacts" "$receipts"
+taskset -c 0,2 python3 -B "$bench/aot_compare.py" "$work/artifacts" >"$work/paired.json"
+taskset -c 0,2 python3 -B "$bench/aot_compare.py" "$work/artifacts" >"$work/repeat.json"
+taskset -c 0,2 bash "$bench/jit-build.sh" "$work/artifacts" "$receipts/7ec75915c5a45b06cc54c9522f590040e4bd5ca6/"*.tgz
+taskset -c 0,2 python3 -B "$bench/jit_compare.py" "$work/artifacts" >"$work/jit.json"
+taskset -c 0,2 bash "$bench/jit-costs.sh" "$work/artifacts" "$receipts"
+```
+
+Use only trusted archives from the signed framework builds. The AOT scripts run shared programs directly to isolate startup from launcher verification. Both runs use the same compiled binaries. Each invocation checks a full dynamic response in a fresh temporary home with a fresh extraction directory. JIT also measures reuse of that directory. The build cost columns cover the full CLI invocation and GNU time's maximum resident set. The process memory samples use Linux VmRSS and VmHWM 200 ms after the first response. No URLs, source paths, keys, executables or dependency contents are recorded in the JSON. The fixture input digest is comparable within a build directory because the generated tsconfig contains the checkout path.

@@ -39,6 +39,89 @@ ABS_PHASE done 118"""
         self.assertEqual(phases(marks, "verify1"), dict(runtime=15, program=4, probe=7))
 
 
+class TestMatchedCompilers(unittest.TestCase):
+    def test_balanced_launch_order(self):
+        import collections
+        from aot_compare import orders, VERSIONS, MODES
+
+        rounds = list(orders())
+        self.assertEqual(len(rounds), 12)
+        for position in zip(*rounds):
+            counts = collections.Counter(position)
+            self.assertEqual(len(counts), len(VERSIONS) * len(MODES))
+            self.assertEqual(set(counts.values()), {2})
+
+    def test_data(self):
+        import json
+        from pathlib import Path
+        from aot_compare import orders
+
+        root = Path(__file__).parent / "results"
+        data = json.loads((root / "mixed-aot-paired.json").read_text())
+        rows = data["samples"]
+        self.assertEqual([(r["iteration"], r["version"], r["mode"]) for r in rows],
+                         [(i, v, m) for i, order in enumerate(orders()) for v, m in order])
+        self.assertTrue(all(r["first_ms"] > r["tcp_ms"] > 0 for r in rows))
+        self.assertTrue(all(r["peak_rss_kib"] >= r["rss_kib"] > 0 for r in rows))
+
+    def test_repeat_uses_the_same_artifacts(self):
+        import json
+        from pathlib import Path
+        from aot_compare import orders
+
+        root = Path(__file__).parent / "results"
+        first, repeat = [json.loads((root / f"mixed-aot-{name}.json").read_text())
+                         for name in ("paired", "repeat")]
+        for key in ("sha256", "inputs", "bytes", "cpus"):
+            self.assertEqual(first[key], repeat[key])
+        self.assertEqual([(r["iteration"], r["version"], r["mode"]) for r in repeat["samples"]],
+                         [(i, v, m) for i, order in enumerate(orders()) for v, m in order])
+
+    def test_jit_pairs(self):
+        import json
+        from pathlib import Path
+
+        root = Path(__file__).parent / "results"
+        data = json.loads((root / "mixed-jit-paired.json").read_text())
+        before, after = [data["inventory"][v] for v in ("current", "packed")]
+        from jit_compare import DEBUG_FILES, DEBUG_STUB
+        self.assertEqual(before["source_sha256"], after["source_sha256"])
+        self.assertEqual(after["source_sha256"], after["dependencies_sha256"])
+        self.assertEqual(after["mismatches"], [])
+        self.assertEqual({m["path"] for m in before["mismatches"]}, DEBUG_FILES)
+        self.assertEqual({m["sha256"] for m in before["mismatches"]}, {DEBUG_STUB})
+        self.assertEqual(before["files"]["packages"], after["files"]["packages"])
+        self.assertGreater(before["files"]["packages"], 0)
+        self.assertEqual(len(data["samples"]), 24)
+        for i in range(6):
+            versions = ["current", "packed"]
+            if i % 2:
+                versions.reverse()
+            batch = [r for r in data["samples"] if r["iteration"] == i]
+            self.assertEqual([(r["version"], r["cache"]) for r in batch],
+                             [(v, cache) for v in versions for cache in ("fresh", "restart")])
+
+    def test_dependency_verification(self):
+        from jit_compare import inventory
+        from pathlib import Path
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            for prefix in ("build", "runtime"):
+                path = root/prefix/"node_modules"
+                path.mkdir(parents=True)
+                (path/"opaque").write_bytes(b"\x00\xff")
+            inventory(root/"runtime", root/"build")
+            file = root/"runtime/node_modules/opaque"
+            file.write_bytes(b"\x00\x01")
+            with self.assertRaises(ValueError):
+                inventory(root/"runtime", root/"build")
+            file.unlink()
+            with self.assertRaises(ValueError):
+                inventory(root/"runtime", root/"build")
+
+
 class TestRecordedData(unittest.TestCase):
     def test_same_program_in_both_launchers(self):
         import json

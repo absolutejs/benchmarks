@@ -88,3 +88,36 @@ The phase timers measure separate awaits inside server startup. RSS is a process
 Separate checks found the Vue and Svelte package manifests on disk in both JIT applications and verified HTTP 404 for each manifest on the candidate. The uninstrumented signed framework package passed the mixed browser suite on JIT and both AOT formats, including native addon, WASM, streaming, hydration and exact HTML and JSON checks. See the [reproduction steps](README.md#jit-static-route-registration-and-compression-discovery).
 
 The separate route probe also logged an Angular server-side relative fetch error on both versions of the original CRM fixture despite HTTP 200. The timed contacts endpoint does not render Angular. A [separate example change](https://github.com/absolutejs/examples/commit/742b64680ff865c087745f46ef9bb953cd55a985) passed standalone JIT SSR, Chromium polling and lead submission without this error. It was excluded from the timed comparison.
+
+## Matched AOT comparison
+
+The earlier 15 ms standalone and 23 ms shared increases did not repeat consistently. The same mixed application built with the same assets produced a standalone median of about 184 ms on both the original and current revisions. The shared median was lower on the current revision. Keep the Bun worker workaround.
+
+[First pass](results/mixed-aot-paired.json) and [repeat](results/mixed-aot-repeat.json) used one set of executables, two CPUs and the same local Linux runtime. Each pass ran 12 complete rounds in balanced order with fresh extraction directories. All 144 first responses contained the four expected server-rendered counters. The columns below give first-response medians in milliseconds. Shared uses the runtime directly and excludes launcher verification.
+
+| Framework | Standalone pass 1 | Pass 2 | Both | Shared pass 1 | Pass 2 | Both |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [Original](https://github.com/absolutejs/absolutejs/commit/393efd1d1d281cab775a6faa883d5027cba0b884) | 198.5 | 175.6 | 184.4 | 196.5 | 183.5 | 191.0 |
+| [Separate asset paths](https://github.com/absolutejs/absolutejs/commit/a76df54d27a64f06efdc1badfd66a6ca8d815a77) | 198.4 | 172.2 | 179.2 | 196.3 | 165.0 | 181.7 |
+| [Static route filtering](https://github.com/absolutejs/absolutejs/commit/5725b6f8571eedd91f4adad4bbd65be7d1ad2a65) | 206.3 | 165.1 | 184.3 | 178.5 | 165.5 | 168.8 |
+
+Within rounds, current beat original in 17/24 standalone and 18/24 direct shared launches. Median paired changes were −5.8 and −8.8 ms. The direction of the standalone median difference flipped between passes. These results describe this host and fixture, with ordinary OS caching and no independent rebuilds between passes. They do not establish a general speedup. Median sampled resident memory was 110.4 → 113.3 MiB standalone and 110.5 → 109.3 MiB shared.
+
+All 15 application input hashes matched. Original and separate-path output trees matched except for the generated island signing key. The static filtering version also changed the server bundle. In both later builds the executable was 253,237,616 bytes versus 264,509,808 originally, and the shared program was 94,262,597 versus 105,535,270. That saves about 10.75 MiB in either format. No runtime binary was uploaded. See the [matched build and launch commands](README.md#matched-aot-and-jit-compiler-comparisons).
+
+## JIT dependency packing
+
+On the same mixed site, [packing small private dependencies](https://github.com/absolutejs/absolutejs/commit/7ec75915c5a45b06cc54c9522f590040e4bd5ca6) reduced the standalone JIT executable from 259,205,488 to 208,456,048 bytes. That saves 48.4 MiB (19.6%). The runtime still writes the individual dependency files. This change leaves the AOT path alone.
+
+The [paired run](results/mixed-jit-paired.json) checks the source tree and the final restart directory for each version. The input dependency trees matched. All 9,715 packed output files matched their sources by path and SHA-256. The [previous compiler](https://github.com/absolutejs/absolutejs/commit/5725b6f8571eedd91f4adad4bbd65be7d1ad2a65) wrote the same 81-byte JavaScript stub in place of seven files under `debug`, including LICENSE and package.json. The comparison accepts only that known stub at those paths on the baseline. Packing bypasses the stub plugin for these files. Raw paths outside the packed blocks still need separate review. The timing comparison includes this difference in extraction behavior.
+
+[Four separate clean builds](results/mixed-jit-builds.txt) list run number, revision label, seconds, maximum RSS in KiB and executable bytes. The baseline took 18.11 and 20.00 seconds with 775 and 814 MiB peak RSS. Packed builds took 16.87 and 19.79 seconds with 948 and 807 MiB peak RSS. Budget for potentially higher compiler memory. Two builds per version cannot establish a compile-time improvement. The single build times in the paired JSON include a different warmup sequence and are excluded here.
+
+Each cell below is the median of six launches. The two versions alternated order between rounds. A fresh launch used an empty extraction directory with ordinary filesystem caching. Each restart reused the preceding launch's directory. Memory is sampled 200 ms after the first complete response, including the process high-water mark up to that point.
+
+| Cache | First response before → packed (ms) | RSS before → packed (MiB) | Peak RSS before → packed (MiB) | Packed faster |
+| --- | ---: | ---: | ---: | ---: |
+| Fresh | 1,847.7 → 1,383.1 | 300.8 → 243.6 | 316.0 → 248.3 | 6/6 |
+| Restart | 751.0 → 771.6 | 209.9 → 210.0 | 236.3 → 233.3 | 3/6 |
+
+The median paired change was −525.9 ms fresh and +35.2 ms on restart. This supports a fresh-start benefit on this fixture. Restart performance remains inconclusive. The measurements cover the full first request, including server initialization and rendering, so the difference cannot be attributed entirely to extraction.
