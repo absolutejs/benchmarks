@@ -7,6 +7,7 @@ case $(git rev-parse HEAD) in
     0372f51fc5e7341842529b0e368dbf5d47989072) hash=f95edc7052bed5dace744fe7ab888c8ca6627eae2d623b170ead33aa02f28d07 ;;
     c17bfed5eaef49070814bb38a4a1a9d07a81aba8) hash=70e1fa409baa420fa640aed5122ce730d08458cd4c7beae26c8a6cebd2286847 ;;
     c91096a8e5c5076974b3251e3cb76b598b8454f8) hash=7a4af891cf3715dd8c5cffc6afd5f8f1158c237aaa8fe99391c3242739df21a0 ;;
+    a7ebe6d8db4d77898900827e2602c343a752d202) hash=344f2dd4e7c039eb0e99a92e7442dff4fe1bdb4710c64930933e7a76b1f33e53 ;;
     *) echo 'Unexpected AbsoluteJS revision' >&2; exit 1 ;;
 esac
 echo "$hash  $archive" | sha256sum -c
@@ -60,6 +61,9 @@ after = after.replace('await stopProcess(proc);', '''await stopProcess(proc);
                         console.error("worker CLI removed");''', 1)
 path.write_text(before+loop+after)
 PYTHON
+fi
+if [[ -n ${NATIVE_AUDIT_DIR:-} ]]; then
+    python3 -B "$(dirname "$0")/native_instrument.py" "$fixture"
 fi
 export ABSOLUTE_TEST_PUBLISHED_BETA=1 ABSOLUTE_TEST_PACKAGE_SPEC="$archive"
 export ABSOLUTE_TEST_OMIT_OPTIONAL=1 ABSOLUTE_TEST_AOT=1

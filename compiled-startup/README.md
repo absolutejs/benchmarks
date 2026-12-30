@@ -883,3 +883,44 @@ internal probe exclusion and the launcher-served stylesheet are checked
 separately. The shared launch uses the CLI with the digest saved at build
 time and the exact runtime. Keep the scratch directory private because
 the server logs include synthetic exception stacks.
+
+## Linux native dependency audit
+
+The [audit report](RESULTS.md#linux-native-dependency-audit) identifies
+the exact local framework archive and runtime. Start from a clean checkout
+of that framework revision with frozen dependencies. Put the matching
+patched Bun on PATH. Use Linux x86-64 with glibc, a C compiler, Node-API
+headers (tested with Node 26.14.0), Cargo and Rust, readelf, Bubblewrap,
+user namespaces, and Python 3.11 or newer at /usr/bin/python3. The layout
+assumes /lib/x86_64-linux-gnu. Run in a private scratch directory.
+
+```bash
+set -euo pipefail
+# bench is the absolute path to compiled-startup. archive is the verified tarball.
+export NODE_INCLUDE="$HOME/.nvm/versions/node/v26.14.0/include/node"
+work=$(mktemp -d)
+bash "$bench/native-audit.sh" "$archive" "$work/native"
+```
+
+The script builds the native package fixture sequentially and preserves
+the original assertions. It adds a Node-API module, copies each local
+output before the original app is removed, then runs two matrices.
+The static variant changes only the fixture configuration. Keep the
+binaries, extraction trees and raw logs private. Only artifacts.json
+and explicit.json contain the aggregate results for review.
+
+The outer namespace keeps the test server on private loopback. Each
+server sees a new read-only filesystem with a private process namespace,
+device files, six individually mounted host libraries, a copy of the
+application and a test-specific temporary directory. The missing-GCC
+case supplies five libraries. The client, compilers and repository stay
+outside the server filesystem. The test checks the local AOT manifest
+against the runtime and both outputs before using the raw shared-program
+loader. This is a local consistency check. Use the independently pinned
+`run-aot` launcher for deployment.
+
+A nonzero exit from the driver means an assertion failed. Inspect the
+local log for that mode and case. A working /dev/null is required because
+process workers discard stdin. An early test mount denied reads on the
+device, which caused EACCES during posix_spawn. The runner binds the
+device explicitly. No shell or system Bun was needed to fix that failure.

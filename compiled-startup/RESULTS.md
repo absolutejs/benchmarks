@@ -1355,3 +1355,92 @@ AOT and verified shared AOT, per process:
 
 This tests a local tracer implementing the span interface. Exporter
 delivery, sampling and collector backpressure remain unmeasured.
+
+## Linux native dependency audit
+
+2026-12-30, WSL2 Linux x64, Elysia 2.0.0-rc.13. The pinned
+[framework](https://github.com/absolutejs/absolutejs/commit/a7ebe6d8db4d77898900827e2602c343a752d202)
+package SHA-256 is `344f2dd4e7c039eb0e99a92e7442dff4fe1bdb4710c64930933e7a76b1f33e53`.
+The local trimmable Bun 1.5.0+absolute.1 compiler and shared runtime use
+`3e2f17786366c9f8e5a77288d5d269693b71be5fec49e7da24d3e4deccc65436`.
+The signed framework receipt covers the package. The following measurements
+come from separately compiled synthetic applications.
+
+[Baseline inventory](results/native-audit.json) and
+[explicit static configuration](results/native-audit-static.json).
+[Reproduction](README.md#linux-native-dependency-audit).
+
+| Baseline | Payload bytes | Runtime tree files | Runtime tree bytes |
+| --- | ---: | ---: | ---: |
+| JIT executable | 171,850,168 | 1,381 | 37,183,133 |
+| Standalone AOT | 167,546,040 | 82 | 1,634,215 |
+| Shared AOT program | 27,102,076 | 82 | 1,634,215 |
+
+The shared program also needs the matching 159,222,320-byte runtime.
+Each format materialized a separate 15,736-byte Node-API addon in TMPDIR.
+The table counts logical file lengths inside the framework extraction
+tree. It excludes the addon, optional asset archive and filesystem
+overhead. The AOT tree was 95.6% smaller than JIT here. This measures
+extracted disk bytes for one fixture, not resident memory or startup time.
+
+### Load paths and deployment requirements
+
+* **Server and assets.** JIT extracted an 11,290,342-byte server bundle
+  and 1,298 dependency files totaling 24,258,559 bytes. AOT compiled
+  server imports into the program and extracted neither. Both standalone
+  formats ran without a checkout, installed packages, system Bun, Node,
+  shell or compiler. Relative runtime data, two prerendered pages, two
+  dynamic React pages and CSS all worked.
+* **Native code.** The launcher embeds `compile.nativeAssets` as Bun file
+  imports and assigns the runtime path to the configured variable. The
+  synthetic addon loaded by that path returned 42. The Compute tree
+  contained nine verified entries totaling 934,387 bytes. The C library
+  used an ELF $ORIGIN search path for its sibling libmultiply.so.1.
+  The two Rust libraries also needed the host libgcc_s.so.1. Without
+  that library the three Rust calls returned 500 while the other eleven
+  routes still worked. The executable and shared runtime both declared
+  the glibc loader, libc, libpthread, libdl and libm. No libstdc++ was
+  mounted. These requirements describe the tested binaries only.
+* **Workers.** Thread execution, recovery after deliberate worker exit
+  and a separate process performing C and ICU work passed. JIT uses
+  the embedded Bun executable for the process worker. Standalone AOT
+  re-enters its own executable with a bundled worker and IPC. Shared AOT
+  uses the supplied runtime. See the [worker entry](https://github.com/absolutejs/absolutejs/blob/a7ebe6d8db4d77898900827e2602c343a752d202/src/cli/serverAot.ts).
+* **Storage and verification.** The [launcher](https://github.com/absolutejs/absolutejs/blob/a7ebe6d8db4d77898900827e2602c343a752d202/src/cli/scripts/compile.ts)
+  stages the runtime privately, rewrites manifest paths and verifies
+  Compute before publishing a ready tree. Reuse verifies the Compute
+  inventory again. Removing the C sibling caused exit 1 before listening.
+  The original acceptance test also rejected a changed primary library.
+  These checks cover Compute files. They do not authenticate every
+  extracted dependency or the separate addon cache.
+* **Read-only deployments.** Each cold launch with an empty read-only
+  TMPDIR failed before listening. The same build and path worked after
+  warming the cache and remounting it read-only. Provide a private,
+  writable TMPDIR for first launch and upgrades. A read-only working
+  directory disabled client asset retention with a warning. Pointing
+  `ABSOLUTE_ASSET_ARCHIVE_DIR` at writable storage restored it. Use
+  persistent storage for retention across releases.
+
+### Runtime compilation fallback
+
+The original acceptance fixture did not declare a supported `static`
+setting. The launcher found two prerendered pages after capture.
+A separate diagnostic build showed two request hooks during Elysia
+capture and three at runtime, including the prerender lookup. Elysia
+detected a changed route shape and compiled all nine API handlers and
+both dynamic React routes at runtime. Their HTTP results still passed.
+The fallback concerns Elysia route processing inside the AOT program.
+
+Adding `static: { routes: 'all' }` to this fixture registered the hook
+during capture. Both AOT outputs served the same pages with zero drift
+warnings. The explicit case fails the audit if a warning returns.
+The implicit case records warnings so an eventual compiler fix can
+reduce the count. Investigate deterministic hook registration before
+changing defaults. Preserve fallback when application hooks really change.
+
+The matrix ran seven cases per output, including the explicit static pair,
+for 35 launches. Ten expected startup rejections and 350 HTTP responses
+matched their checks, including 15 expected Rust failures. The original
+package acceptance tests also passed 44 JIT and 68 paired AOT assertions,
+then another 68 on the static pair. This is filesystem isolation on one
+Linux kernel. Windows, other ABIs, other addons and PAAS rollout remain open.
