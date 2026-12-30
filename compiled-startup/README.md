@@ -372,3 +372,65 @@ of positive changes.
 systemd-run --user --scope -p MemoryHigh=3G -p MemoryMax=4G -p MemorySwapMax=1G taskset -c 0,2,4,6 python3 -B crm_ssr_pairs.py "$work" >"$work/pairs.json"
 python3 -B crm_ssr_pairs.py
 ```
+
+## Isolating the CRM API difference
+
+Use the Linux prerequisites and CPU topology from the sustained load test.
+Set `examples` to the examples checkout and `receipts` to the directory of
+verified local AbsoluteJS npm packages. Start in this directory with patched
+Bun 1.5.0+absolute.1 first on PATH. The Git archive extracts only the example
+at the pinned commit. The build scripts require a fresh scratch directory.
+
+```bash
+bench=$PWD
+work=$(mktemp -d)
+cd "$work"
+export TELEMETRY_OFF=1 ABSOLUTE_BUILD_WORKERS=2
+git -C "$examples" archive be13ab9574ec20b685b433862b3e23967d026728 crm | tar x
+limits=(--user --scope -p MemoryHigh=3G -p MemoryMax=4G -p MemorySwapMax=1G)
+systemd-run "${limits[@]}" taskset -c 0,2 bash "$bench/api-build.sh" "$receipts"/b291a57f*/*.tgz
+systemd-run "${limits[@]}" taskset -c 0,2 bash "$bench/api-controls.sh"
+go build -o client "$bench/crm-load.go"
+systemd-run "${limits[@]}" taskset -c 0,2,4,6 python3 -B "$bench/api_pairs.py" . --smoke
+systemd-run "${limits[@]}" taskset -c 0,2,4,6 python3 -B "$bench/api_pairs.py" . >api.json
+cd "$bench"
+python3 -B api_stats.py
+python3 -B -m unittest
+```
+
+The stats command reads the committed run. To inspect the new run use
+`python3 -B -c 'import json,sys,api_stats as s; print(json.dumps(s.summarize(json.load(sys.stdin)),indent=2))' <"$work/api.json"`.
+The client validates all timed responses. A separate preflight checks JSON,
+the HTMX branch and, where applicable, the plugin mode. Keep binaries and
+raw compiler logs local. Discard the scratch directory after saving results.
+
+For an in-process diagnostic, continue in the same scratch directory after
+the HTTP run. This pass uses a copy of the generated minimal server bundle
+and writes separate test executables. Never deploy those test executables.
+The script expects the exact generated entry from the pinned compiler.
+The absolute paths and environment from the previous block still apply.
+
+```bash
+cd "$work"
+limits=(--user --scope -p MemoryHigh=768M -p MemoryMax=1G -p MemorySwapMax=256M)
+systemd-run "${limits[@]}" taskset -c 0,2 bash "$bench/api-dispatch.sh"
+systemd-run "${limits[@]}" taskset -c 0,2 python3 -B "$bench/api_dispatch.py" . >dispatch.json
+cd "$bench"
+python3 -B api_dispatch.py
+```
+
+The summary prints the committed medians for JIT and AOT, then the paired
+absolute change, percentage change, and lower and upper sign interval bounds
+for that percentage. Each new process runs one case. Omission cases restore
+the original Elysia registration method after preparing the minimal app and
+require exactly one matching plugin. The wrapped cases model the compiled
+dynamic fallback with empty page and asset tables and a resolved fetch
+promise. The measurements include creating a Request and parsing the JSON
+response. They exclude the network, server startup and routing to actual
+embedded assets.
+
+The main diagnostic uses 100,000 warm-up and 60,000 measured calls per
+process. To reproduce the pilot, pass `--pilot` to `api-dispatch.sh` and
+repeat the Python run with a separate output file. That version warmed up
+for 3,000 calls and measured 12,000. The two runs have different executable
+hashes. Keep them separate when summarizing.

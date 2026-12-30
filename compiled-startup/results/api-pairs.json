@@ -1,0 +1,2734 @@
+{
+  "artifacts": {
+    "crm-jit": "ef90b33d6c093edd0cd18a7583f609cde6a3b4f8274c17418f8a6f4ad78518c2",
+    "crm-aot": "4fdd155cd34f51fbeaa2ada7012d163db104e795de98f4394c7b2c4fa6946338",
+    "raw-jit": "ac3a3a36a4650844f508813622f76e7e68acd0488f12cdce668a5e0ba8f0a245",
+    "raw-aot": "3362a969c078b3506acd37820df820b655e30ac76b34590174344174ff35548d",
+    "elysia-jit": "6b9487f40bb7448b77acffe4867f97458f294c29677b050783a29f86776e21bf",
+    "elysia-aot": "50065a959c6a846e6a76e8861cb5c7476dab2cb10359dd71992212fe61eaa4da",
+    "absolute-jit": "6047660cd77010cef735ee2b98937bbc3552f9ec840f8e84b8d888049f46072d",
+    "absolute-aot": "fe133ac244c117330b509d91de73d757d8a8cc15fb3276b90dc5fa8dfbfac35f"
+  },
+  "rows": [
+    {
+      "round": 0,
+      "layer": "crm",
+      "mode": "jit",
+      "phase": {
+        "all": {
+          "count": 79044,
+          "p50_us": 545,
+          "p95_us": 942,
+          "p99_us": 2040
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 79044,
+            "p50_us": 545,
+            "p95_us": 942,
+            "p99_us": 2040
+          }
+        },
+        "rps": 13172.268909201464,
+        "seconds": 6.000788516,
+        "server_cpu_ms": 3360,
+        "client_cpu_ms": 3490,
+        "peak_sample_kib": 272780,
+        "end": {
+          "rss": 243656,
+          "anon": 117500,
+          "pss": 241226,
+          "binary": 123768,
+          "peak": 272736
+        },
+        "host_cpu_pressure": 0.1016499575029244
+      }
+    },
+    {
+      "round": 0,
+      "layer": "crm",
+      "mode": "aot",
+      "phase": {
+        "all": {
+          "count": 71133,
+          "p50_us": 607,
+          "p95_us": 1080,
+          "p99_us": 1897
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 71133,
+            "p50_us": 607,
+            "p95_us": 1080,
+            "p99_us": 1897
+          }
+        },
+        "rps": 11852.489803410479,
+        "seconds": 6.00152383,
+        "server_cpu_ms": 3940,
+        "client_cpu_ms": 3440,
+        "peak_sample_kib": 114500,
+        "end": {
+          "rss": 109392,
+          "anon": 18976,
+          "pss": 106919,
+          "binary": 87964,
+          "peak": 114412
+        },
+        "host_cpu_pressure": 0.0783099408616085
+      }
+    },
+    {
+      "round": 0,
+      "layer": "raw",
+      "mode": "jit",
+      "phase": {
+        "all": {
+          "count": 44958,
+          "p50_us": 495,
+          "p95_us": 765,
+          "p99_us": 1334
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 44958,
+            "p50_us": 495,
+            "p95_us": 765,
+            "p99_us": 1334
+          }
+        },
+        "rps": 14983.034822448222,
+        "seconds": 3.000593707,
+        "server_cpu_ms": 1330,
+        "client_cpu_ms": 1910,
+        "peak_sample_kib": 59416,
+        "end": {
+          "rss": 56080,
+          "anon": 9596,
+          "pss": 53698,
+          "binary": 44180,
+          "peak": 60588
+        },
+        "host_cpu_pressure": 0.08712645086257596
+      }
+    },
+    {
+      "round": 0,
+      "layer": "raw",
+      "mode": "aot",
+      "phase": {
+        "all": {
+          "count": 47868,
+          "p50_us": 472,
+          "p95_us": 712,
+          "p99_us": 973
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 47868,
+            "p50_us": 472,
+            "p95_us": 712,
+            "p99_us": 973
+          }
+        },
+        "rps": 15954.779267928652,
+        "seconds": 3.000229536,
+        "server_cpu_ms": 1270,
+        "client_cpu_ms": 1990,
+        "peak_sample_kib": 40524,
+        "end": {
+          "rss": 38980,
+          "anon": 5276,
+          "pss": 36527,
+          "binary": 31248,
+          "peak": 44880
+        },
+        "host_cpu_pressure": 0.07750032011139832
+      }
+    },
+    {
+      "round": 0,
+      "layer": "elysia",
+      "mode": "jit",
+      "phase": {
+        "all": {
+          "count": 47992,
+          "p50_us": 478,
+          "p95_us": 709,
+          "p99_us": 926
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 47992,
+            "p50_us": 478,
+            "p95_us": 709,
+            "p99_us": 926
+          }
+        },
+        "rps": 15994.560393718515,
+        "seconds": 3.000520103,
+        "server_cpu_ms": 1320,
+        "client_cpu_ms": 1930,
+        "peak_sample_kib": 66504,
+        "end": {
+          "rss": 64180,
+          "anon": 13776,
+          "pss": 61753,
+          "binary": 48044,
+          "peak": 66400
+        },
+        "host_cpu_pressure": 0.08621628665778516
+      }
+    },
+    {
+      "round": 0,
+      "layer": "elysia",
+      "mode": "aot",
+      "phase": {
+        "all": {
+          "count": 52914,
+          "p50_us": 436,
+          "p95_us": 662,
+          "p99_us": 814
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 52914,
+            "p50_us": 436,
+            "p95_us": 662,
+            "p99_us": 814
+          }
+        },
+        "rps": 17636.677984012782,
+        "seconds": 3.000224875,
+        "server_cpu_ms": 1400,
+        "client_cpu_ms": 1960,
+        "peak_sample_kib": 47036,
+        "end": {
+          "rss": 41824,
+          "anon": 5928,
+          "pss": 39310,
+          "binary": 33440,
+          "peak": 50012
+        },
+        "host_cpu_pressure": 0.06748531542292922
+      }
+    },
+    {
+      "round": 0,
+      "layer": "wrapper",
+      "mode": "jit",
+      "phase": {
+        "all": {
+          "count": 51246,
+          "p50_us": 443,
+          "p95_us": 678,
+          "p99_us": 929
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 51246,
+            "p50_us": 443,
+            "p95_us": 678,
+            "p99_us": 929
+          }
+        },
+        "rps": 17079.269104573435,
+        "seconds": 3.000479686,
+        "server_cpu_ms": 1380,
+        "client_cpu_ms": 1870,
+        "peak_sample_kib": 108496,
+        "end": {
+          "rss": 107476,
+          "anon": 37296,
+          "pss": 105050,
+          "binary": 67824,
+          "peak": 116588
+        },
+        "host_cpu_pressure": 0.06838163203674522
+      }
+    },
+    {
+      "round": 0,
+      "layer": "wrapper",
+      "mode": "aot",
+      "phase": {
+        "all": {
+          "count": 50514,
+          "p50_us": 450,
+          "p95_us": 709,
+          "p99_us": 899
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 50514,
+            "p50_us": 450,
+            "p95_us": 709,
+            "p99_us": 899
+          }
+        },
+        "rps": 16827.707910208024,
+        "seconds": 3.001834847,
+        "server_cpu_ms": 1590,
+        "client_cpu_ms": 2010,
+        "peak_sample_kib": 75560,
+        "end": {
+          "rss": 73268,
+          "anon": 12416,
+          "pss": 70802,
+          "binary": 58424,
+          "peak": 75392
+        },
+        "host_cpu_pressure": 0.0766321681143498
+      }
+    },
+    {
+      "round": 0,
+      "layer": "absolute",
+      "mode": "jit",
+      "phase": {
+        "all": {
+          "count": 50728,
+          "p50_us": 444,
+          "p95_us": 699,
+          "p99_us": 931
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 50728,
+            "p50_us": 444,
+            "p95_us": 699,
+            "p99_us": 931
+          }
+        },
+        "rps": 16908.311338634987,
+        "seconds": 3.00018133,
+        "server_cpu_ms": 1520,
+        "client_cpu_ms": 1830,
+        "peak_sample_kib": 114016,
+        "end": {
+          "rss": 111980,
+          "anon": 41160,
+          "pss": 109543,
+          "binary": 68376,
+          "peak": 130948
+        },
+        "host_cpu_pressure": 0.05918201834468571
+      }
+    },
+    {
+      "round": 0,
+      "layer": "absolute",
+      "mode": "aot",
+      "phase": {
+        "all": {
+          "count": 43726,
+          "p50_us": 504,
+          "p95_us": 840,
+          "p99_us": 1060
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 43726,
+            "p50_us": 504,
+            "p95_us": 840,
+            "p99_us": 1060
+          }
+        },
+        "rps": 14572.273039416872,
+        "seconds": 3.000630024,
+        "server_cpu_ms": 1740,
+        "client_cpu_ms": 1510,
+        "peak_sample_kib": 81768,
+        "end": {
+          "rss": 78560,
+          "anon": 14460,
+          "pss": 76054,
+          "binary": 61648,
+          "peak": 81552
+        },
+        "host_cpu_pressure": 0.04472872722200133
+      }
+    },
+    {
+      "round": 1,
+      "layer": "raw",
+      "mode": "aot",
+      "phase": {
+        "all": {
+          "count": 56728,
+          "p50_us": 407,
+          "p95_us": 619,
+          "p99_us": 752
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 56728,
+            "p50_us": 407,
+            "p95_us": 619,
+            "p99_us": 752
+          }
+        },
+        "rps": 18907.891480555332,
+        "seconds": 3.00022877,
+        "server_cpu_ms": 1360,
+        "client_cpu_ms": 1970,
+        "peak_sample_kib": 40564,
+        "end": {
+          "rss": 38648,
+          "anon": 5332,
+          "pss": 36252,
+          "binary": 30880,
+          "peak": 44556
+        },
+        "host_cpu_pressure": 0.07270376813323438
+      }
+    },
+    {
+      "round": 1,
+      "layer": "raw",
+      "mode": "jit",
+      "phase": {
+        "all": {
+          "count": 50325,
+          "p50_us": 464,
+          "p95_us": 657,
+          "p99_us": 813
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 50325,
+            "p50_us": 464,
+            "p95_us": 657,
+            "p99_us": 813
+          }
+        },
+        "rps": 16769.21543118832,
+        "seconds": 3.001034855,
+        "server_cpu_ms": 1320,
+        "client_cpu_ms": 2010,
+        "peak_sample_kib": 58812,
+        "end": {
+          "rss": 54496,
+          "anon": 8732,
+          "pss": 52123,
+          "binary": 43428,
+          "peak": 59924
+        },
+        "host_cpu_pressure": 0.0590449066192125
+      }
+    },
+    {
+      "round": 1,
+      "layer": "elysia",
+      "mode": "aot",
+      "phase": {
+        "all": {
+          "count": 43781,
+          "p50_us": 512,
+          "p95_us": 811,
+          "p99_us": 1317
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 43781,
+            "p50_us": 512,
+            "p95_us": 811,
+            "p99_us": 1317
+          }
+        },
+        "rps": 14588.868470496976,
+        "seconds": 3.000986683,
+        "server_cpu_ms": 1480,
+        "client_cpu_ms": 1890,
+        "peak_sample_kib": 49224,
+        "end": {
+          "rss": 49216,
+          "anon": 11324,
+          "pss": 46667,
+          "binary": 35436,
+          "peak": 49412
+        },
+        "host_cpu_pressure": 0.08716030624929234
+      }
+    },
+    {
+      "round": 1,
+      "layer": "elysia",
+      "mode": "jit",
+      "phase": {
+        "all": {
+          "count": 42399,
+          "p50_us": 513,
+          "p95_us": 881,
+          "p99_us": 1833
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 42399,
+            "p50_us": 513,
+            "p95_us": 881,
+            "p99_us": 1833
+          }
+        },
+        "rps": 14129.109243639063,
+        "seconds": 3.000826115,
+        "server_cpu_ms": 1370,
+        "client_cpu_ms": 1790,
+        "peak_sample_kib": 65416,
+        "end": {
+          "rss": 63040,
+          "anon": 12660,
+          "pss": 60601,
+          "binary": 48020,
+          "peak": 68408
+        },
+        "host_cpu_pressure": 0.12346315519917071
+      }
+    },
+    {
+      "round": 1,
+      "layer": "wrapper",
+      "mode": "aot",
+      "phase": {
+        "all": {
+          "count": 42209,
+          "p50_us": 530,
+          "p95_us": 855,
+          "p99_us": 1198
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 42209,
+            "p50_us": 530,
+            "p95_us": 855,
+            "p99_us": 1198
+          }
+        },
+        "rps": 14063.983607786531,
+        "seconds": 3.001212258,
+        "server_cpu_ms": 1590,
+        "client_cpu_ms": 1550,
+        "peak_sample_kib": 77032,
+        "end": {
+          "rss": 72536,
+          "anon": 11680,
+          "pss": 70012,
+          "binary": 58404,
+          "peak": 77016
+        },
+        "host_cpu_pressure": 0.09465388777797383
+      }
+    },
+    {
+      "round": 1,
+      "layer": "wrapper",
+      "mode": "jit",
+      "phase": {
+        "all": {
+          "count": 50469,
+          "p50_us": 441,
+          "p95_us": 705,
+          "p99_us": 1000
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 50469,
+            "p50_us": 441,
+            "p95_us": 705,
+            "p99_us": 1000
+          }
+        },
+        "rps": 16813.85354390301,
+        "seconds": 3.00163195,
+        "server_cpu_ms": 1470,
+        "client_cpu_ms": 1950,
+        "peak_sample_kib": 109320,
+        "end": {
+          "rss": 107348,
+          "anon": 37168,
+          "pss": 104924,
+          "binary": 67824,
+          "peak": 116616
+        },
+        "host_cpu_pressure": 0.06915083479030572
+      }
+    },
+    {
+      "round": 1,
+      "layer": "absolute",
+      "mode": "aot",
+      "phase": {
+        "all": {
+          "count": 32884,
+          "p50_us": 676,
+          "p95_us": 1147,
+          "p99_us": 1595
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 32884,
+            "p50_us": 676,
+            "p95_us": 1147,
+            "p99_us": 1595
+          }
+        },
+        "rps": 10959.475055702364,
+        "seconds": 3.000508677,
+        "server_cpu_ms": 2040,
+        "client_cpu_ms": 1590,
+        "peak_sample_kib": 80916,
+        "end": {
+          "rss": 77800,
+          "anon": 13660,
+          "pss": 75294,
+          "binary": 61688,
+          "peak": 80936
+        },
+        "host_cpu_pressure": 0.04685303886692367
+      }
+    },
+    {
+      "round": 1,
+      "layer": "absolute",
+      "mode": "jit",
+      "phase": {
+        "all": {
+          "count": 41923,
+          "p50_us": 533,
+          "p95_us": 849,
+          "p99_us": 1370
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 41923,
+            "p50_us": 533,
+            "p95_us": 849,
+            "p99_us": 1370
+          }
+        },
+        "rps": 13971.996372562726,
+        "seconds": 3.000501781,
+        "server_cpu_ms": 1620,
+        "client_cpu_ms": 1910,
+        "peak_sample_kib": 116972,
+        "end": {
+          "rss": 111852,
+          "anon": 41140,
+          "pss": 109465,
+          "binary": 68376,
+          "peak": 130148
+        },
+        "host_cpu_pressure": 0.07647110960217424
+      }
+    },
+    {
+      "round": 1,
+      "layer": "crm",
+      "mode": "aot",
+      "phase": {
+        "all": {
+          "count": 68786,
+          "p50_us": 641,
+          "p95_us": 1102,
+          "p99_us": 1733
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 68786,
+            "p50_us": 641,
+            "p95_us": 1102,
+            "p99_us": 1733
+          }
+        },
+        "rps": 11461.735359088165,
+        "seconds": 6.00135999,
+        "server_cpu_ms": 3890,
+        "client_cpu_ms": 3120,
+        "peak_sample_kib": 114264,
+        "end": {
+          "rss": 109700,
+          "anon": 19656,
+          "pss": 107301,
+          "binary": 87648,
+          "peak": 114632
+        },
+        "host_cpu_pressure": 0.05502457306075378
+      }
+    },
+    {
+      "round": 1,
+      "layer": "crm",
+      "mode": "jit",
+      "phase": {
+        "all": {
+          "count": 90708,
+          "p50_us": 489,
+          "p95_us": 800,
+          "p99_us": 1186
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 90708,
+            "p50_us": 489,
+            "p95_us": 800,
+            "p99_us": 1186
+          }
+        },
+        "rps": 15117.146745405773,
+        "seconds": 6.000338657,
+        "server_cpu_ms": 3540,
+        "client_cpu_ms": 3740,
+        "peak_sample_kib": 270964,
+        "end": {
+          "rss": 247500,
+          "anon": 123360,
+          "pss": 245064,
+          "binary": 121784,
+          "peak": 276968
+        },
+        "host_cpu_pressure": 0.06415309088718153
+      }
+    },
+    {
+      "round": 2,
+      "layer": "elysia",
+      "mode": "jit",
+      "phase": {
+        "all": {
+          "count": 42988,
+          "p50_us": 522,
+          "p95_us": 797,
+          "p99_us": 1259
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 42988,
+            "p50_us": 522,
+            "p95_us": 797,
+            "p99_us": 1259
+          }
+        },
+        "rps": 14327.865854208725,
+        "seconds": 3.000307264,
+        "server_cpu_ms": 1460,
+        "client_cpu_ms": 1910,
+        "peak_sample_kib": 64896,
+        "end": {
+          "rss": 62336,
+          "anon": 11956,
+          "pss": 59908,
+          "binary": 48020,
+          "peak": 66644
+        },
+        "host_cpu_pressure": 0.06791832565937939
+      }
+    },
+    {
+      "round": 2,
+      "layer": "elysia",
+      "mode": "aot",
+      "phase": {
+        "all": {
+          "count": 51908,
+          "p50_us": 441,
+          "p95_us": 668,
+          "p99_us": 862
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 51908,
+            "p50_us": 441,
+            "p95_us": 668,
+            "p99_us": 862
+          }
+        },
+        "rps": 17299.46896939098,
+        "seconds": 3.000554531,
+        "server_cpu_ms": 1470,
+        "client_cpu_ms": 2050,
+        "peak_sample_kib": 49268,
+        "end": {
+          "rss": 44864,
+          "anon": 7036,
+          "pss": 42396,
+          "binary": 35372,
+          "peak": 49284
+        },
+        "host_cpu_pressure": 0.07767208719104716
+      }
+    },
+    {
+      "round": 2,
+      "layer": "wrapper",
+      "mode": "jit",
+      "phase": {
+        "all": {
+          "count": 51679,
+          "p50_us": 442,
+          "p95_us": 667,
+          "p99_us": 882
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 51679,
+            "p50_us": 442,
+            "p95_us": 667,
+            "p99_us": 882
+          }
+        },
+        "rps": 17224.489227843133,
+        "seconds": 3.000321189,
+        "server_cpu_ms": 1430,
+        "client_cpu_ms": 1790,
+        "peak_sample_kib": 109380,
+        "end": {
+          "rss": 107516,
+          "anon": 37356,
+          "pss": 105147,
+          "binary": 67824,
+          "peak": 116176
+        },
+        "host_cpu_pressure": 0.06129693100576183
+      }
+    },
+    {
+      "round": 2,
+      "layer": "wrapper",
+      "mode": "aot",
+      "phase": {
+        "all": {
+          "count": 37964,
+          "p50_us": 593,
+          "p95_us": 931,
+          "p99_us": 1346
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 37964,
+            "p50_us": 593,
+            "p95_us": 931,
+            "p99_us": 1346
+          }
+        },
+        "rps": 12652.067691573531,
+        "seconds": 3.000616257,
+        "server_cpu_ms": 1630,
+        "client_cpu_ms": 1810,
+        "peak_sample_kib": 78332,
+        "end": {
+          "rss": 72988,
+          "anon": 12216,
+          "pss": 70509,
+          "binary": 58320,
+          "peak": 78240
+        },
+        "host_cpu_pressure": 0.05892110451375724
+      }
+    },
+    {
+      "round": 2,
+      "layer": "absolute",
+      "mode": "jit",
+      "phase": {
+        "all": {
+          "count": 50728,
+          "p50_us": 442,
+          "p95_us": 705,
+          "p99_us": 916
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 50728,
+            "p50_us": 442,
+            "p95_us": 705,
+            "p99_us": 916
+          }
+        },
+        "rps": 16907.614043148256,
+        "seconds": 3.000305062,
+        "server_cpu_ms": 1550,
+        "client_cpu_ms": 1850,
+        "peak_sample_kib": 122344,
+        "end": {
+          "rss": 112104,
+          "anon": 41400,
+          "pss": 109738,
+          "binary": 68312,
+          "peak": 129984
+        },
+        "host_cpu_pressure": 0.06411410550924966
+      }
+    },
+    {
+      "round": 2,
+      "layer": "absolute",
+      "mode": "aot",
+      "phase": {
+        "all": {
+          "count": 43278,
+          "p50_us": 523,
+          "p95_us": 857,
+          "p99_us": 1083
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 43278,
+            "p50_us": 523,
+            "p95_us": 857,
+            "p99_us": 1083
+          }
+        },
+        "rps": 14422.603500913207,
+        "seconds": 3.000706495,
+        "server_cpu_ms": 1710,
+        "client_cpu_ms": 1570,
+        "peak_sample_kib": 81868,
+        "end": {
+          "rss": 78704,
+          "anon": 14628,
+          "pss": 76283,
+          "binary": 61652,
+          "peak": 81784
+        },
+        "host_cpu_pressure": 0.0494631190891035
+      }
+    },
+    {
+      "round": 2,
+      "layer": "crm",
+      "mode": "jit",
+      "phase": {
+        "all": {
+          "count": 96443,
+          "p50_us": 462,
+          "p95_us": 740,
+          "p99_us": 1035
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 96443,
+            "p50_us": 462,
+            "p95_us": 740,
+            "p99_us": 1035
+          }
+        },
+        "rps": 16072.17018784099,
+        "seconds": 6.000620879,
+        "server_cpu_ms": 3250,
+        "client_cpu_ms": 3530,
+        "peak_sample_kib": 265296,
+        "end": {
+          "rss": 253828,
+          "anon": 129732,
+          "pss": 251490,
+          "binary": 121784,
+          "peak": 274128
+        },
+        "host_cpu_pressure": 0.0564768055610358
+      }
+    },
+    {
+      "round": 2,
+      "layer": "crm",
+      "mode": "aot",
+      "phase": {
+        "all": {
+          "count": 86801,
+          "p50_us": 520,
+          "p95_us": 834,
+          "p99_us": 1187
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 86801,
+            "p50_us": 520,
+            "p95_us": 834,
+            "p99_us": 1187
+          }
+        },
+        "rps": 14465.768524988938,
+        "seconds": 6.000441653,
+        "server_cpu_ms": 3180,
+        "client_cpu_ms": 3040,
+        "peak_sample_kib": 114252,
+        "end": {
+          "rss": 109260,
+          "anon": 19392,
+          "pss": 106886,
+          "binary": 87440,
+          "peak": 114464
+        },
+        "host_cpu_pressure": 0.053414599416297934
+      }
+    },
+    {
+      "round": 2,
+      "layer": "raw",
+      "mode": "jit",
+      "phase": {
+        "all": {
+          "count": 53880,
+          "p50_us": 432,
+          "p95_us": 624,
+          "p99_us": 777
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 53880,
+            "p50_us": 432,
+            "p95_us": 624,
+            "p99_us": 777
+          }
+        },
+        "rps": 17957.324256927546,
+        "seconds": 3.000447017,
+        "server_cpu_ms": 1280,
+        "client_cpu_ms": 1890,
+        "peak_sample_kib": 57004,
+        "end": {
+          "rss": 55216,
+          "anon": 9444,
+          "pss": 52890,
+          "binary": 43428,
+          "peak": 59928
+        },
+        "host_cpu_pressure": 0.06965334804786306
+      }
+    },
+    {
+      "round": 2,
+      "layer": "raw",
+      "mode": "aot",
+      "phase": {
+        "all": {
+          "count": 56105,
+          "p50_us": 409,
+          "p95_us": 616,
+          "p99_us": 769
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 56105,
+            "p50_us": 409,
+            "p95_us": 616,
+            "p99_us": 769
+          }
+        },
+        "rps": 18697.633057449904,
+        "seconds": 3.000647185,
+        "server_cpu_ms": 1290,
+        "client_cpu_ms": 1980,
+        "peak_sample_kib": 40528,
+        "end": {
+          "rss": 39632,
+          "anon": 6432,
+          "pss": 37281,
+          "binary": 30792,
+          "peak": 44312
+        },
+        "host_cpu_pressure": 0.0748354650762419
+      }
+    },
+    {
+      "round": 3,
+      "layer": "wrapper",
+      "mode": "aot",
+      "phase": {
+        "all": {
+          "count": 50090,
+          "p50_us": 456,
+          "p95_us": 710,
+          "p99_us": 916
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 50090,
+            "p50_us": 456,
+            "p95_us": 710,
+            "p99_us": 916
+          }
+        },
+        "rps": 16693.56145834816,
+        "seconds": 3.000558037,
+        "server_cpu_ms": 1480,
+        "client_cpu_ms": 1840,
+        "peak_sample_kib": 75840,
+        "end": {
+          "rss": 74148,
+          "anon": 13328,
+          "pss": 71667,
+          "binary": 58368,
+          "peak": 76640
+        },
+        "host_cpu_pressure": 0.06511189620940148
+      }
+    },
+    {
+      "round": 3,
+      "layer": "wrapper",
+      "mode": "jit",
+      "phase": {
+        "all": {
+          "count": 54083,
+          "p50_us": 420,
+          "p95_us": 646,
+          "p99_us": 814
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 54083,
+            "p50_us": 420,
+            "p95_us": 646,
+            "p99_us": 814
+          }
+        },
+        "rps": 18024.52018025236,
+        "seconds": 3.000523701,
+        "server_cpu_ms": 1450,
+        "client_cpu_ms": 1950,
+        "peak_sample_kib": 109232,
+        "end": {
+          "rss": 107704,
+          "anon": 37524,
+          "pss": 105331,
+          "binary": 67824,
+          "peak": 115268
+        },
+        "host_cpu_pressure": 0.07740776618630163
+      }
+    },
+    {
+      "round": 3,
+      "layer": "absolute",
+      "mode": "aot",
+      "phase": {
+        "all": {
+          "count": 44007,
+          "p50_us": 516,
+          "p95_us": 809,
+          "p99_us": 1001
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 44007,
+            "p50_us": 516,
+            "p95_us": 809,
+            "p99_us": 1001
+          }
+        },
+        "rps": 14664.81808271008,
+        "seconds": 3.0008555,
+        "server_cpu_ms": 1640,
+        "client_cpu_ms": 1440,
+        "peak_sample_kib": 81844,
+        "end": {
+          "rss": 79900,
+          "anon": 15608,
+          "pss": 77475,
+          "binary": 61788,
+          "peak": 81912
+        },
+        "host_cpu_pressure": 0.049908864990145844
+      }
+    },
+    {
+      "round": 3,
+      "layer": "absolute",
+      "mode": "jit",
+      "phase": {
+        "all": {
+          "count": 50270,
+          "p50_us": 445,
+          "p95_us": 709,
+          "p99_us": 958
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 50270,
+            "p50_us": 445,
+            "p95_us": 709,
+            "p99_us": 958
+          }
+        },
+        "rps": 16753.043391038573,
+        "seconds": 3.000648827,
+        "server_cpu_ms": 1550,
+        "client_cpu_ms": 1740,
+        "peak_sample_kib": 117140,
+        "end": {
+          "rss": 112280,
+          "anon": 41548,
+          "pss": 109907,
+          "binary": 68376,
+          "peak": 127792
+        },
+        "host_cpu_pressure": 0.058890751292543515
+      }
+    },
+    {
+      "round": 3,
+      "layer": "crm",
+      "mode": "aot",
+      "phase": {
+        "all": {
+          "count": 94115,
+          "p50_us": 481,
+          "p95_us": 807,
+          "p99_us": 1013
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 94115,
+            "p50_us": 481,
+            "p95_us": 807,
+            "p99_us": 1013
+          }
+        },
+        "rps": 15684.121594442719,
+        "seconds": 6.00065483,
+        "server_cpu_ms": 3480,
+        "client_cpu_ms": 3290,
+        "peak_sample_kib": 113824,
+        "end": {
+          "rss": 113668,
+          "anon": 23776,
+          "pss": 111257,
+          "binary": 87440,
+          "peak": 114276
+        },
+        "host_cpu_pressure": 0.053553317971863273
+      }
+    },
+    {
+      "round": 3,
+      "layer": "crm",
+      "mode": "jit",
+      "phase": {
+        "all": {
+          "count": 98049,
+          "p50_us": 455,
+          "p95_us": 722,
+          "p99_us": 947
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 98049,
+            "p50_us": 455,
+            "p95_us": 722,
+            "p99_us": 947
+          }
+        },
+        "rps": 16341.106920120072,
+        "seconds": 6.000144328,
+        "server_cpu_ms": 3200,
+        "client_cpu_ms": 3720,
+        "peak_sample_kib": 281756,
+        "end": {
+          "rss": 254528,
+          "anon": 130408,
+          "pss": 252192,
+          "binary": 121784,
+          "peak": 281568
+        },
+        "host_cpu_pressure": 0.06929908525331775
+      }
+    },
+    {
+      "round": 3,
+      "layer": "raw",
+      "mode": "aot",
+      "phase": {
+        "all": {
+          "count": 55054,
+          "p50_us": 420,
+          "p95_us": 616,
+          "p99_us": 734
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 55054,
+            "p50_us": 420,
+            "p95_us": 616,
+            "p99_us": 734
+          }
+        },
+        "rps": 18347.77107076848,
+        "seconds": 3.000582457,
+        "server_cpu_ms": 1280,
+        "client_cpu_ms": 2020,
+        "peak_sample_kib": 40064,
+        "end": {
+          "rss": 38564,
+          "anon": 5320,
+          "pss": 36217,
+          "binary": 30840,
+          "peak": 44484
+        },
+        "host_cpu_pressure": 0.07480509922257227
+      }
+    },
+    {
+      "round": 3,
+      "layer": "raw",
+      "mode": "jit",
+      "phase": {
+        "all": {
+          "count": 56019,
+          "p50_us": 410,
+          "p95_us": 616,
+          "p99_us": 739
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 56019,
+            "p50_us": 410,
+            "p95_us": 616,
+            "p99_us": 739
+          }
+        },
+        "rps": 18672.110242826748,
+        "seconds": 3.000142955,
+        "server_cpu_ms": 1340,
+        "client_cpu_ms": 2050,
+        "peak_sample_kib": 59852,
+        "end": {
+          "rss": 55724,
+          "anon": 9984,
+          "pss": 53393,
+          "binary": 43428,
+          "peak": 60164
+        },
+        "host_cpu_pressure": 0.07559933474247843
+      }
+    },
+    {
+      "round": 3,
+      "layer": "elysia",
+      "mode": "aot",
+      "phase": {
+        "all": {
+          "count": 54814,
+          "p50_us": 423,
+          "p95_us": 616,
+          "p99_us": 744
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 54814,
+            "p50_us": 423,
+            "p95_us": 616,
+            "p99_us": 744
+          }
+        },
+        "rps": 18269.304983747512,
+        "seconds": 3.000333075,
+        "server_cpu_ms": 1270,
+        "client_cpu_ms": 1770,
+        "peak_sample_kib": 45124,
+        "end": {
+          "rss": 44204,
+          "anon": 6360,
+          "pss": 41733,
+          "binary": 35388,
+          "peak": 49364
+        },
+        "host_cpu_pressure": 0.06596797760097775
+      }
+    },
+    {
+      "round": 3,
+      "layer": "elysia",
+      "mode": "jit",
+      "phase": {
+        "all": {
+          "count": 57964,
+          "p50_us": 395,
+          "p95_us": 599,
+          "p99_us": 759
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 57964,
+            "p50_us": 395,
+            "p95_us": 599,
+            "p99_us": 759
+          }
+        },
+        "rps": 19317.80217432048,
+        "seconds": 3.000548379,
+        "server_cpu_ms": 1270,
+        "client_cpu_ms": 2020,
+        "peak_sample_kib": 65204,
+        "end": {
+          "rss": 61696,
+          "anon": 11312,
+          "pss": 59321,
+          "binary": 48020,
+          "peak": 66576
+        },
+        "host_cpu_pressure": 0.08374581029807034
+      }
+    },
+    {
+      "round": 4,
+      "layer": "absolute",
+      "mode": "jit",
+      "phase": {
+        "all": {
+          "count": 52807,
+          "p50_us": 430,
+          "p95_us": 664,
+          "p99_us": 899
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 52807,
+            "p50_us": 430,
+            "p95_us": 664,
+            "p99_us": 899
+          }
+        },
+        "rps": 17599.92625595237,
+        "seconds": 3.000410299,
+        "server_cpu_ms": 1480,
+        "client_cpu_ms": 1820,
+        "peak_sample_kib": 123816,
+        "end": {
+          "rss": 112056,
+          "anon": 41300,
+          "pss": 109681,
+          "binary": 68400,
+          "peak": 130800
+        },
+        "host_cpu_pressure": 0.062187408503757195
+      }
+    },
+    {
+      "round": 4,
+      "layer": "absolute",
+      "mode": "aot",
+      "phase": {
+        "all": {
+          "count": 44717,
+          "p50_us": 500,
+          "p95_us": 848,
+          "p99_us": 1087
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 44717,
+            "p50_us": 500,
+            "p95_us": 848,
+            "p99_us": 1087
+          }
+        },
+        "rps": 14903.657966549594,
+        "seconds": 3.000404337,
+        "server_cpu_ms": 1730,
+        "client_cpu_ms": 1600,
+        "peak_sample_kib": 80732,
+        "end": {
+          "rss": 78616,
+          "anon": 14508,
+          "pss": 76173,
+          "binary": 61656,
+          "peak": 81648
+        },
+        "host_cpu_pressure": 0.052480243857145406
+      }
+    },
+    {
+      "round": 4,
+      "layer": "crm",
+      "mode": "jit",
+      "phase": {
+        "all": {
+          "count": 105642,
+          "p50_us": 422,
+          "p95_us": 682,
+          "p99_us": 919
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 105642,
+            "p50_us": 422,
+            "p95_us": 682,
+            "p99_us": 919
+          }
+        },
+        "rps": 17605.10652091254,
+        "seconds": 6.000645317,
+        "server_cpu_ms": 2940,
+        "client_cpu_ms": 3400,
+        "peak_sample_kib": 268996,
+        "end": {
+          "rss": 248424,
+          "anon": 124340,
+          "pss": 246081,
+          "binary": 121768,
+          "peak": 271096
+        },
+        "host_cpu_pressure": 0.0606208137556088
+      }
+    },
+    {
+      "round": 4,
+      "layer": "crm",
+      "mode": "aot",
+      "phase": {
+        "all": {
+          "count": 88426,
+          "p50_us": 505,
+          "p95_us": 841,
+          "p99_us": 1125
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 88426,
+            "p50_us": 505,
+            "p95_us": 841,
+            "p99_us": 1125
+          }
+        },
+        "rps": 14736.831220967919,
+        "seconds": 6.000340146,
+        "server_cpu_ms": 3470,
+        "client_cpu_ms": 3310,
+        "peak_sample_kib": 113636,
+        "end": {
+          "rss": 109252,
+          "anon": 19352,
+          "pss": 106833,
+          "binary": 87360,
+          "peak": 114240
+        },
+        "host_cpu_pressure": 0.05275118318037952
+      }
+    },
+    {
+      "round": 4,
+      "layer": "raw",
+      "mode": "jit",
+      "phase": {
+        "all": {
+          "count": 56698,
+          "p50_us": 408,
+          "p95_us": 603,
+          "p99_us": 732
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 56698,
+            "p50_us": 408,
+            "p95_us": 603,
+            "p99_us": 732
+          }
+        },
+        "rps": 18896.842723163474,
+        "seconds": 3.000395401,
+        "server_cpu_ms": 1280,
+        "client_cpu_ms": 1890,
+        "peak_sample_kib": 58732,
+        "end": {
+          "rss": 55364,
+          "anon": 9596,
+          "pss": 53028,
+          "binary": 43428,
+          "peak": 59940
+        },
+        "host_cpu_pressure": 0.07043786308920796
+      }
+    },
+    {
+      "round": 4,
+      "layer": "raw",
+      "mode": "aot",
+      "phase": {
+        "all": {
+          "count": 57932,
+          "p50_us": 396,
+          "p95_us": 600,
+          "p99_us": 731
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 57932,
+            "p50_us": 396,
+            "p95_us": 600,
+            "p99_us": 731
+          }
+        },
+        "rps": 19305.261354364622,
+        "seconds": 3.000839975,
+        "server_cpu_ms": 1310,
+        "client_cpu_ms": 2150,
+        "peak_sample_kib": 44432,
+        "end": {
+          "rss": 39544,
+          "anon": 6548,
+          "pss": 37153,
+          "binary": 30540,
+          "peak": 44388
+        },
+        "host_cpu_pressure": 0.08551623759193051
+      }
+    },
+    {
+      "round": 4,
+      "layer": "elysia",
+      "mode": "jit",
+      "phase": {
+        "all": {
+          "count": 58934,
+          "p50_us": 390,
+          "p95_us": 588,
+          "p99_us": 729
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 58934,
+            "p50_us": 390,
+            "p95_us": 588,
+            "p99_us": 729
+          }
+        },
+        "rps": 19640.613832549192,
+        "seconds": 3.000619049,
+        "server_cpu_ms": 1250,
+        "client_cpu_ms": 1960,
+        "peak_sample_kib": 65288,
+        "end": {
+          "rss": 61728,
+          "anon": 11348,
+          "pss": 59353,
+          "binary": 48020,
+          "peak": 68168
+        },
+        "host_cpu_pressure": 0.07872942689266385
+      }
+    },
+    {
+      "round": 4,
+      "layer": "elysia",
+      "mode": "aot",
+      "phase": {
+        "all": {
+          "count": 53053,
+          "p50_us": 430,
+          "p95_us": 656,
+          "p99_us": 792
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 53053,
+            "p50_us": 430,
+            "p95_us": 656,
+            "p99_us": 792
+          }
+        },
+        "rps": 17682.694495313277,
+        "seconds": 3.000278041,
+        "server_cpu_ms": 1350,
+        "client_cpu_ms": 1880,
+        "peak_sample_kib": 47976,
+        "end": {
+          "rss": 47976,
+          "anon": 11380,
+          "pss": 45505,
+          "binary": 34140,
+          "peak": 48476
+        },
+        "host_cpu_pressure": 0.0684133977837868
+      }
+    },
+    {
+      "round": 4,
+      "layer": "wrapper",
+      "mode": "jit",
+      "phase": {
+        "all": {
+          "count": 51245,
+          "p50_us": 442,
+          "p95_us": 675,
+          "p99_us": 918
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 51245,
+            "p50_us": 442,
+            "p95_us": 675,
+            "p99_us": 918
+          }
+        },
+        "rps": 17079.87616616829,
+        "seconds": 3.000314493,
+        "server_cpu_ms": 1450,
+        "client_cpu_ms": 1930,
+        "peak_sample_kib": 108644,
+        "end": {
+          "rss": 106708,
+          "anon": 37428,
+          "pss": 104337,
+          "binary": 66928,
+          "peak": 112976
+        },
+        "host_cpu_pressure": 0.07117423020498995
+      }
+    },
+    {
+      "round": 4,
+      "layer": "wrapper",
+      "mode": "aot",
+      "phase": {
+        "all": {
+          "count": 52262,
+          "p50_us": 432,
+          "p95_us": 695,
+          "p99_us": 848
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 52262,
+            "p50_us": 432,
+            "p95_us": 695,
+            "p99_us": 848
+          }
+        },
+        "rps": 17419.40524624223,
+        "seconds": 3.000217244,
+        "server_cpu_ms": 1400,
+        "client_cpu_ms": 1910,
+        "peak_sample_kib": 77116,
+        "end": {
+          "rss": 73248,
+          "anon": 12428,
+          "pss": 70793,
+          "binary": 58368,
+          "peak": 76916
+        },
+        "host_cpu_pressure": 0.07170172032024705
+      }
+    },
+    {
+      "round": 5,
+      "layer": "crm",
+      "mode": "aot",
+      "phase": {
+        "all": {
+          "count": 87398,
+          "p50_us": 510,
+          "p95_us": 855,
+          "p99_us": 1117
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 87398,
+            "p50_us": 510,
+            "p95_us": 855,
+            "p99_us": 1117
+          }
+        },
+        "rps": 14565.42755066267,
+        "seconds": 6.000373123,
+        "server_cpu_ms": 3560,
+        "client_cpu_ms": 3270,
+        "peak_sample_kib": 112880,
+        "end": {
+          "rss": 108668,
+          "anon": 19192,
+          "pss": 106257,
+          "binary": 87024,
+          "peak": 114152
+        },
+        "host_cpu_pressure": 0.05016973292564758
+      }
+    },
+    {
+      "round": 5,
+      "layer": "crm",
+      "mode": "jit",
+      "phase": {
+        "all": {
+          "count": 100987,
+          "p50_us": 442,
+          "p95_us": 711,
+          "p99_us": 948
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 100987,
+            "p50_us": 442,
+            "p95_us": 711,
+            "p99_us": 948
+          }
+        },
+        "rps": 16829.757351200955,
+        "seconds": 6.000502437,
+        "server_cpu_ms": 3310,
+        "client_cpu_ms": 3810,
+        "peak_sample_kib": 270064,
+        "end": {
+          "rss": 245196,
+          "anon": 121112,
+          "pss": 242871,
+          "binary": 121784,
+          "peak": 275920
+        },
+        "host_cpu_pressure": 0.06664069991667693
+      }
+    },
+    {
+      "round": 5,
+      "layer": "raw",
+      "mode": "aot",
+      "phase": {
+        "all": {
+          "count": 52548,
+          "p50_us": 440,
+          "p95_us": 649,
+          "p99_us": 794
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 52548,
+            "p50_us": 440,
+            "p95_us": 649,
+            "p99_us": 794
+          }
+        },
+        "rps": 17511.44162581612,
+        "seconds": 3.000780925,
+        "server_cpu_ms": 1320,
+        "client_cpu_ms": 2120,
+        "peak_sample_kib": 40028,
+        "end": {
+          "rss": 37984,
+          "anon": 5052,
+          "pss": 35593,
+          "binary": 30476,
+          "peak": 44196
+        },
+        "host_cpu_pressure": 0.07315335772948778
+      }
+    },
+    {
+      "round": 5,
+      "layer": "raw",
+      "mode": "jit",
+      "phase": {
+        "all": {
+          "count": 56490,
+          "p50_us": 407,
+          "p95_us": 620,
+          "p99_us": 757
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 56490,
+            "p50_us": 407,
+            "p95_us": 620,
+            "p99_us": 757
+          }
+        },
+        "rps": 18828.97281049362,
+        "seconds": 3.000163661,
+        "server_cpu_ms": 1210,
+        "client_cpu_ms": 1920,
+        "peak_sample_kib": 56604,
+        "end": {
+          "rss": 54628,
+          "anon": 8844,
+          "pss": 52253,
+          "binary": 43420,
+          "peak": 60152
+        },
+        "host_cpu_pressure": 0.06945491244578797
+      }
+    },
+    {
+      "round": 5,
+      "layer": "elysia",
+      "mode": "aot",
+      "phase": {
+        "all": {
+          "count": 51731,
+          "p50_us": 448,
+          "p95_us": 654,
+          "p99_us": 775
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 51731,
+            "p50_us": 448,
+            "p95_us": 654,
+            "p99_us": 775
+          }
+        },
+        "rps": 17241.37881615753,
+        "seconds": 3.000398086,
+        "server_cpu_ms": 1320,
+        "client_cpu_ms": 1820,
+        "peak_sample_kib": 48224,
+        "end": {
+          "rss": 43716,
+          "anon": 6880,
+          "pss": 41245,
+          "binary": 34380,
+          "peak": 48420
+        },
+        "host_cpu_pressure": 0.06788406514611178
+      }
+    },
+    {
+      "round": 5,
+      "layer": "elysia",
+      "mode": "jit",
+      "phase": {
+        "all": {
+          "count": 51916,
+          "p50_us": 447,
+          "p95_us": 650,
+          "p99_us": 798
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 51916,
+            "p50_us": 447,
+            "p95_us": 650,
+            "p99_us": 798
+          }
+        },
+        "rps": 17301.996983487676,
+        "seconds": 3.000578491,
+        "server_cpu_ms": 1240,
+        "client_cpu_ms": 1820,
+        "peak_sample_kib": 64976,
+        "end": {
+          "rss": 61400,
+          "anon": 11456,
+          "pss": 59041,
+          "binary": 47532,
+          "peak": 66072
+        },
+        "host_cpu_pressure": 0.06788063354505756
+      }
+    },
+    {
+      "round": 5,
+      "layer": "wrapper",
+      "mode": "aot",
+      "phase": {
+        "all": {
+          "count": 49321,
+          "p50_us": 465,
+          "p95_us": 705,
+          "p99_us": 864
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 49321,
+            "p50_us": 465,
+            "p95_us": 705,
+            "p99_us": 864
+          }
+        },
+        "rps": 16437.741150867067,
+        "seconds": 3.000473091,
+        "server_cpu_ms": 1420,
+        "client_cpu_ms": 1770,
+        "peak_sample_kib": 78400,
+        "end": {
+          "rss": 74648,
+          "anon": 13852,
+          "pss": 72251,
+          "binary": 58404,
+          "peak": 78380
+        },
+        "host_cpu_pressure": 0.06340347170957163
+      }
+    },
+    {
+      "round": 5,
+      "layer": "wrapper",
+      "mode": "jit",
+      "phase": {
+        "all": {
+          "count": 53283,
+          "p50_us": 425,
+          "p95_us": 672,
+          "p99_us": 835
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 53283,
+            "p50_us": 425,
+            "p95_us": 672,
+            "p99_us": 835
+          }
+        },
+        "rps": 17757.81081556293,
+        "seconds": 3.00053878,
+        "server_cpu_ms": 1370,
+        "client_cpu_ms": 1850,
+        "peak_sample_kib": 108520,
+        "end": {
+          "rss": 106664,
+          "anon": 37400,
+          "pss": 104328,
+          "binary": 66928,
+          "peak": 115280
+        },
+        "host_cpu_pressure": 0.06769786476327135
+      }
+    },
+    {
+      "round": 5,
+      "layer": "absolute",
+      "mode": "aot",
+      "phase": {
+        "all": {
+          "count": 43576,
+          "p50_us": 522,
+          "p95_us": 856,
+          "p99_us": 1055
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 43576,
+            "p50_us": 522,
+            "p95_us": 856,
+            "p99_us": 1055
+          }
+        },
+        "rps": 14524.030929590472,
+        "seconds": 3.000269017,
+        "server_cpu_ms": 1700,
+        "client_cpu_ms": 1610,
+        "peak_sample_kib": 81860,
+        "end": {
+          "rss": 78640,
+          "anon": 14400,
+          "pss": 76228,
+          "binary": 61816,
+          "peak": 81876
+        },
+        "host_cpu_pressure": 0.055415302479404044
+      }
+    },
+    {
+      "round": 5,
+      "layer": "absolute",
+      "mode": "jit",
+      "phase": {
+        "all": {
+          "count": 49207,
+          "p50_us": 460,
+          "p95_us": 707,
+          "p99_us": 930
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 49207,
+            "p50_us": 460,
+            "p95_us": 707,
+            "p99_us": 930
+          }
+        },
+        "rps": 16399.77023510965,
+        "seconds": 3.000468866,
+        "server_cpu_ms": 1570,
+        "client_cpu_ms": 1780,
+        "peak_sample_kib": 113596,
+        "end": {
+          "rss": 111532,
+          "anon": 41640,
+          "pss": 109163,
+          "binary": 67504,
+          "peak": 130256
+        },
+        "host_cpu_pressure": 0.05837739751816718
+      }
+    },
+    {
+      "round": 6,
+      "layer": "raw",
+      "mode": "jit",
+      "phase": {
+        "all": {
+          "count": 54375,
+          "p50_us": 423,
+          "p95_us": 639,
+          "p99_us": 788
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 54375,
+            "p50_us": 423,
+            "p95_us": 639,
+            "p99_us": 788
+          }
+        },
+        "rps": 18121.35636907713,
+        "seconds": 3.000603205,
+        "server_cpu_ms": 1320,
+        "client_cpu_ms": 2050,
+        "peak_sample_kib": 59072,
+        "end": {
+          "rss": 53992,
+          "anon": 8212,
+          "pss": 51616,
+          "binary": 43420,
+          "peak": 60132
+        },
+        "host_cpu_pressure": 0.07998914169922783
+      }
+    },
+    {
+      "round": 6,
+      "layer": "raw",
+      "mode": "aot",
+      "phase": {
+        "all": {
+          "count": 57303,
+          "p50_us": 403,
+          "p95_us": 603,
+          "p99_us": 734
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 57303,
+            "p50_us": 403,
+            "p95_us": 603,
+            "p99_us": 734
+          }
+        },
+        "rps": 19098.055048081493,
+        "seconds": 3.000462605,
+        "server_cpu_ms": 1290,
+        "client_cpu_ms": 2090,
+        "peak_sample_kib": 39792,
+        "end": {
+          "rss": 38204,
+          "anon": 5208,
+          "pss": 35846,
+          "binary": 30580,
+          "peak": 44260
+        },
+        "host_cpu_pressure": 0.09236806975659612
+      }
+    },
+    {
+      "round": 6,
+      "layer": "elysia",
+      "mode": "jit",
+      "phase": {
+        "all": {
+          "count": 55877,
+          "p50_us": 410,
+          "p95_us": 619,
+          "p99_us": 744
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 55877,
+            "p50_us": 410,
+            "p95_us": 619,
+            "p99_us": 744
+          }
+        },
+        "rps": 18621.977696336304,
+        "seconds": 3.000594293,
+        "server_cpu_ms": 1220,
+        "client_cpu_ms": 1850,
+        "peak_sample_kib": 64348,
+        "end": {
+          "rss": 64340,
+          "anon": 14480,
+          "pss": 61995,
+          "binary": 47532,
+          "peak": 66092
+        },
+        "host_cpu_pressure": 0.07136876847006038
+      }
+    },
+    {
+      "round": 6,
+      "layer": "elysia",
+      "mode": "aot",
+      "phase": {
+        "all": {
+          "count": 54509,
+          "p50_us": 419,
+          "p95_us": 635,
+          "p99_us": 766
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 54509,
+            "p50_us": 419,
+            "p95_us": 635,
+            "p99_us": 766
+          }
+        },
+        "rps": 18163.865085775917,
+        "seconds": 3.000958207,
+        "server_cpu_ms": 1370,
+        "client_cpu_ms": 1940,
+        "peak_sample_kib": 44248,
+        "end": {
+          "rss": 42952,
+          "anon": 6140,
+          "pss": 40481,
+          "binary": 34356,
+          "peak": 48396
+        },
+        "host_cpu_pressure": 0.07092487436052074
+      }
+    },
+    {
+      "round": 6,
+      "layer": "wrapper",
+      "mode": "jit",
+      "phase": {
+        "all": {
+          "count": 56447,
+          "p50_us": 398,
+          "p95_us": 631,
+          "p99_us": 799
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 56447,
+            "p50_us": 398,
+            "p95_us": 631,
+            "p99_us": 799
+          }
+        },
+        "rps": 18812.19549052061,
+        "seconds": 3.000553552,
+        "server_cpu_ms": 1360,
+        "client_cpu_ms": 1810,
+        "peak_sample_kib": 108780,
+        "end": {
+          "rss": 106740,
+          "anon": 37344,
+          "pss": 104358,
+          "binary": 66952,
+          "peak": 114904
+        },
+        "host_cpu_pressure": 0.06030264115351825
+      }
+    },
+    {
+      "round": 6,
+      "layer": "wrapper",
+      "mode": "aot",
+      "phase": {
+        "all": {
+          "count": 53225,
+          "p50_us": 437,
+          "p95_us": 645,
+          "p99_us": 800
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 53225,
+            "p50_us": 437,
+            "p95_us": 645,
+            "p99_us": 800
+          }
+        },
+        "rps": 17739.20824892614,
+        "seconds": 3.00041576,
+        "server_cpu_ms": 1220,
+        "client_cpu_ms": 1680,
+        "peak_sample_kib": 77244,
+        "end": {
+          "rss": 77120,
+          "anon": 16264,
+          "pss": 74664,
+          "binary": 58404,
+          "peak": 77120
+        },
+        "host_cpu_pressure": 0.05787933966353075
+      }
+    },
+    {
+      "round": 6,
+      "layer": "absolute",
+      "mode": "jit",
+      "phase": {
+        "all": {
+          "count": 50350,
+          "p50_us": 450,
+          "p95_us": 679,
+          "p99_us": 906
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 50350,
+            "p50_us": 450,
+            "p95_us": 679,
+            "p99_us": 906
+          }
+        },
+        "rps": 16780.769086383603,
+        "seconds": 3.000458426,
+        "server_cpu_ms": 1480,
+        "client_cpu_ms": 1680,
+        "peak_sample_kib": 113048,
+        "end": {
+          "rss": 111404,
+          "anon": 41564,
+          "pss": 109068,
+          "binary": 67504,
+          "peak": 129984
+        },
+        "host_cpu_pressure": 0.058090929142314854
+      }
+    },
+    {
+      "round": 6,
+      "layer": "absolute",
+      "mode": "aot",
+      "phase": {
+        "all": {
+          "count": 45367,
+          "p50_us": 497,
+          "p95_us": 829,
+          "p99_us": 1069
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 45367,
+            "p50_us": 497,
+            "p95_us": 829,
+            "p99_us": 1069
+          }
+        },
+        "rps": 15120.635336387175,
+        "seconds": 3.00033689,
+        "server_cpu_ms": 1750,
+        "client_cpu_ms": 1590,
+        "peak_sample_kib": 81952,
+        "end": {
+          "rss": 80660,
+          "anon": 16524,
+          "pss": 78211,
+          "binary": 61652,
+          "peak": 81704
+        },
+        "host_cpu_pressure": 0.048105744786101315
+      }
+    },
+    {
+      "round": 6,
+      "layer": "crm",
+      "mode": "jit",
+      "phase": {
+        "all": {
+          "count": 104294,
+          "p50_us": 427,
+          "p95_us": 688,
+          "p99_us": 894
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 104294,
+            "p50_us": 427,
+            "p95_us": 688,
+            "p99_us": 894
+          }
+        },
+        "rps": 17380.062651321354,
+        "seconds": 6.000783892,
+        "server_cpu_ms": 3370,
+        "client_cpu_ms": 3620,
+        "peak_sample_kib": 272444,
+        "end": {
+          "rss": 250880,
+          "anon": 126740,
+          "pss": 248505,
+          "binary": 121784,
+          "peak": 299268
+        },
+        "host_cpu_pressure": 0.056882972037313344
+      }
+    },
+    {
+      "round": 6,
+      "layer": "crm",
+      "mode": "aot",
+      "phase": {
+        "all": {
+          "count": 91220,
+          "p50_us": 487,
+          "p95_us": 837,
+          "p99_us": 1106
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 91220,
+            "p50_us": 487,
+            "p95_us": 837,
+            "p99_us": 1106
+          }
+        },
+        "rps": 15202.043911170831,
+        "seconds": 6.000508914,
+        "server_cpu_ms": 3480,
+        "client_cpu_ms": 3370,
+        "peak_sample_kib": 113792,
+        "end": {
+          "rss": 108608,
+          "anon": 19092,
+          "pss": 106232,
+          "binary": 87108,
+          "peak": 114048
+        },
+        "host_cpu_pressure": 0.04960706429988899
+      }
+    },
+    {
+      "round": 7,
+      "layer": "elysia",
+      "mode": "aot",
+      "phase": {
+        "all": {
+          "count": 52060,
+          "p50_us": 443,
+          "p95_us": 665,
+          "p99_us": 806
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 52060,
+            "p50_us": 443,
+            "p95_us": 665,
+            "p99_us": 806
+          }
+        },
+        "rps": 17350.200858669505,
+        "seconds": 3.000541632,
+        "server_cpu_ms": 1420,
+        "client_cpu_ms": 1990,
+        "peak_sample_kib": 44008,
+        "end": {
+          "rss": 43408,
+          "anon": 6660,
+          "pss": 40937,
+          "binary": 34292,
+          "peak": 48268
+        },
+        "host_cpu_pressure": 0.06577988572543914
+      }
+    },
+    {
+      "round": 7,
+      "layer": "elysia",
+      "mode": "jit",
+      "phase": {
+        "all": {
+          "count": 58534,
+          "p50_us": 392,
+          "p95_us": 588,
+          "p99_us": 717
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 58534,
+            "p50_us": 392,
+            "p95_us": 588,
+            "p99_us": 717
+          }
+        },
+        "rps": 19509.324932871903,
+        "seconds": 3.000308837,
+        "server_cpu_ms": 1340,
+        "client_cpu_ms": 1970,
+        "peak_sample_kib": 64468,
+        "end": {
+          "rss": 61580,
+          "anon": 11688,
+          "pss": 59205,
+          "binary": 47532,
+          "peak": 66148
+        },
+        "host_cpu_pressure": 0.07646700073157862
+      }
+    },
+    {
+      "round": 7,
+      "layer": "wrapper",
+      "mode": "aot",
+      "phase": {
+        "all": {
+          "count": 53211,
+          "p50_us": 430,
+          "p95_us": 653,
+          "p99_us": 817
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 53211,
+            "p50_us": 430,
+            "p95_us": 653,
+            "p99_us": 817
+          }
+        },
+        "rps": 17734.139707897553,
+        "seconds": 3.000483862,
+        "server_cpu_ms": 1470,
+        "client_cpu_ms": 1870,
+        "peak_sample_kib": 75612,
+        "end": {
+          "rss": 73448,
+          "anon": 12616,
+          "pss": 71028,
+          "binary": 58404,
+          "peak": 75936
+        },
+        "host_cpu_pressure": 0.07112438367039906
+      }
+    },
+    {
+      "round": 7,
+      "layer": "wrapper",
+      "mode": "jit",
+      "phase": {
+        "all": {
+          "count": 56500,
+          "p50_us": 398,
+          "p95_us": 626,
+          "p99_us": 823
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 56500,
+            "p50_us": 398,
+            "p95_us": 626,
+            "p99_us": 823
+          }
+        },
+        "rps": 18828.480273714304,
+        "seconds": 3.000773253,
+        "server_cpu_ms": 1440,
+        "client_cpu_ms": 2020,
+        "peak_sample_kib": 108692,
+        "end": {
+          "rss": 106408,
+          "anon": 37256,
+          "pss": 104064,
+          "binary": 66824,
+          "peak": 114880
+        },
+        "host_cpu_pressure": 0.07317434350968935
+      }
+    },
+    {
+      "round": 7,
+      "layer": "absolute",
+      "mode": "aot",
+      "phase": {
+        "all": {
+          "count": 44578,
+          "p50_us": 508,
+          "p95_us": 810,
+          "p99_us": 999
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 44578,
+            "p50_us": 508,
+            "p95_us": 810,
+            "p99_us": 999
+          }
+        },
+        "rps": 14857.804712858459,
+        "seconds": 3.00030865,
+        "server_cpu_ms": 1560,
+        "client_cpu_ms": 1380,
+        "peak_sample_kib": 80764,
+        "end": {
+          "rss": 77996,
+          "anon": 14456,
+          "pss": 75541,
+          "binary": 61088,
+          "peak": 80660
+        },
+        "host_cpu_pressure": 0.04357611854899151
+      }
+    },
+    {
+      "round": 7,
+      "layer": "absolute",
+      "mode": "jit",
+      "phase": {
+        "all": {
+          "count": 51117,
+          "p50_us": 442,
+          "p95_us": 671,
+          "p99_us": 894
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 51117,
+            "p50_us": 442,
+            "p95_us": 671,
+            "p99_us": 894
+          }
+        },
+        "rps": 17034.63458529873,
+        "seconds": 3.000768801,
+        "server_cpu_ms": 1550,
+        "client_cpu_ms": 1670,
+        "peak_sample_kib": 116452,
+        "end": {
+          "rss": 111212,
+          "anon": 41376,
+          "pss": 108837,
+          "binary": 67480,
+          "peak": 127212
+        },
+        "host_cpu_pressure": 0.05611778017251746
+      }
+    },
+    {
+      "round": 7,
+      "layer": "crm",
+      "mode": "aot",
+      "phase": {
+        "all": {
+          "count": 91662,
+          "p50_us": 491,
+          "p95_us": 806,
+          "p99_us": 1100
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 91662,
+            "p50_us": 491,
+            "p95_us": 806,
+            "p99_us": 1100
+          }
+        },
+        "rps": 15275.591694828947,
+        "seconds": 6.000553159,
+        "server_cpu_ms": 3430,
+        "client_cpu_ms": 3230,
+        "peak_sample_kib": 111928,
+        "end": {
+          "rss": 109200,
+          "anon": 19444,
+          "pss": 106822,
+          "binary": 87344,
+          "peak": 114396
+        },
+        "host_cpu_pressure": 0.049875292379831015
+      }
+    },
+    {
+      "round": 7,
+      "layer": "crm",
+      "mode": "jit",
+      "phase": {
+        "all": {
+          "count": 97540,
+          "p50_us": 457,
+          "p95_us": 745,
+          "p99_us": 1026
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 97540,
+            "p50_us": 457,
+            "p95_us": 745,
+            "p99_us": 1026
+          }
+        },
+        "rps": 16254.707597833736,
+        "seconds": 6.000723139,
+        "server_cpu_ms": 3230,
+        "client_cpu_ms": 3550,
+        "peak_sample_kib": 270036,
+        "end": {
+          "rss": 244560,
+          "anon": 120468,
+          "pss": 242223,
+          "binary": 121784,
+          "peak": 275524
+        },
+        "host_cpu_pressure": 0.05986563870052366
+      }
+    },
+    {
+      "round": 7,
+      "layer": "raw",
+      "mode": "aot",
+      "phase": {
+        "all": {
+          "count": 53703,
+          "p50_us": 432,
+          "p95_us": 623,
+          "p99_us": 753
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 53703,
+            "p50_us": 432,
+            "p95_us": 623,
+            "p99_us": 753
+          }
+        },
+        "rps": 17898.78986339393,
+        "seconds": 3.000370439,
+        "server_cpu_ms": 1330,
+        "client_cpu_ms": 2020,
+        "peak_sample_kib": 40072,
+        "end": {
+          "rss": 37992,
+          "anon": 5168,
+          "pss": 35632,
+          "binary": 30396,
+          "peak": 44088
+        },
+        "host_cpu_pressure": 0.06517977797364667
+      }
+    },
+    {
+      "round": 7,
+      "layer": "raw",
+      "mode": "jit",
+      "phase": {
+        "all": {
+          "count": 58232,
+          "p50_us": 393,
+          "p95_us": 595,
+          "p99_us": 728
+        },
+        "routes": {
+          "/api/recent-contacts": {
+            "count": 58232,
+            "p50_us": 393,
+            "p95_us": 595,
+            "p99_us": 728
+          }
+        },
+        "rps": 19408.428512568502,
+        "seconds": 3.000345956,
+        "server_cpu_ms": 1350,
+        "client_cpu_ms": 2090,
+        "peak_sample_kib": 59960,
+        "end": {
+          "rss": 54996,
+          "anon": 9216,
+          "pss": 52621,
+          "binary": 43420,
+          "peak": 60012
+        },
+        "host_cpu_pressure": 0.079440751896941
+      }
+    }
+  ]
+}

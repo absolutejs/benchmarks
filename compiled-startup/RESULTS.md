@@ -566,3 +566,141 @@ Standalone AOT served more requests in seven of eight pairs. Its p95 was
 lower in seven pairs. Both intervals include zero. The short repeat favors
 AOT directionally, but the size and even the direction of the difference
 varied. The most consistent finding across the experiments is lower memory.
+
+## Linux CRM API isolation, 2026-12-30
+
+The previous comparison used three rotating runs per format. This repeat
+compares adjacent standalone JIT and AOT processes. All 4,704,851 timed
+responses passed the checks. See [per-process samples and binary hashes](results/api-pairs.json).
+
+The same WSL2 x64 host used patched Bun 1.5.0+absolute.1 (9749a871a),
+Elysia 2.0.0-rc.1 and the signed AbsoluteJS package from b291a57f.
+The receipt covers the npm package. The benchmark results are separate.
+The server used logical CPUs 0 and 2 and the Go client used 4 and 6 under a
+4 GiB cap. Eight persistent connections sent one request at a time each.
+Maximum sampled client CPU usage was approximately 0.72 of two cores.
+Median host CPU pressure was 6.8% during warm-up and measurement.
+Other activity on the host and VM scheduling can affect pairs.
+
+Each configuration had eight adjacent pairs. We reversed which mode
+started each pair on alternate rounds and rotated the configuration order.
+The API ran for 6 s in the CRM and 3 s for each control after 1.5 s warm-up.
+A separate probe verified JSON, the empty HTMX response, and the plugin
+switch where applicable. All timed requests used JSON on
+`GET /api/recent-contacts`. The driver validated the empty list and
+integer timestamp on every response.
+
+The Bun control calls an async handler after matching the method and URL.
+The bare Elysia server dispatches to that same handler. Both use Bun's
+production build with the corresponding compilation mode. The minimal
+AbsoluteJS application installs the same route through the AbsoluteJS
+compiler. Plugin on and off use the **same executable** for each mode,
+with only the registration switch changed. Both still call prepare and
+networking. The unmodified [CRM example](https://github.com/absolutejs/examples/tree/be13ab9574ec20b685b433862b3e23967d026728/crm)
+adds the local entity store, mapping and sorting, framework routes and
+Elysia response serialization. Cross-application differences include
+bundling and response handling. Only the plugin switch holds the binary fixed.
+
+### HTTP results
+
+Rates and p95 response times are medians of the eight per-process values.
+The change columns use the median of within-pair percentages, AOT relative
+to JIT. Their sign intervals span the minimum and maximum at eight pairs
+and assume independent pairs. Each executable was built once. These runs
+do not measure build-to-build variation.
+
+| Server | JIT req/s | AOT req/s | Rate change (interval) | AOT wins | JIT p95 µs | AOT p95 µs | p95 change |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Full CRM | 16,298 | 14,651 | -11.3% (-24.2 to -4.0%) | 0/8 | 731 | 839 | +17.5% |
+| AbsoluteJS plugin on | 16,844 | 14,619 | -13.3% (-21.6 to -9.9%) | 0/8 | 702 | 844 | +21.3% |
+| AbsoluteJS plugin off | 17,491 | 16,761 | -6.6% (-26.5 to +2.0%) | 1/8 | 670 | 707 | +4.7% |
+| Elysia | 17,962 | 17,493 | -1.4% (-11.1 to +20.7%) | 3/8 | 634 | 659 | +1.6% |
+| Bun | 18,397 | 18,523 | +3.1% (-7.8 to +12.8%) | 5/8 | 622 | 618 | -0.9% |
+
+Process CPU time comes from Linux ticks, divided by measured request count.
+The final columns split paired throughput changes by launch order.
+
+| Server | JIT CPU µs/req | AOT CPU µs/req | CPU change (interval) | JIT first | AOT first |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Full CRM | 32.9 | 38.7 | +21.2% (+8.7 to +44.9%) | -11.3% | -9.7% |
+| AbsoluteJS plugin on | 30.4 | 38.9 | +30.3% (+15.4 to +60.5%) | -14.3% | -12.6% |
+| AbsoluteJS plugin off | 26.9 | 29.2 | +11.1% (-5.3 to +55.2%) | -3.6% | -7.4% |
+| Elysia | 23.4 | 26.0 | +6.3% (-16.6 to +20.0%) | +3.9% | -2.9% |
+| Bun | 23.8 | 23.6 | -3.0% (-10.3 to +17.3%) | +4.8% | -4.4% |
+
+Throughput was lower and p95 was higher with AOT in all eight CRM pairs.
+Both effects also occurred in all eight pairs of the minimal plugin-enabled
+app, which has no CRM store or framework pages. With the plugin off, p95
+was higher in all eight pairs, but the median penalty was smaller. Bare
+Bun and Elysia changed direction across pairs. This reproduces the issue
+without CRM business logic and points toward the compiled request path.
+The direct Bun and Elysia controls use a different bundling path, so they
+cannot isolate a compiler defect.
+
+### Direct dispatch diagnostic
+
+The [in-process samples](results/api-dispatch.json) use a diagnostic copy
+of the minimal app's generated server JavaScript. Each mode has one new
+executable. Each process warms up for 100,000 calls and times 60,000 calls,
+creating a Request and parsing and checking the JSON on each call. The
+same eight-pair order reversal applies. The timed loop excludes sockets
+and process startup. It includes the loop's own JavaScript cost. These
+numbers cannot be subtracted from the HTTP results.
+
+The handler case calls the async response function directly. Routes uses
+the Elysia route collection. The app cases call the assembled app with
+registration on or off. The fallback model adds a URL parse, page and
+asset lookups, decoding and a resolved fetch promise. It is an approximation
+of the compiled dynamic path, with empty lookup tables. The omission cases
+remove one named plugin at a time from the full app without the fallback
+model. Each omission was checked at registration.
+
+| Case | JIT CPU µs/call | AOT CPU µs/call | Paired CPU change µs | Paired CPU change (interval) |
+| --- | ---: | ---: | ---: | ---: |
+| Handler | 1.10 | 0.76 | -0.32 | -29.3% (-33.1 to -27.2%) |
+| Routes | 1.61 | 1.44 | -0.16 | -9.7% (-13.8 to +1.8%) |
+| App, plugin on | 3.15 | 6.01 | +2.83 | +89.6% (+85.5 to +99.8%) |
+| App, plugin off | 1.58 | 1.46 | -0.13 | -8.0% (-32.0 to -0.7%) |
+| Fallback model, plugin on | 4.21 | 7.01 | +2.79 | +66.4% (+53.3 to +76.6%) |
+| Fallback model, plugin off | 2.38 | 2.43 | +0.09 | +3.8% (-2.3 to +14.1%) |
+| Omit request-context | 2.92 | 5.57 | +2.64 | +91.3% (+80.9 to +101.1%) |
+| Omit cache-tags | 3.16 | 5.93 | +2.78 | +87.0% (+82.3 to +94.7%) |
+| Omit form-action-runtime | 2.72 | 5.16 | +2.45 | +91.7% (+83.5 to +106.7%) |
+
+Elapsed time per call, including the common request creation and response
+validation loop. CPU time above sums threads and may exceed elapsed time.
+
+| Case | JIT µs/call | AOT µs/call | Paired change µs | Paired change (interval) |
+| --- | ---: | ---: | ---: | ---: |
+| Handler | 1.01 | 0.76 | -0.22 | -22.5% (-28.0 to -18.8%) |
+| Routes | 1.39 | 1.46 | +0.07 | +4.7% (-0.6 to +20.1%) |
+| App, plugin on | 3.04 | 6.01 | +2.95 | +97.2% (+91.7 to +108.4%) |
+| App, plugin off | 1.37 | 1.46 | +0.09 | +6.3% (-21.9 to +14.0%) |
+| Fallback model, plugin on | 4.10 | 7.04 | +2.94 | +71.8% (+57.4 to +82.0%) |
+| Fallback model, plugin off | 2.28 | 2.43 | +0.19 | +8.4% (+1.9 to +18.9%) |
+| Omit request-context | 2.81 | 5.57 | +2.75 | +98.3% (+88.0 to +109.4%) |
+| Omit cache-tags | 3.04 | 5.93 | +2.90 | +94.1% (+91.2 to +103.1%) |
+| Omit form-action-runtime | 2.60 | 5.16 | +2.58 | +100.0% (+92.9 to +115.6%) |
+
+### Interpretation
+
+The direct handler was faster with AOT. The assembled app with the plugin
+off was close in elapsed time. With the plugin enabled, the median paired
+AOT penalty rose to 2.95 µs per call. Adding the fallback model left it
+at 2.94 µs. Individually omitting request context, cache tags or form action
+handling left gaps of 2.58–2.90 µs. No single tested omission explained
+the slowdown. The extra work appears chiefly when the runtime plugin and
+its hooks are composed into the app. A smaller difference remains in the
+HTTP results with the plugin disabled.
+
+The [short pilot](results/api-dispatch-pilot.json) warmed up for only
+3,000 calls and measured 12,000. JIT process CPU exceeded elapsed time by
+a large margin on the full app, consistent with concurrent work. Its CPU
+ranking reversed after the longer warm-up. Use the longer run for the
+direct comparison. The two passes use separately built binaries.
+
+The results support profiling the generated Elysia request and response
+hooks together, including their async transitions. They do not identify
+a specific Bun defect or justify removing functionality. Keep JIT as the
+default pending an optimization tested against the same controls and a
+repeat on a dedicated host.
