@@ -1,0 +1,70 @@
+{
+  "framework": "541e5c1e56a7eddc1d90e2889b05e74bd49d5cb6",
+  "packageSha256": "8cadbe52ee640eee6feed8e9eb2e7a1893356871a56e58f51dac62c89acde7e1",
+  "platform": "linux-x64",
+  "bun": "1.5.0+absolute.1",
+  "runtimeSha256": "3e2f17786366c9f8e5a77288d5d269693b71be5fec49e7da24d3e4deccc65436",
+  "tests": {
+    "jit": {
+      "pass": 2,
+      "fail": 0,
+      "expect() calls": 54,
+      "launches": 2,
+      "elysiaDriftWarnings": 0
+    },
+    "pairedAot": {
+      "pass": 2,
+      "fail": 0,
+      "expect() calls": 100,
+      "launches": 4,
+      "elysiaDriftWarnings": 0
+    },
+    "stress": {
+      "pass": 3,
+      "filtered out": 12,
+      "fail": 0,
+      "expect() calls": 178
+    },
+    "empty": {
+      "pass": 4,
+      "skip": 1,
+      "fail": 0,
+      "expect() calls": 8
+    },
+    "locale-shells": {
+      "pass": 4,
+      "fail": 0,
+      "expect() calls": 12
+    },
+    "prerender-guards": {
+      "pass": 6,
+      "fail": 0,
+      "expect() calls": 28
+    },
+    "revalidate-path": {
+      "pass": 19,
+      "fail": 0,
+      "expect() calls": 49
+    },
+    "prerender-route-data": {
+      "pass": 3,
+      "fail": 0,
+      "expect() calls": 8
+    },
+    "prerender-cache-htmx": {
+      "pass": 6,
+      "fail": 0,
+      "expect() calls": 16
+    },
+    "page-actions": {
+      "pass": 13,
+      "fail": 0,
+      "expect() calls": 27
+    },
+    "focused": {
+      "pass": 150,
+      "fail": 0,
+      "expect() calls": 388
+    }
+  }
+}

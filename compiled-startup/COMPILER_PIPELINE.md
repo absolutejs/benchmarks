@@ -2,7 +2,7 @@
 
 2026-12-30 · WSL2 Linux x64 · [AbsoluteJS 48b10d40](https://github.com/absolutejs/absolutejs/tree/48b10d40d52be05b76b7c55adf522264f92dd7d4) · patched Bun 1.5.0+absolute.1
 
-**Fix page dispatch before changing defaults.** Both output formats and JIT
+**Historical finding.** See the [executable follow-up](#compiled-page-dispatch-on-linux) for the fix. At the audited revision, both AOT formats and JIT
 share a listener that can return a captured document for a form submission
 or a route-data read. Elysia route capture cannot correct a response that
 leaves the listener before Elysia runs. Keep the existing default and
@@ -164,3 +164,53 @@ The probe checks the source hash before evaluating two template sections
 and the scanner in memory. It uses synthetic files, opens no sockets and
 expects the two historical dispatch mismatches. It does not launch a
 compiled binary, measure RSS or test Windows.
+
+## Compiled page dispatch on Linux
+
+2026-12-30 · [Framework 541e5c1e](https://github.com/absolutejs/absolutejs/commit/541e5c1e56a7eddc1d90e2889b05e74bd49d5cb6) · [Test counts and package pins](results/compiled-page-dispatch.json)
+
+A copied JIT binary from the parent package returned the captured HTML
+for both a form POST and a route-data GET. The expected responses were
+JSON reflecting a single increment. In the fixed package the production
+application owns page responses. The listener keeps the public asset path.
+The application uses the live server for guard checks and partial renders
+even when the compiled launcher owns the socket.
+
+Two Bun 1.4.2 builds of the framework matched byte for byte. The signed
+package receipt covers the framework archive. The executable tests used
+that archive's dist files and the local trimmable Linux x64 Bun
+1.5.0+absolute.1 under a 4 GiB scope. The observations below concern
+separate local fixture executables. No fixture binaries were uploaded.
+
+| Fixture | Copied JIT | Copied standalone AOT | Copied shared AOT |
+| --- | --- | --- | --- |
+| Default locale, five captures | Pass | Pass | Pass |
+| Negotiated English and French, ten captures | Pass | Pass | Pass |
+
+The [integration test](https://github.com/absolutejs/absolutejs/blob/541e5c1e56a7eddc1d90e2889b05e74bd49d5cb6/tests/integration/cli/compiled-pages.test.ts)
+made 54 assertions in JIT and 100 across the AOT pair, including build
+checks. No Elysia route drift warnings appeared. Each run started a
+copied output in a separate directory. Both configurations checked HEAD,
+POST, web and mobile data, and the stored document. The localized case
+checked the response language, Vary and internal copy handling. The
+other case checked browser submission with JavaScript disabled, form
+state, exact query capture, ETags, guard redirects and private caching,
+per-request streamed slots, dynamic HTML, sidecar privacy and both
+on-demand and timed refresh. The timer test aged the stored timestamp.
+The shared test launched with the matching runtime directly.
+
+Reproduce from the framework checkout with the pinned dist installed,
+frozen dependencies, the package self-link and Chromium available.
+
+```sh
+bun test ./tests/integration/cli/compiled-pages.test.ts
+ABSOLUTE_TEST_AOT=1 bun test ./tests/integration/cli/compiled-pages.test.ts
+bun test ./tests/integration/compile.test.ts -t 'serves prerendered pages|serves route scale|runs after the source fixture is removed'
+```
+
+The additional stress cases cover browser assets, source removal and
+route scale. The pageless JIT suite skipped its AOT-only case. The
+server suites exercise ordinary production behavior separately.
+The first page request now initializes the application. Measure that
+cost separately from first asset and warm page responses before making
+performance claims. Windows and PAAS remain outside this run.
