@@ -1,0 +1,2512 @@
+{
+  "builds": [
+    {
+      "pair": 0,
+      "variant": "full",
+      "seconds": 31.14,
+      "peak_kib": 787536,
+      "sha256": "ae27c6235c8a9e92afde2754ac2f34454ad3400255dcf4155b6a9736147753b3",
+      "binary": 226646456,
+      "diagnostics": 0
+    },
+    {
+      "pair": 0,
+      "variant": "private",
+      "seconds": 28.01,
+      "peak_kib": 781308,
+      "sha256": "d3349e614f7414f054e3b4449130194fb31c95ecd06ea3206e03e499b1627ee8",
+      "binary": 208243128,
+      "diagnostics": 12440105
+    },
+    {
+      "pair": 1,
+      "variant": "full",
+      "seconds": 23.2,
+      "peak_kib": 734632,
+      "sha256": "693be267704b55cf34609be1db8bb2594bcdd3f42a9eec45845d31bc00f3fd65",
+      "binary": 226646456,
+      "diagnostics": 0
+    },
+    {
+      "pair": 1,
+      "variant": "private",
+      "seconds": 21.56,
+      "peak_kib": 767244,
+      "sha256": "5f25df6959fd990faebc22517428581ca3498c6db9d2f5d7ff264bd6b07074a4",
+      "binary": 208243128,
+      "diagnostics": 12439955
+    },
+    {
+      "pair": 2,
+      "variant": "full",
+      "seconds": 22.53,
+      "peak_kib": 733332,
+      "sha256": "0b30267292f27f64e3b1a76fb1fd908470c7e68ccf962d228c5c7227567e4c19",
+      "binary": 226646456,
+      "diagnostics": 0
+    },
+    {
+      "pair": 2,
+      "variant": "private",
+      "seconds": 21.47,
+      "peak_kib": 875288,
+      "sha256": "ba5f8393928fe0f53157c689b111099540539b6e7833b082049ae0120196aa18",
+      "binary": 208243128,
+      "diagnostics": 12440050
+    },
+    {
+      "pair": 3,
+      "variant": "full",
+      "seconds": 26.49,
+      "peak_kib": 779212,
+      "sha256": "e2c40bcb6a30d5e1915a04dccc3a476664d7ee2f2fac37237ad226c1d5e4cf6d",
+      "binary": 226646456,
+      "diagnostics": 0
+    },
+    {
+      "pair": 3,
+      "variant": "private",
+      "seconds": 30.71,
+      "peak_kib": 766960,
+      "sha256": "ed0364da8dc8049bae7a9b124421a945d4eed72fe901b9b7103a5c59da272d51",
+      "binary": 208243128,
+      "diagnostics": 12439836
+    }
+  ],
+  "rows": [
+    {
+      "pair": 0,
+      "variant": "full",
+      "ready": {
+        "rss": 57552,
+        "anon": 20916,
+        "pss": 55116,
+        "binary": 34292,
+        "peak": 63992
+      },
+      "samples": 455,
+      "client_ns": 1112041450,
+      "high": {
+        "rss": 189304,
+        "anon": 144540,
+        "file": 44764,
+        "shared": 0,
+        "hwm": 189304
+      },
+      "end": {
+        "rss": 188268,
+        "anon": 142544,
+        "pss": 185831,
+        "binary": 43384,
+        "peak": 189288
+      },
+      "idle": {
+        "rss": 178344,
+        "anon": 132620,
+        "pss": 175907,
+        "binary": 43384,
+        "peak": 189288
+      },
+      "peak_kib": 189288
+    },
+    {
+      "pair": 0,
+      "variant": "private",
+      "ready": {
+        "rss": 54888,
+        "anon": 18552,
+        "pss": 52463,
+        "binary": 33988,
+        "peak": 60784
+      },
+      "samples": 453,
+      "client_ns": 1105699053,
+      "high": {
+        "rss": 203872,
+        "anon": 158236,
+        "file": 45636,
+        "shared": 0,
+        "hwm": 203872
+      },
+      "end": {
+        "rss": 203816,
+        "anon": 158180,
+        "pss": 201392,
+        "binary": 43292,
+        "peak": 203816
+      },
+      "idle": {
+        "rss": 176668,
+        "anon": 131032,
+        "pss": 174244,
+        "binary": 43292,
+        "peak": 203660
+      },
+      "peak_kib": 203660
+    },
+    {
+      "pair": 1,
+      "variant": "private",
+      "ready": {
+        "rss": 55208,
+        "anon": 19012,
+        "pss": 52772,
+        "binary": 33852,
+        "peak": 61148
+      },
+      "samples": 342,
+      "client_ns": 800995339,
+      "high": {
+        "rss": 204080,
+        "anon": 158444,
+        "file": 45636,
+        "shared": 0,
+        "hwm": 204080
+      },
+      "end": {
+        "rss": 204104,
+        "anon": 158468,
+        "pss": 201668,
+        "binary": 43296,
+        "peak": 204080
+      },
+      "idle": {
+        "rss": 176700,
+        "anon": 131064,
+        "pss": 174264,
+        "binary": 43296,
+        "peak": 203864
+      },
+      "peak_kib": 203864
+    },
+    {
+      "pair": 1,
+      "variant": "full",
+      "ready": {
+        "rss": 57976,
+        "anon": 21404,
+        "pss": 55540,
+        "binary": 34228,
+        "peak": 64368
+      },
+      "samples": 308,
+      "client_ns": 707069912,
+      "high": {
+        "rss": 191252,
+        "anon": 146040,
+        "file": 45212,
+        "shared": 0,
+        "hwm": 191252
+      },
+      "end": {
+        "rss": 189892,
+        "anon": 143784,
+        "pss": 187456,
+        "binary": 43768,
+        "peak": 191324
+      },
+      "idle": {
+        "rss": 182020,
+        "anon": 135912,
+        "pss": 179584,
+        "binary": 43768,
+        "peak": 191324
+      },
+      "peak_kib": 191324
+    },
+    {
+      "pair": 2,
+      "variant": "full",
+      "ready": {
+        "rss": 58248,
+        "anon": 21668,
+        "pss": 55869,
+        "binary": 34292,
+        "peak": 64820
+      },
+      "samples": 348,
+      "client_ns": 811506110,
+      "high": {
+        "rss": 189704,
+        "anon": 143652,
+        "file": 46052,
+        "shared": 0,
+        "hwm": 189704
+      },
+      "end": {
+        "rss": 189740,
+        "anon": 143688,
+        "pss": 187361,
+        "binary": 43768,
+        "peak": 189704
+      },
+      "idle": {
+        "rss": 179344,
+        "anon": 133292,
+        "pss": 176965,
+        "binary": 43768,
+        "peak": 189468
+      },
+      "peak_kib": 189468
+    },
+    {
+      "pair": 2,
+      "variant": "private",
+      "ready": {
+        "rss": 59752,
+        "anon": 17356,
+        "pss": 57316,
+        "binary": 33980,
+        "peak": 59652
+      },
+      "samples": 404,
+      "client_ns": 958028992,
+      "high": {
+        "rss": 187212,
+        "anon": 141544,
+        "file": 45668,
+        "shared": 0,
+        "hwm": 187212
+      },
+      "end": {
+        "rss": 187212,
+        "anon": 141544,
+        "pss": 184777,
+        "binary": 43328,
+        "peak": 187212
+      },
+      "idle": {
+        "rss": 176648,
+        "anon": 130980,
+        "pss": 174209,
+        "binary": 43328,
+        "peak": 186940
+      },
+      "peak_kib": 186940
+    },
+    {
+      "pair": 3,
+      "variant": "private",
+      "ready": {
+        "rss": 54352,
+        "anon": 18136,
+        "pss": 51897,
+        "binary": 33820,
+        "peak": 60196
+      },
+      "samples": 319,
+      "client_ns": 732082800,
+      "high": {
+        "rss": 204076,
+        "anon": 158388,
+        "file": 45688,
+        "shared": 0,
+        "hwm": 204076
+      },
+      "end": {
+        "rss": 204056,
+        "anon": 158368,
+        "pss": 201601,
+        "binary": 43296,
+        "peak": 204056
+      },
+      "idle": {
+        "rss": 177076,
+        "anon": 131388,
+        "pss": 174621,
+        "binary": 43296,
+        "peak": 203880
+      },
+      "peak_kib": 203880
+    },
+    {
+      "pair": 3,
+      "variant": "full",
+      "ready": {
+        "rss": 56848,
+        "anon": 20220,
+        "pss": 54412,
+        "binary": 34284,
+        "peak": 66472
+      },
+      "samples": 299,
+      "client_ns": 680933901,
+      "high": {
+        "rss": 191540,
+        "anon": 146328,
+        "file": 45212,
+        "shared": 0,
+        "hwm": 191540
+      },
+      "end": {
+        "rss": 190108,
+        "anon": 144000,
+        "pss": 187672,
+        "binary": 43768,
+        "peak": 191656
+      },
+      "idle": {
+        "rss": 181708,
+        "anon": 135600,
+        "pss": 179272,
+        "binary": 43768,
+        "peak": 191656
+      },
+      "peak_kib": 191656
+    },
+    {
+      "pair": 4,
+      "variant": "full",
+      "ready": {
+        "rss": 58164,
+        "anon": 21592,
+        "pss": 55728,
+        "binary": 34228,
+        "peak": 64624
+      },
+      "samples": 306,
+      "client_ns": 702009541,
+      "high": {
+        "rss": 195184,
+        "anon": 149332,
+        "file": 45852,
+        "shared": 0,
+        "hwm": 195184
+      },
+      "end": {
+        "rss": 190944,
+        "anon": 144836,
+        "pss": 188508,
+        "binary": 43768,
+        "peak": 195064
+      },
+      "idle": {
+        "rss": 181856,
+        "anon": 135748,
+        "pss": 179420,
+        "binary": 43768,
+        "peak": 195064
+      },
+      "peak_kib": 195064
+    },
+    {
+      "pair": 4,
+      "variant": "private",
+      "ready": {
+        "rss": 54612,
+        "anon": 18512,
+        "pss": 52177,
+        "binary": 33756,
+        "peak": 60524
+      },
+      "samples": 310,
+      "client_ns": 718038329,
+      "high": {
+        "rss": 202100,
+        "anon": 159412,
+        "file": 42688,
+        "shared": 0,
+        "hwm": 202100
+      },
+      "end": {
+        "rss": 202020,
+        "anon": 159332,
+        "pss": 199585,
+        "binary": 40348,
+        "peak": 202020
+      },
+      "idle": {
+        "rss": 175588,
+        "anon": 132900,
+        "pss": 173152,
+        "binary": 40348,
+        "peak": 201996
+      },
+      "peak_kib": 201996
+    },
+    {
+      "pair": 5,
+      "variant": "private",
+      "ready": {
+        "rss": 53428,
+        "anon": 17312,
+        "pss": 51038,
+        "binary": 33820,
+        "peak": 59320
+      },
+      "samples": 329,
+      "client_ns": 759482051,
+      "high": {
+        "rss": 202980,
+        "anon": 157328,
+        "file": 45652,
+        "shared": 0,
+        "hwm": 202980
+      },
+      "end": {
+        "rss": 202924,
+        "anon": 157272,
+        "pss": 200534,
+        "binary": 43360,
+        "peak": 202920
+      },
+      "idle": {
+        "rss": 176716,
+        "anon": 131064,
+        "pss": 174321,
+        "binary": 43360,
+        "peak": 202920
+      },
+      "peak_kib": 202920
+    },
+    {
+      "pair": 5,
+      "variant": "full",
+      "ready": {
+        "rss": 57812,
+        "anon": 21188,
+        "pss": 55338,
+        "binary": 34228,
+        "peak": 64360
+      },
+      "samples": 332,
+      "client_ns": 762468881,
+      "high": {
+        "rss": 191492,
+        "anon": 145588,
+        "file": 45904,
+        "shared": 0,
+        "hwm": 191492
+      },
+      "end": {
+        "rss": 189864,
+        "anon": 143704,
+        "pss": 187390,
+        "binary": 43768,
+        "peak": 191308
+      },
+      "idle": {
+        "rss": 181696,
+        "anon": 135536,
+        "pss": 179222,
+        "binary": 43768,
+        "peak": 191308
+      },
+      "peak_kib": 191308
+    },
+    {
+      "pair": 6,
+      "variant": "full",
+      "ready": {
+        "rss": 58276,
+        "anon": 21704,
+        "pss": 55834,
+        "binary": 34228,
+        "peak": 66728
+      },
+      "samples": 316,
+      "client_ns": 730362447,
+      "high": {
+        "rss": 191144,
+        "anon": 145484,
+        "file": 45660,
+        "shared": 0,
+        "hwm": 191144
+      },
+      "end": {
+        "rss": 190956,
+        "anon": 144784,
+        "pss": 188514,
+        "binary": 43832,
+        "peak": 190972
+      },
+      "idle": {
+        "rss": 181744,
+        "anon": 135572,
+        "pss": 179302,
+        "binary": 43832,
+        "peak": 190972
+      },
+      "peak_kib": 190972
+    },
+    {
+      "pair": 6,
+      "variant": "private",
+      "ready": {
+        "rss": 53568,
+        "anon": 17132,
+        "pss": 51154,
+        "binary": 34108,
+        "peak": 59988
+      },
+      "samples": 343,
+      "client_ns": 793012997,
+      "high": {
+        "rss": 201452,
+        "anon": 158812,
+        "file": 42640,
+        "shared": 0,
+        "hwm": 201452
+      },
+      "end": {
+        "rss": 201436,
+        "anon": 158796,
+        "pss": 199023,
+        "binary": 40316,
+        "peak": 201436
+      },
+      "idle": {
+        "rss": 175676,
+        "anon": 133036,
+        "pss": 173262,
+        "binary": 40316,
+        "peak": 201164
+      },
+      "peak_kib": 201164
+    },
+    {
+      "pair": 7,
+      "variant": "private",
+      "ready": {
+        "rss": 54540,
+        "anon": 18376,
+        "pss": 52104,
+        "binary": 33820,
+        "peak": 60464
+      },
+      "samples": 339,
+      "client_ns": 786335045,
+      "high": {
+        "rss": 203512,
+        "anon": 157876,
+        "file": 45636,
+        "shared": 0,
+        "hwm": 203512
+      },
+      "end": {
+        "rss": 203400,
+        "anon": 157764,
+        "pss": 200964,
+        "binary": 43296,
+        "peak": 203400
+      },
+      "idle": {
+        "rss": 179160,
+        "anon": 133524,
+        "pss": 176724,
+        "binary": 43296,
+        "peak": 203224
+      },
+      "peak_kib": 203224
+    },
+    {
+      "pair": 7,
+      "variant": "full",
+      "ready": {
+        "rss": 56728,
+        "anon": 20148,
+        "pss": 54349,
+        "binary": 34292,
+        "peak": 63088
+      },
+      "samples": 345,
+      "client_ns": 799983466,
+      "high": {
+        "rss": 191424,
+        "anon": 146204,
+        "file": 45220,
+        "shared": 0,
+        "hwm": 191424
+      },
+      "end": {
+        "rss": 189108,
+        "anon": 142992,
+        "pss": 186729,
+        "binary": 43832,
+        "peak": 191572
+      },
+      "idle": {
+        "rss": 181616,
+        "anon": 135500,
+        "pss": 179237,
+        "binary": 43832,
+        "peak": 191572
+      },
+      "peak_kib": 191572
+    },
+    {
+      "pair": 8,
+      "variant": "private",
+      "ready": {
+        "rss": 55432,
+        "anon": 18000,
+        "pss": 52996,
+        "binary": 35084,
+        "peak": 61216
+      },
+      "samples": 385,
+      "client_ns": 922334860,
+      "high": {
+        "rss": 175160,
+        "anon": 128400,
+        "file": 46760,
+        "shared": 0,
+        "hwm": 175160
+      },
+      "end": {
+        "rss": 175168,
+        "anon": 128408,
+        "pss": 172725,
+        "binary": 44420,
+        "peak": 175160
+      },
+      "idle": {
+        "rss": 177792,
+        "anon": 130936,
+        "pss": 175349,
+        "binary": 44516,
+        "peak": 204792
+      },
+      "peak_kib": 204792
+    },
+    {
+      "pair": 8,
+      "variant": "full",
+      "ready": {
+        "rss": 55832,
+        "anon": 19900,
+        "pss": 53373,
+        "binary": 33556,
+        "peak": 62504
+      },
+      "samples": 344,
+      "client_ns": 803526186,
+      "high": {
+        "rss": 188960,
+        "anon": 143396,
+        "file": 45564,
+        "shared": 0,
+        "hwm": 188960
+      },
+      "end": {
+        "rss": 188960,
+        "anon": 143396,
+        "pss": 186502,
+        "binary": 43192,
+        "peak": 188960
+      },
+      "idle": {
+        "rss": 180888,
+        "anon": 135324,
+        "pss": 178430,
+        "binary": 43192,
+        "peak": 188896
+      },
+      "peak_kib": 188896
+    },
+    {
+      "pair": 9,
+      "variant": "full",
+      "ready": {
+        "rss": 57760,
+        "anon": 21812,
+        "pss": 55317,
+        "binary": 33604,
+        "peak": 64240
+      },
+      "samples": 334,
+      "client_ns": 790281173,
+      "high": {
+        "rss": 190080,
+        "anon": 144932,
+        "file": 45148,
+        "shared": 0,
+        "hwm": 190080
+      },
+      "end": {
+        "rss": 189116,
+        "anon": 143648,
+        "pss": 186674,
+        "binary": 43128,
+        "peak": 189864
+      },
+      "idle": {
+        "rss": 181028,
+        "anon": 135560,
+        "pss": 178585,
+        "binary": 43128,
+        "peak": 189864
+      },
+      "peak_kib": 189864
+    },
+    {
+      "pair": 9,
+      "variant": "private",
+      "ready": {
+        "rss": 54812,
+        "anon": 17380,
+        "pss": 52369,
+        "binary": 35088,
+        "peak": 60680
+      },
+      "samples": 308,
+      "client_ns": 714613328,
+      "high": {
+        "rss": 188524,
+        "anon": 141668,
+        "file": 46856,
+        "shared": 0,
+        "hwm": 188524
+      },
+      "end": {
+        "rss": 188476,
+        "anon": 141620,
+        "pss": 186033,
+        "binary": 44516,
+        "peak": 188476
+      },
+      "idle": {
+        "rss": 180312,
+        "anon": 133456,
+        "pss": 177869,
+        "binary": 44516,
+        "peak": 188312
+      },
+      "peak_kib": 188312
+    },
+    {
+      "pair": 10,
+      "variant": "private",
+      "ready": {
+        "rss": 55564,
+        "anon": 18152,
+        "pss": 53152,
+        "binary": 35088,
+        "peak": 61412
+      },
+      "samples": 296,
+      "client_ns": 691311914,
+      "high": {
+        "rss": 188048,
+        "anon": 141212,
+        "file": 46836,
+        "shared": 0,
+        "hwm": 188048
+      },
+      "end": {
+        "rss": 187956,
+        "anon": 141120,
+        "pss": 185544,
+        "binary": 44516,
+        "peak": 187956
+      },
+      "idle": {
+        "rss": 180160,
+        "anon": 133324,
+        "pss": 177752,
+        "binary": 44516,
+        "peak": 187756
+      },
+      "peak_kib": 187756
+    },
+    {
+      "pair": 10,
+      "variant": "full",
+      "ready": {
+        "rss": 56864,
+        "anon": 20912,
+        "pss": 54428,
+        "binary": 33604,
+        "peak": 63224
+      },
+      "samples": 332,
+      "client_ns": 763294090,
+      "high": {
+        "rss": 187968,
+        "anon": 145952,
+        "file": 42016,
+        "shared": 0,
+        "hwm": 187968
+      },
+      "end": {
+        "rss": 186528,
+        "anon": 144128,
+        "pss": 184092,
+        "binary": 40056,
+        "peak": 187772
+      },
+      "idle": {
+        "rss": 178288,
+        "anon": 135888,
+        "pss": 175852,
+        "binary": 40056,
+        "peak": 187772
+      },
+      "peak_kib": 187772
+    },
+    {
+      "pair": 11,
+      "variant": "full",
+      "ready": {
+        "rss": 57600,
+        "anon": 21600,
+        "pss": 55144,
+        "binary": 33604,
+        "peak": 63968
+      },
+      "samples": 341,
+      "client_ns": 793148782,
+      "high": {
+        "rss": 189664,
+        "anon": 145168,
+        "file": 44496,
+        "shared": 0,
+        "hwm": 189664
+      },
+      "end": {
+        "rss": 189132,
+        "anon": 143612,
+        "pss": 186676,
+        "binary": 43128,
+        "peak": 189480
+      },
+      "idle": {
+        "rss": 181056,
+        "anon": 135536,
+        "pss": 178600,
+        "binary": 43128,
+        "peak": 189480
+      },
+      "peak_kib": 189480
+    },
+    {
+      "pair": 11,
+      "variant": "private",
+      "ready": {
+        "rss": 54872,
+        "anon": 17484,
+        "pss": 52475,
+        "binary": 35088,
+        "peak": 61164
+      },
+      "samples": 376,
+      "client_ns": 902992264,
+      "high": {
+        "rss": 187500,
+        "anon": 140688,
+        "file": 46812,
+        "shared": 0,
+        "hwm": 187500
+      },
+      "end": {
+        "rss": 187356,
+        "anon": 140544,
+        "pss": 184952,
+        "binary": 44516,
+        "peak": 187344
+      },
+      "idle": {
+        "rss": 177588,
+        "anon": 130776,
+        "pss": 175185,
+        "binary": 44516,
+        "peak": 187252
+      },
+      "peak_kib": 187252
+    },
+    {
+      "pair": 12,
+      "variant": "private",
+      "ready": {
+        "rss": 55476,
+        "anon": 18044,
+        "pss": 53033,
+        "binary": 35088,
+        "peak": 61404
+      },
+      "samples": 393,
+      "client_ns": 934004055,
+      "high": {
+        "rss": 204572,
+        "anon": 157716,
+        "file": 46856,
+        "shared": 0,
+        "hwm": 204572
+      },
+      "end": {
+        "rss": 204440,
+        "anon": 157584,
+        "pss": 201997,
+        "binary": 44516,
+        "peak": 204448
+      },
+      "idle": {
+        "rss": 178004,
+        "anon": 131148,
+        "pss": 175564,
+        "binary": 44516,
+        "peak": 204448
+      },
+      "peak_kib": 204448
+    },
+    {
+      "pair": 12,
+      "variant": "full",
+      "ready": {
+        "rss": 55956,
+        "anon": 20056,
+        "pss": 53520,
+        "binary": 33556,
+        "peak": 62440
+      },
+      "samples": 440,
+      "client_ns": 1050167473,
+      "high": {
+        "rss": 189752,
+        "anon": 145308,
+        "file": 44444,
+        "shared": 0,
+        "hwm": 189752
+      },
+      "end": {
+        "rss": 188928,
+        "anon": 143460,
+        "pss": 186492,
+        "binary": 43128,
+        "peak": 189608
+      },
+      "idle": {
+        "rss": 178232,
+        "anon": 132764,
+        "pss": 175796,
+        "binary": 43128,
+        "peak": 189608
+      },
+      "peak_kib": 189608
+    },
+    {
+      "pair": 13,
+      "variant": "full",
+      "ready": {
+        "rss": 56120,
+        "anon": 20220,
+        "pss": 53684,
+        "binary": 33556,
+        "peak": 62564
+      },
+      "samples": 359,
+      "client_ns": 841077272,
+      "high": {
+        "rss": 189992,
+        "anon": 145164,
+        "file": 44828,
+        "shared": 0,
+        "hwm": 189992
+      },
+      "end": {
+        "rss": 189184,
+        "anon": 143716,
+        "pss": 186748,
+        "binary": 43128,
+        "peak": 190636
+      },
+      "idle": {
+        "rss": 178128,
+        "anon": 132660,
+        "pss": 175692,
+        "binary": 43128,
+        "peak": 190636
+      },
+      "peak_kib": 190636
+    },
+    {
+      "pair": 13,
+      "variant": "private",
+      "ready": {
+        "rss": 56292,
+        "anon": 18860,
+        "pss": 53856,
+        "binary": 35088,
+        "peak": 62164
+      },
+      "samples": 360,
+      "client_ns": 844599141,
+      "high": {
+        "rss": 188224,
+        "anon": 141304,
+        "file": 46920,
+        "shared": 0,
+        "hwm": 188224
+      },
+      "end": {
+        "rss": 188224,
+        "anon": 141304,
+        "pss": 185788,
+        "binary": 44580,
+        "peak": 188224
+      },
+      "idle": {
+        "rss": 177688,
+        "anon": 130768,
+        "pss": 175250,
+        "binary": 44580,
+        "peak": 188016
+      },
+      "peak_kib": 188016
+    },
+    {
+      "pair": 14,
+      "variant": "private",
+      "ready": {
+        "rss": 55792,
+        "anon": 18376,
+        "pss": 53380,
+        "binary": 35088,
+        "peak": 61556
+      },
+      "samples": 524,
+      "client_ns": 1392631450,
+      "high": {
+        "rss": 205412,
+        "anon": 158572,
+        "file": 46840,
+        "shared": 0,
+        "hwm": 205412
+      },
+      "end": {
+        "rss": 205272,
+        "anon": 158432,
+        "pss": 202857,
+        "binary": 44516,
+        "peak": 205272
+      },
+      "idle": {
+        "rss": 177448,
+        "anon": 130608,
+        "pss": 175037,
+        "binary": 44516,
+        "peak": 205272
+      },
+      "peak_kib": 205272
+    },
+    {
+      "pair": 14,
+      "variant": "full",
+      "ready": {
+        "rss": 56904,
+        "anon": 21060,
+        "pss": 54520,
+        "binary": 33556,
+        "peak": 63360
+      },
+      "samples": 436,
+      "client_ns": 1054124600,
+      "high": {
+        "rss": 189012,
+        "anon": 143600,
+        "file": 45412,
+        "shared": 0,
+        "hwm": 189012
+      },
+      "end": {
+        "rss": 188800,
+        "anon": 143388,
+        "pss": 186420,
+        "binary": 43128,
+        "peak": 188924
+      },
+      "idle": {
+        "rss": 178764,
+        "anon": 133352,
+        "pss": 176384,
+        "binary": 43128,
+        "peak": 188924
+      },
+      "peak_kib": 188924
+    },
+    {
+      "pair": 15,
+      "variant": "full",
+      "ready": {
+        "rss": 56724,
+        "anon": 20944,
+        "pss": 54344,
+        "binary": 33492,
+        "peak": 63272
+      },
+      "samples": 348,
+      "client_ns": 802198269,
+      "high": {
+        "rss": 190572,
+        "anon": 145416,
+        "file": 45156,
+        "shared": 0,
+        "hwm": 190572
+      },
+      "end": {
+        "rss": 189772,
+        "anon": 144360,
+        "pss": 187392,
+        "binary": 43128,
+        "peak": 190396
+      },
+      "idle": {
+        "rss": 178040,
+        "anon": 132628,
+        "pss": 175660,
+        "binary": 43128,
+        "peak": 190396
+      },
+      "peak_kib": 190396
+    },
+    {
+      "pair": 15,
+      "variant": "private",
+      "ready": {
+        "rss": 56040,
+        "anon": 18604,
+        "pss": 53615,
+        "binary": 35088,
+        "peak": 61916
+      },
+      "samples": 334,
+      "client_ns": 776789849,
+      "high": {
+        "rss": 206724,
+        "anon": 159864,
+        "file": 46860,
+        "shared": 0,
+        "hwm": 206724
+      },
+      "end": {
+        "rss": 206724,
+        "anon": 159864,
+        "pss": 204299,
+        "binary": 44516,
+        "peak": 206724
+      },
+      "idle": {
+        "rss": 179872,
+        "anon": 133012,
+        "pss": 177447,
+        "binary": 44516,
+        "peak": 206480
+      },
+      "peak_kib": 206480
+    },
+    {
+      "pair": 16,
+      "variant": "full",
+      "ready": {
+        "rss": 56172,
+        "anon": 20268,
+        "pss": 53722,
+        "binary": 33556,
+        "peak": 62656
+      },
+      "samples": 433,
+      "client_ns": 1070548214,
+      "high": {
+        "rss": 189368,
+        "anon": 143900,
+        "file": 45468,
+        "shared": 0,
+        "hwm": 189368
+      },
+      "end": {
+        "rss": 189244,
+        "anon": 143776,
+        "pss": 186796,
+        "binary": 43124,
+        "peak": 189368
+      },
+      "idle": {
+        "rss": 178648,
+        "anon": 133180,
+        "pss": 176197,
+        "binary": 43124,
+        "peak": 189196
+      },
+      "peak_kib": 189196
+    },
+    {
+      "pair": 16,
+      "variant": "private",
+      "ready": {
+        "rss": 56572,
+        "anon": 18356,
+        "pss": 54122,
+        "binary": 35868,
+        "peak": 62656
+      },
+      "samples": 431,
+      "client_ns": 1045748756,
+      "high": {
+        "rss": 206988,
+        "anon": 159112,
+        "file": 47876,
+        "shared": 0,
+        "hwm": 206988
+      },
+      "end": {
+        "rss": 206628,
+        "anon": 158752,
+        "pss": 204179,
+        "binary": 45532,
+        "peak": 206708
+      },
+      "idle": {
+        "rss": 178788,
+        "anon": 130912,
+        "pss": 176340,
+        "binary": 45532,
+        "peak": 206708
+      },
+      "peak_kib": 206708
+    },
+    {
+      "pair": 17,
+      "variant": "private",
+      "ready": {
+        "rss": 55724,
+        "anon": 17664,
+        "pss": 53303,
+        "binary": 35740,
+        "peak": 61620
+      },
+      "samples": 396,
+      "client_ns": 970156809,
+      "high": {
+        "rss": 206308,
+        "anon": 158460,
+        "file": 47848,
+        "shared": 0,
+        "hwm": 206308
+      },
+      "end": {
+        "rss": 206336,
+        "anon": 158488,
+        "pss": 203910,
+        "binary": 45532,
+        "peak": 206308
+      },
+      "idle": {
+        "rss": 178348,
+        "anon": 130500,
+        "pss": 175925,
+        "binary": 45532,
+        "peak": 206136
+      },
+      "peak_kib": 206136
+    },
+    {
+      "pair": 17,
+      "variant": "full",
+      "ready": {
+        "rss": 55944,
+        "anon": 20092,
+        "pss": 53548,
+        "binary": 33556,
+        "peak": 65368
+      },
+      "samples": 430,
+      "client_ns": 1055544352,
+      "high": {
+        "rss": 185472,
+        "anon": 143176,
+        "file": 42296,
+        "shared": 0,
+        "hwm": 185472
+      },
+      "end": {
+        "rss": 185284,
+        "anon": 142988,
+        "pss": 182888,
+        "binary": 40004,
+        "peak": 185284
+      },
+      "idle": {
+        "rss": 175116,
+        "anon": 132820,
+        "pss": 172717,
+        "binary": 40004,
+        "peak": 185188
+      },
+      "peak_kib": 185188
+    },
+    {
+      "pair": 18,
+      "variant": "full",
+      "ready": {
+        "rss": 56104,
+        "anon": 20156,
+        "pss": 53654,
+        "binary": 33604,
+        "peak": 62528
+      },
+      "samples": 460,
+      "client_ns": 1124640334,
+      "high": {
+        "rss": 189480,
+        "anon": 144016,
+        "file": 45464,
+        "shared": 0,
+        "hwm": 189480
+      },
+      "end": {
+        "rss": 189392,
+        "anon": 143928,
+        "pss": 186942,
+        "binary": 43124,
+        "peak": 189392
+      },
+      "idle": {
+        "rss": 178084,
+        "anon": 132620,
+        "pss": 175634,
+        "binary": 43124,
+        "peak": 189244
+      },
+      "peak_kib": 189244
+    },
+    {
+      "pair": 18,
+      "variant": "private",
+      "ready": {
+        "rss": 55668,
+        "anon": 17436,
+        "pss": 53260,
+        "binary": 35932,
+        "peak": 61624
+      },
+      "samples": 473,
+      "client_ns": 1172807705,
+      "high": {
+        "rss": 206080,
+        "anon": 158252,
+        "file": 47828,
+        "shared": 0,
+        "hwm": 206080
+      },
+      "end": {
+        "rss": 206080,
+        "anon": 158252,
+        "pss": 203671,
+        "binary": 45532,
+        "peak": 206080
+      },
+      "idle": {
+        "rss": 178664,
+        "anon": 130836,
+        "pss": 176256,
+        "binary": 45532,
+        "peak": 205852
+      },
+      "peak_kib": 205852
+    },
+    {
+      "pair": 19,
+      "variant": "private",
+      "ready": {
+        "rss": 56992,
+        "anon": 18852,
+        "pss": 54583,
+        "binary": 35836,
+        "peak": 62936
+      },
+      "samples": 425,
+      "client_ns": 1033754696,
+      "high": {
+        "rss": 205156,
+        "anon": 157328,
+        "file": 47828,
+        "shared": 0,
+        "hwm": 205156
+      },
+      "end": {
+        "rss": 205156,
+        "anon": 157328,
+        "pss": 202748,
+        "binary": 45532,
+        "peak": 205156
+      },
+      "idle": {
+        "rss": 178820,
+        "anon": 130992,
+        "pss": 176412,
+        "binary": 45532,
+        "peak": 205004
+      },
+      "peak_kib": 205004
+    },
+    {
+      "pair": 19,
+      "variant": "full",
+      "ready": {
+        "rss": 55960,
+        "anon": 20060,
+        "pss": 53509,
+        "binary": 33556,
+        "peak": 62368
+      },
+      "samples": 438,
+      "client_ns": 1073211393,
+      "high": {
+        "rss": 189128,
+        "anon": 143664,
+        "file": 45464,
+        "shared": 0,
+        "hwm": 189128
+      },
+      "end": {
+        "rss": 189208,
+        "anon": 143744,
+        "pss": 186759,
+        "binary": 43124,
+        "peak": 189128
+      },
+      "idle": {
+        "rss": 182852,
+        "anon": 137388,
+        "pss": 180402,
+        "binary": 43124,
+        "peak": 189088
+      },
+      "peak_kib": 189088
+    },
+    {
+      "pair": 20,
+      "variant": "full",
+      "ready": {
+        "rss": 55852,
+        "anon": 20016,
+        "pss": 53402,
+        "binary": 33492,
+        "peak": 66056
+      },
+      "samples": 458,
+      "client_ns": 1116026828,
+      "high": {
+        "rss": 188612,
+        "anon": 144172,
+        "file": 44440,
+        "shared": 0,
+        "hwm": 188612
+      },
+      "end": {
+        "rss": 188196,
+        "anon": 142732,
+        "pss": 185746,
+        "binary": 43124,
+        "peak": 188428
+      },
+      "idle": {
+        "rss": 178128,
+        "anon": 132664,
+        "pss": 175679,
+        "binary": 43124,
+        "peak": 188428
+      },
+      "peak_kib": 188428
+    },
+    {
+      "pair": 20,
+      "variant": "private",
+      "ready": {
+        "rss": 56636,
+        "anon": 18620,
+        "pss": 54190,
+        "binary": 35676,
+        "peak": 62588
+      },
+      "samples": 422,
+      "client_ns": 1016346856,
+      "high": {
+        "rss": 204040,
+        "anon": 159148,
+        "file": 44892,
+        "shared": 0,
+        "hwm": 204040
+      },
+      "end": {
+        "rss": 203168,
+        "anon": 158276,
+        "pss": 200727,
+        "binary": 42556,
+        "peak": 203772
+      },
+      "idle": {
+        "rss": 175992,
+        "anon": 131100,
+        "pss": 173551,
+        "binary": 42556,
+        "peak": 203772
+      },
+      "peak_kib": 203772
+    },
+    {
+      "pair": 21,
+      "variant": "private",
+      "ready": {
+        "rss": 56504,
+        "anon": 18400,
+        "pss": 54099,
+        "binary": 35804,
+        "peak": 62400
+      },
+      "samples": 500,
+      "client_ns": 1267880636,
+      "high": {
+        "rss": 202992,
+        "anon": 158140,
+        "file": 44852,
+        "shared": 0,
+        "hwm": 202992
+      },
+      "end": {
+        "rss": 203020,
+        "anon": 158168,
+        "pss": 200615,
+        "binary": 42556,
+        "peak": 202992
+      },
+      "idle": {
+        "rss": 175408,
+        "anon": 130556,
+        "pss": 173010,
+        "binary": 42556,
+        "peak": 202844
+      },
+      "peak_kib": 202844
+    },
+    {
+      "pair": 21,
+      "variant": "full",
+      "ready": {
+        "rss": 57712,
+        "anon": 21908,
+        "pss": 55302,
+        "binary": 33492,
+        "peak": 65896
+      },
+      "samples": 480,
+      "client_ns": 1198635565,
+      "high": {
+        "rss": 189304,
+        "anon": 143808,
+        "file": 45496,
+        "shared": 0,
+        "hwm": 189304
+      },
+      "end": {
+        "rss": 189208,
+        "anon": 143712,
+        "pss": 186799,
+        "binary": 43188,
+        "peak": 189208
+      },
+      "idle": {
+        "rss": 178096,
+        "anon": 132600,
+        "pss": 175687,
+        "binary": 43188,
+        "peak": 189204
+      },
+      "peak_kib": 189204
+    },
+    {
+      "pair": 22,
+      "variant": "full",
+      "ready": {
+        "rss": 57504,
+        "anon": 21712,
+        "pss": 55113,
+        "binary": 33492,
+        "peak": 65756
+      },
+      "samples": 366,
+      "client_ns": 852711519,
+      "high": {
+        "rss": 189396,
+        "anon": 145000,
+        "file": 44396,
+        "shared": 0,
+        "hwm": 189396
+      },
+      "end": {
+        "rss": 189312,
+        "anon": 143892,
+        "pss": 186921,
+        "binary": 43124,
+        "peak": 189624
+      },
+      "idle": {
+        "rss": 178496,
+        "anon": 133076,
+        "pss": 176105,
+        "binary": 43124,
+        "peak": 189624
+      },
+      "peak_kib": 189624
+    },
+    {
+      "pair": 22,
+      "variant": "private",
+      "ready": {
+        "rss": 56372,
+        "anon": 18316,
+        "pss": 53935,
+        "binary": 35708,
+        "peak": 62256
+      },
+      "samples": 332,
+      "client_ns": 778467927,
+      "high": {
+        "rss": 207220,
+        "anon": 159344,
+        "file": 47876,
+        "shared": 0,
+        "hwm": 207220
+      },
+      "end": {
+        "rss": 207220,
+        "anon": 159344,
+        "pss": 204783,
+        "binary": 45532,
+        "peak": 207220
+      },
+      "idle": {
+        "rss": 181180,
+        "anon": 133304,
+        "pss": 178737,
+        "binary": 45532,
+        "peak": 207004
+      },
+      "peak_kib": 207004
+    },
+    {
+      "pair": 23,
+      "variant": "private",
+      "ready": {
+        "rss": 55544,
+        "anon": 17456,
+        "pss": 53107,
+        "binary": 35740,
+        "peak": 61380
+      },
+      "samples": 299,
+      "client_ns": 686318586,
+      "high": {
+        "rss": 206476,
+        "anon": 158600,
+        "file": 47876,
+        "shared": 0,
+        "hwm": 206476
+      },
+      "end": {
+        "rss": 206476,
+        "anon": 158600,
+        "pss": 204039,
+        "binary": 45532,
+        "peak": 206476
+      },
+      "idle": {
+        "rss": 180828,
+        "anon": 132952,
+        "pss": 178391,
+        "binary": 45532,
+        "peak": 206308
+      },
+      "peak_kib": 206308
+    },
+    {
+      "pair": 23,
+      "variant": "full",
+      "ready": {
+        "rss": 56772,
+        "anon": 20932,
+        "pss": 54336,
+        "binary": 33492,
+        "peak": 63092
+      },
+      "samples": 321,
+      "client_ns": 741759783,
+      "high": {
+        "rss": 189120,
+        "anon": 144356,
+        "file": 44764,
+        "shared": 0,
+        "hwm": 189120
+      },
+      "end": {
+        "rss": 188208,
+        "anon": 142740,
+        "pss": 185771,
+        "binary": 43124,
+        "peak": 188980
+      },
+      "idle": {
+        "rss": 181248,
+        "anon": 135780,
+        "pss": 178801,
+        "binary": 43124,
+        "peak": 188980
+      },
+      "peak_kib": 188980
+    },
+    {
+      "pair": 24,
+      "variant": "private",
+      "ready": {
+        "rss": 56784,
+        "anon": 18760,
+        "pss": 54339,
+        "binary": 35676,
+        "peak": 62760
+      },
+      "samples": 546,
+      "client_ns": 1420234517,
+      "high": {
+        "rss": 202136,
+        "anon": 157844,
+        "file": 44292,
+        "shared": 0,
+        "hwm": 202136
+      },
+      "end": {
+        "rss": 202136,
+        "anon": 157844,
+        "pss": 199687,
+        "binary": 41948,
+        "peak": 202136
+      },
+      "idle": {
+        "rss": 174644,
+        "anon": 130288,
+        "pss": 172199,
+        "binary": 42012,
+        "peak": 201868
+      },
+      "peak_kib": 201868
+    },
+    {
+      "pair": 24,
+      "variant": "full",
+      "ready": {
+        "rss": 55756,
+        "anon": 20100,
+        "pss": 53236,
+        "binary": 33224,
+        "peak": 65824
+      },
+      "samples": 570,
+      "client_ns": 1516915526,
+      "high": {
+        "rss": 187916,
+        "anon": 142440,
+        "file": 45476,
+        "shared": 0,
+        "hwm": 187916
+      },
+      "end": {
+        "rss": 187916,
+        "anon": 142440,
+        "pss": 185385,
+        "binary": 43048,
+        "peak": 187916
+      },
+      "idle": {
+        "rss": 177848,
+        "anon": 132372,
+        "pss": 175334,
+        "binary": 43048,
+        "peak": 187660
+      },
+      "peak_kib": 187660
+    },
+    {
+      "pair": 25,
+      "variant": "full",
+      "ready": {
+        "rss": 56192,
+        "anon": 20268,
+        "pss": 53739,
+        "binary": 33576,
+        "peak": 62624
+      },
+      "samples": 616,
+      "client_ns": 1670982735,
+      "high": {
+        "rss": 187880,
+        "anon": 142336,
+        "file": 45544,
+        "shared": 0,
+        "hwm": 187880
+      },
+      "end": {
+        "rss": 183464,
+        "anon": 137920,
+        "pss": 181010,
+        "binary": 43200,
+        "peak": 187736
+      },
+      "idle": {
+        "rss": 179904,
+        "anon": 134360,
+        "pss": 177451,
+        "binary": 43200,
+        "peak": 187736
+      },
+      "peak_kib": 187736
+    },
+    {
+      "pair": 25,
+      "variant": "private",
+      "ready": {
+        "rss": 56808,
+        "anon": 18744,
+        "pss": 54378,
+        "binary": 35740,
+        "peak": 62700
+      },
+      "samples": 613,
+      "client_ns": 1644047068,
+      "high": {
+        "rss": 206000,
+        "anon": 158596,
+        "file": 47404,
+        "shared": 0,
+        "hwm": 206000
+      },
+      "end": {
+        "rss": 204244,
+        "anon": 156840,
+        "pss": 201814,
+        "binary": 45084,
+        "peak": 205804
+      },
+      "idle": {
+        "rss": 177812,
+        "anon": 130344,
+        "pss": 175381,
+        "binary": 45148,
+        "peak": 205804
+      },
+      "peak_kib": 205804
+    },
+    {
+      "pair": 26,
+      "variant": "private",
+      "ready": {
+        "rss": 55812,
+        "anon": 17600,
+        "pss": 53360,
+        "binary": 35868,
+        "peak": 61828
+      },
+      "samples": 540,
+      "client_ns": 1448090605,
+      "high": {
+        "rss": 187472,
+        "anon": 140144,
+        "file": 47328,
+        "shared": 0,
+        "hwm": 187472
+      },
+      "end": {
+        "rss": 187492,
+        "anon": 140164,
+        "pss": 185039,
+        "binary": 44988,
+        "peak": 187468
+      },
+      "idle": {
+        "rss": 183608,
+        "anon": 136248,
+        "pss": 181154,
+        "binary": 45020,
+        "peak": 187900
+      },
+      "peak_kib": 187900
+    },
+    {
+      "pair": 26,
+      "variant": "full",
+      "ready": {
+        "rss": 56716,
+        "anon": 20860,
+        "pss": 54262,
+        "binary": 33512,
+        "peak": 63080
+      },
+      "samples": 566,
+      "client_ns": 1538752952,
+      "high": {
+        "rss": 188100,
+        "anon": 142624,
+        "file": 45476,
+        "shared": 0,
+        "hwm": 188100
+      },
+      "end": {
+        "rss": 188100,
+        "anon": 142624,
+        "pss": 185647,
+        "binary": 43136,
+        "peak": 188100
+      },
+      "idle": {
+        "rss": 178032,
+        "anon": 132556,
+        "pss": 175578,
+        "binary": 43136,
+        "peak": 187972
+      },
+      "peak_kib": 187972
+    },
+    {
+      "pair": 27,
+      "variant": "full",
+      "ready": {
+        "rss": 64536,
+        "anon": 21888,
+        "pss": 62091,
+        "binary": 33640,
+        "peak": 64452
+      },
+      "samples": 574,
+      "client_ns": 1526186560,
+      "high": {
+        "rss": 189196,
+        "anon": 143716,
+        "file": 45480,
+        "shared": 0,
+        "hwm": 189196
+      },
+      "end": {
+        "rss": 189212,
+        "anon": 143732,
+        "pss": 186766,
+        "binary": 43136,
+        "peak": 189192
+      },
+      "idle": {
+        "rss": 182336,
+        "anon": 136856,
+        "pss": 179890,
+        "binary": 43136,
+        "peak": 189068
+      },
+      "peak_kib": 189068
+    },
+    {
+      "pair": 27,
+      "variant": "private",
+      "ready": {
+        "rss": 56288,
+        "anon": 18384,
+        "pss": 53853,
+        "binary": 35580,
+        "peak": 62248
+      },
+      "samples": 530,
+      "client_ns": 1363600086,
+      "high": {
+        "rss": 206652,
+        "anon": 159280,
+        "file": 47372,
+        "shared": 0,
+        "hwm": 206652
+      },
+      "end": {
+        "rss": 206560,
+        "anon": 159188,
+        "pss": 204125,
+        "binary": 45052,
+        "peak": 206560
+      },
+      "idle": {
+        "rss": 177912,
+        "anon": 130476,
+        "pss": 175479,
+        "binary": 45116,
+        "peak": 206632
+      },
+      "peak_kib": 206632
+    },
+    {
+      "pair": 28,
+      "variant": "private",
+      "ready": {
+        "rss": 61512,
+        "anon": 17356,
+        "pss": 59061,
+        "binary": 35804,
+        "peak": 61892
+      },
+      "samples": 572,
+      "client_ns": 1544889535,
+      "high": {
+        "rss": 204900,
+        "anon": 157608,
+        "file": 47292,
+        "shared": 0,
+        "hwm": 204900
+      },
+      "end": {
+        "rss": 204900,
+        "anon": 157576,
+        "pss": 202451,
+        "binary": 44988,
+        "peak": 204980
+      },
+      "idle": {
+        "rss": 178120,
+        "anon": 130732,
+        "pss": 175669,
+        "binary": 45052,
+        "peak": 204980
+      },
+      "peak_kib": 204980
+    },
+    {
+      "pair": 28,
+      "variant": "full",
+      "ready": {
+        "rss": 56008,
+        "anon": 19960,
+        "pss": 53553,
+        "binary": 33704,
+        "peak": 66024
+      },
+      "samples": 571,
+      "client_ns": 1521798493,
+      "high": {
+        "rss": 187588,
+        "anon": 142112,
+        "file": 45476,
+        "shared": 0,
+        "hwm": 187588
+      },
+      "end": {
+        "rss": 187456,
+        "anon": 141980,
+        "pss": 185001,
+        "binary": 43136,
+        "peak": 187456
+      },
+      "idle": {
+        "rss": 177752,
+        "anon": 132276,
+        "pss": 175297,
+        "binary": 43136,
+        "peak": 187332
+      },
+      "peak_kib": 187332
+    },
+    {
+      "pair": 29,
+      "variant": "full",
+      "ready": {
+        "rss": 57556,
+        "anon": 21756,
+        "pss": 55157,
+        "binary": 33512,
+        "peak": 65840
+      },
+      "samples": 587,
+      "client_ns": 1590610314,
+      "high": {
+        "rss": 188524,
+        "anon": 142848,
+        "file": 45676,
+        "shared": 0,
+        "hwm": 188524
+      },
+      "end": {
+        "rss": 188628,
+        "anon": 142952,
+        "pss": 186229,
+        "binary": 43392,
+        "peak": 188532
+      },
+      "idle": {
+        "rss": 182572,
+        "anon": 136896,
+        "pss": 180175,
+        "binary": 43392,
+        "peak": 188440
+      },
+      "peak_kib": 188440
+    },
+    {
+      "pair": 29,
+      "variant": "private",
+      "ready": {
+        "rss": 55372,
+        "anon": 17364,
+        "pss": 52889,
+        "binary": 35612,
+        "peak": 61848
+      },
+      "samples": 564,
+      "client_ns": 1535200572,
+      "high": {
+        "rss": 205424,
+        "anon": 157980,
+        "file": 47444,
+        "shared": 0,
+        "hwm": 205424
+      },
+      "end": {
+        "rss": 204040,
+        "anon": 156596,
+        "pss": 201556,
+        "binary": 45052,
+        "peak": 205424
+      },
+      "idle": {
+        "rss": 178612,
+        "anon": 131104,
+        "pss": 176128,
+        "binary": 45116,
+        "peak": 205276
+      },
+      "peak_kib": 205276
+    },
+    {
+      "pair": 30,
+      "variant": "private",
+      "ready": {
+        "rss": 55628,
+        "anon": 17744,
+        "pss": 53211,
+        "binary": 35580,
+        "peak": 61476
+      },
+      "samples": 565,
+      "client_ns": 1556285251,
+      "high": {
+        "rss": 204772,
+        "anon": 157420,
+        "file": 47352,
+        "shared": 0,
+        "hwm": 204780
+      },
+      "end": {
+        "rss": 204772,
+        "anon": 157420,
+        "pss": 202359,
+        "binary": 45052,
+        "peak": 204780
+      },
+      "idle": {
+        "rss": 178188,
+        "anon": 130772,
+        "pss": 175775,
+        "binary": 45116,
+        "peak": 204780
+      },
+      "peak_kib": 204780
+    },
+    {
+      "pair": 30,
+      "variant": "full",
+      "ready": {
+        "rss": 55996,
+        "anon": 20076,
+        "pss": 53549,
+        "binary": 33576,
+        "peak": 65104
+      },
+      "samples": 492,
+      "client_ns": 1244815826,
+      "high": {
+        "rss": 188184,
+        "anon": 142708,
+        "file": 45476,
+        "shared": 0,
+        "hwm": 188184
+      },
+      "end": {
+        "rss": 188136,
+        "anon": 142660,
+        "pss": 185689,
+        "binary": 43136,
+        "peak": 188136
+      },
+      "idle": {
+        "rss": 177872,
+        "anon": 132396,
+        "pss": 175425,
+        "binary": 43136,
+        "peak": 188136
+      },
+      "peak_kib": 188136
+    },
+    {
+      "pair": 31,
+      "variant": "full",
+      "ready": {
+        "rss": 56012,
+        "anon": 20092,
+        "pss": 53565,
+        "binary": 33576,
+        "peak": 65064
+      },
+      "samples": 512,
+      "client_ns": 1279867592,
+      "high": {
+        "rss": 188748,
+        "anon": 144136,
+        "file": 44612,
+        "shared": 0,
+        "hwm": 188748
+      },
+      "end": {
+        "rss": 188604,
+        "anon": 143128,
+        "pss": 186157,
+        "binary": 43136,
+        "peak": 188700
+      },
+      "idle": {
+        "rss": 178204,
+        "anon": 132728,
+        "pss": 175758,
+        "binary": 43136,
+        "peak": 188700
+      },
+      "peak_kib": 188700
+    },
+    {
+      "pair": 31,
+      "variant": "private",
+      "ready": {
+        "rss": 55608,
+        "anon": 17364,
+        "pss": 53162,
+        "binary": 35900,
+        "peak": 61764
+      },
+      "samples": 446,
+      "client_ns": 1087740647,
+      "high": {
+        "rss": 204976,
+        "anon": 157648,
+        "file": 47328,
+        "shared": 0,
+        "hwm": 204976
+      },
+      "end": {
+        "rss": 204976,
+        "anon": 157648,
+        "pss": 202530,
+        "binary": 44988,
+        "peak": 204976
+      },
+      "idle": {
+        "rss": 178204,
+        "anon": 130812,
+        "pss": 175758,
+        "binary": 45052,
+        "peak": 204936
+      },
+      "peak_kib": 204936
+    }
+  ],
+  "controls": [
+    {
+      "pair": 0,
+      "variant": "full",
+      "peak_kib": 191220,
+      "client_ns": 711960427
+    },
+    {
+      "pair": 0,
+      "variant": "private",
+      "peak_kib": 201260,
+      "client_ns": 904660168
+    },
+    {
+      "pair": 1,
+      "variant": "private",
+      "peak_kib": 185948,
+      "client_ns": 823832432
+    },
+    {
+      "pair": 1,
+      "variant": "full",
+      "peak_kib": 190944,
+      "client_ns": 781531028
+    },
+    {
+      "pair": 2,
+      "variant": "full",
+      "peak_kib": 191256,
+      "client_ns": 779721957
+    },
+    {
+      "pair": 2,
+      "variant": "private",
+      "peak_kib": 204252,
+      "client_ns": 823914416
+    },
+    {
+      "pair": 3,
+      "variant": "private",
+      "peak_kib": 204812,
+      "client_ns": 914964787
+    },
+    {
+      "pair": 3,
+      "variant": "full",
+      "peak_kib": 189392,
+      "client_ns": 808145167
+    },
+    {
+      "pair": 4,
+      "variant": "private",
+      "peak_kib": 205320,
+      "client_ns": 888114673
+    },
+    {
+      "pair": 4,
+      "variant": "full",
+      "peak_kib": 187364,
+      "client_ns": 1176675845
+    },
+    {
+      "pair": 5,
+      "variant": "full",
+      "peak_kib": 191200,
+      "client_ns": 1205616446
+    },
+    {
+      "pair": 5,
+      "variant": "private",
+      "peak_kib": 175824,
+      "client_ns": 1121498483
+    },
+    {
+      "pair": 6,
+      "variant": "private",
+      "peak_kib": 187644,
+      "client_ns": 1316621800
+    },
+    {
+      "pair": 6,
+      "variant": "full",
+      "peak_kib": 188604,
+      "client_ns": 1331984885
+    },
+    {
+      "pair": 7,
+      "variant": "full",
+      "peak_kib": 188672,
+      "client_ns": 1340764345
+    },
+    {
+      "pair": 7,
+      "variant": "private",
+      "peak_kib": 200008,
+      "client_ns": 1230314134
+    },
+    {
+      "pair": 8,
+      "variant": "full",
+      "peak_kib": 191876,
+      "client_ns": 725340332
+    },
+    {
+      "pair": 8,
+      "variant": "private",
+      "peak_kib": 189720,
+      "client_ns": 735730799
+    },
+    {
+      "pair": 9,
+      "variant": "private",
+      "peak_kib": 206336,
+      "client_ns": 716099258
+    },
+    {
+      "pair": 9,
+      "variant": "full",
+      "peak_kib": 189572,
+      "client_ns": 863717200
+    },
+    {
+      "pair": 10,
+      "variant": "full",
+      "peak_kib": 188848,
+      "client_ns": 788099041
+    },
+    {
+      "pair": 10,
+      "variant": "private",
+      "peak_kib": 206484,
+      "client_ns": 736064971
+    },
+    {
+      "pair": 11,
+      "variant": "private",
+      "peak_kib": 203136,
+      "client_ns": 706565599
+    },
+    {
+      "pair": 11,
+      "variant": "full",
+      "peak_kib": 191660,
+      "client_ns": 777142429
+    },
+    {
+      "pair": 12,
+      "variant": "private",
+      "peak_kib": 203388,
+      "client_ns": 1147934209
+    },
+    {
+      "pair": 12,
+      "variant": "full",
+      "peak_kib": 189716,
+      "client_ns": 1062013006
+    },
+    {
+      "pair": 13,
+      "variant": "full",
+      "peak_kib": 188420,
+      "client_ns": 1161732753
+    },
+    {
+      "pair": 13,
+      "variant": "private",
+      "peak_kib": 205308,
+      "client_ns": 1086526370
+    },
+    {
+      "pair": 14,
+      "variant": "private",
+      "peak_kib": 205652,
+      "client_ns": 1081173750
+    },
+    {
+      "pair": 14,
+      "variant": "full",
+      "peak_kib": 188532,
+      "client_ns": 1081903691
+    },
+    {
+      "pair": 15,
+      "variant": "full",
+      "peak_kib": 189348,
+      "client_ns": 1131659079
+    },
+    {
+      "pair": 15,
+      "variant": "private",
+      "peak_kib": 205260,
+      "client_ns": 1037385147
+    }
+  ]
+}

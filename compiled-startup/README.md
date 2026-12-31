@@ -1,5 +1,7 @@
 # Compiled startup on Linux
 
+See [Linux restart memory](RESTART_RSS.md) for anonymous and file-backed RSS with private maps.
+
 See [signed dependency map results](SIGNED_MAPS.md) for the production CLI comparison, including compilation costs.
 
 See [private dependency map measurements](PRIVATE_MAPS.md) for fresh and reused JIT launches and stack trace compatibility.
