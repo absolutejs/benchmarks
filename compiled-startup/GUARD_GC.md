@@ -1,5 +1,7 @@
 # Route inspection and garbage collection in Linux JIT
 
+The [CRM follow-up](FIRST_BURST.md) measures kernel process high-water marks under concurrent first requests.
+
 **Keep automatic collection.** Reading Elysia's routes shifted a young-generation collection earlier in this fixture. A single RSS reading at 92 requests overstated how much additional memory the live check required across the run.
 
 ## What changed

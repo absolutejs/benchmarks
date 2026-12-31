@@ -1,5 +1,7 @@
 # Compiled startup on Linux
 
+See [CRM peak memory and concurrent first requests](FIRST_BURST.md) for a comparison across JIT and both AOT formats.
+
 See [JIT route inspection and garbage collection](GUARD_GC.md) for the first-response cost of requesting collection.
 
 See [JIT memory after warmup and idle](GUARD_MEMORY.md) for paired Linux memory snapshots.
