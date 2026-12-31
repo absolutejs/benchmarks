@@ -1,0 +1,334 @@
+{
+  "builds": [
+    {
+      "pair": 0,
+      "variant": "full",
+      "seconds": 15.89,
+      "peak_kib": 836172,
+      "sha256": "0301d6d75d1295e5b17d9b2b9985bdddc6ec705549ec2e34e58db17bd03cc129",
+      "binary": 226666936,
+      "diagnostics": 0
+    },
+    {
+      "pair": 0,
+      "variant": "private",
+      "seconds": 17.14,
+      "peak_kib": 778024,
+      "sha256": "6b2a724dbfe714580630f215b065823bdbc5f6673dcbf5be3ae3fb1a7d9bdcb4",
+      "binary": 208263608,
+      "diagnostics": 12440103
+    },
+    {
+      "pair": 1,
+      "variant": "full",
+      "seconds": 14.92,
+      "peak_kib": 783476,
+      "sha256": "6c71de65b57d8e8d7556b4454745a4d07a7b9583b55c7eceac95f667b7ae1b35",
+      "binary": 226666936,
+      "diagnostics": 0
+    },
+    {
+      "pair": 1,
+      "variant": "private",
+      "seconds": 14.85,
+      "peak_kib": 791916,
+      "sha256": "3586de6e26d2b72a4aa89cd6acb58f570776d8624f7db3a1b4db0588e60ac711",
+      "binary": 208263608,
+      "diagnostics": 12440101
+    },
+    {
+      "pair": 2,
+      "variant": "full",
+      "seconds": 17.93,
+      "peak_kib": 778560,
+      "sha256": "131873c5ad11c1b7bb249356536460c874a4b2a809d177c9c340549a77031682",
+      "binary": 226666936,
+      "diagnostics": 0
+    },
+    {
+      "pair": 2,
+      "variant": "private",
+      "seconds": 16.01,
+      "peak_kib": 757868,
+      "sha256": "d6cef5deac1923da0f25a02df768ee7fdb90cf000772e9cd76a72116ecb5b304",
+      "binary": 208263608,
+      "diagnostics": 12440002
+    },
+    {
+      "pair": 3,
+      "variant": "full",
+      "seconds": 16.1,
+      "peak_kib": 785372,
+      "sha256": "259c99f7588865177c10c7080cbda9236c6266fc54bb87b1e39d21ddcd7b718f",
+      "binary": 226666936,
+      "diagnostics": 0
+    },
+    {
+      "pair": 3,
+      "variant": "private",
+      "seconds": 17.29,
+      "peak_kib": 763068,
+      "sha256": "751ece643ba1625c77477788314f65b5b7f0deeb7e65eed824a58cede2a2992d",
+      "binary": 208263608,
+      "diagnostics": 12439919
+    }
+  ],
+  "rows": [
+    {
+      "pair": 0,
+      "build": 0,
+      "variant": "full",
+      "cold": true,
+      "peak_kib": 271460,
+      "client_ns": 1967844508
+    },
+    {
+      "pair": 0,
+      "build": 0,
+      "variant": "full",
+      "cold": false,
+      "peak_kib": 191808,
+      "client_ns": 558423288
+    },
+    {
+      "pair": 0,
+      "build": 0,
+      "variant": "private",
+      "cold": true,
+      "peak_kib": 236400,
+      "client_ns": 1639333703
+    },
+    {
+      "pair": 0,
+      "build": 0,
+      "variant": "private",
+      "cold": false,
+      "peak_kib": 184984,
+      "client_ns": 552023433
+    },
+    {
+      "pair": 1,
+      "build": 1,
+      "variant": "private",
+      "cold": true,
+      "peak_kib": 223004,
+      "client_ns": 1534816458
+    },
+    {
+      "pair": 1,
+      "build": 1,
+      "variant": "private",
+      "cold": false,
+      "peak_kib": 205412,
+      "client_ns": 549931653
+    },
+    {
+      "pair": 1,
+      "build": 1,
+      "variant": "full",
+      "cold": true,
+      "peak_kib": 270612,
+      "client_ns": 2191314410
+    },
+    {
+      "pair": 1,
+      "build": 1,
+      "variant": "full",
+      "cold": false,
+      "peak_kib": 188812,
+      "client_ns": 556861225
+    },
+    {
+      "pair": 2,
+      "build": 2,
+      "variant": "full",
+      "cold": true,
+      "peak_kib": 252800,
+      "client_ns": 1984362580
+    },
+    {
+      "pair": 2,
+      "build": 2,
+      "variant": "full",
+      "cold": false,
+      "peak_kib": 193796,
+      "client_ns": 539250073
+    },
+    {
+      "pair": 2,
+      "build": 2,
+      "variant": "private",
+      "cold": true,
+      "peak_kib": 222692,
+      "client_ns": 1528003099
+    },
+    {
+      "pair": 2,
+      "build": 2,
+      "variant": "private",
+      "cold": false,
+      "peak_kib": 189900,
+      "client_ns": 571583009
+    },
+    {
+      "pair": 3,
+      "build": 3,
+      "variant": "private",
+      "cold": true,
+      "peak_kib": 230596,
+      "client_ns": 1563233016
+    },
+    {
+      "pair": 3,
+      "build": 3,
+      "variant": "private",
+      "cold": false,
+      "peak_kib": 206740,
+      "client_ns": 656035285
+    },
+    {
+      "pair": 3,
+      "build": 3,
+      "variant": "full",
+      "cold": true,
+      "peak_kib": 252964,
+      "client_ns": 2121307082
+    },
+    {
+      "pair": 3,
+      "build": 3,
+      "variant": "full",
+      "cold": false,
+      "peak_kib": 189428,
+      "client_ns": 582519885
+    },
+    {
+      "pair": 4,
+      "build": 0,
+      "variant": "private",
+      "cold": true,
+      "peak_kib": 244104,
+      "client_ns": 1673202656
+    },
+    {
+      "pair": 4,
+      "build": 0,
+      "variant": "private",
+      "cold": false,
+      "peak_kib": 184516,
+      "client_ns": 560470743
+    },
+    {
+      "pair": 4,
+      "build": 0,
+      "variant": "full",
+      "cold": true,
+      "peak_kib": 254940,
+      "client_ns": 1856861423
+    },
+    {
+      "pair": 4,
+      "build": 0,
+      "variant": "full",
+      "cold": false,
+      "peak_kib": 190240,
+      "client_ns": 566925256
+    },
+    {
+      "pair": 5,
+      "build": 1,
+      "variant": "full",
+      "cold": true,
+      "peak_kib": 255404,
+      "client_ns": 2127871151
+    },
+    {
+      "pair": 5,
+      "build": 1,
+      "variant": "full",
+      "cold": false,
+      "peak_kib": 188924,
+      "client_ns": 540474919
+    },
+    {
+      "pair": 5,
+      "build": 1,
+      "variant": "private",
+      "cold": true,
+      "peak_kib": 234856,
+      "client_ns": 1629470835
+    },
+    {
+      "pair": 5,
+      "build": 1,
+      "variant": "private",
+      "cold": false,
+      "peak_kib": 205780,
+      "client_ns": 587854464
+    },
+    {
+      "pair": 6,
+      "build": 2,
+      "variant": "private",
+      "cold": true,
+      "peak_kib": 249772,
+      "client_ns": 1941657204
+    },
+    {
+      "pair": 6,
+      "build": 2,
+      "variant": "private",
+      "cold": false,
+      "peak_kib": 204772,
+      "client_ns": 825684872
+    },
+    {
+      "pair": 6,
+      "build": 2,
+      "variant": "full",
+      "cold": true,
+      "peak_kib": 256880,
+      "client_ns": 4205101299
+    },
+    {
+      "pair": 6,
+      "build": 2,
+      "variant": "full",
+      "cold": false,
+      "peak_kib": 189360,
+      "client_ns": 1317598116
+    },
+    {
+      "pair": 7,
+      "build": 3,
+      "variant": "full",
+      "cold": true,
+      "peak_kib": 273240,
+      "client_ns": 4668823664
+    },
+    {
+      "pair": 7,
+      "build": 3,
+      "variant": "full",
+      "cold": false,
+      "peak_kib": 189300,
+      "client_ns": 1292038090
+    },
+    {
+      "pair": 7,
+      "build": 3,
+      "variant": "private",
+      "cold": true,
+      "peak_kib": 249140,
+      "client_ns": 4062394082
+    },
+    {
+      "pair": 7,
+      "build": 3,
+      "variant": "private",
+      "cold": false,
+      "peak_kib": 205484,
+      "client_ns": 1305454867
+    }
+  ]
+}

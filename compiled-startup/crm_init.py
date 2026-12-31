@@ -39,7 +39,7 @@ def parse(log, width, cold):
     return dict(marks=marks, inflate_ns=decode[0] if cold else 0)
 
 
-def profile(root, mode, paths, tmp, cold):
+def profile(root, mode, paths, tmp, cold, *, instrumented=True):
     result, logs = {}, []
     with launch(root, mode, result, logs, tmp) as (_, port), ThreadPoolExecutor(len(paths)) as pool:
         clients = [http.client.HTTPConnection("127.0.0.1", port, timeout=20) for _ in paths]
@@ -54,7 +54,8 @@ def profile(root, mode, paths, tmp, cold):
         finally:
             for client in clients:
                 client.close()
-    result.update(parse(logs[0], len(paths), cold))
+    if instrumented:
+        result.update(parse(logs[0], len(paths), cold))
     result["client_ns"] = max(ends)-min(starts)
     return result
 

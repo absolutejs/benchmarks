@@ -1,0 +1,50 @@
+[
+  {
+    "pair": 0,
+    "variant": "full",
+    "deployed": 28554,
+    "archived": 0
+  },
+  {
+    "pair": 0,
+    "variant": "private",
+    "deployed": 22063,
+    "archived": 6491
+  },
+  {
+    "pair": 1,
+    "variant": "full",
+    "deployed": 28554,
+    "archived": 0
+  },
+  {
+    "pair": 1,
+    "variant": "private",
+    "deployed": 22063,
+    "archived": 6491
+  },
+  {
+    "pair": 2,
+    "variant": "full",
+    "deployed": 28554,
+    "archived": 0
+  },
+  {
+    "pair": 2,
+    "variant": "private",
+    "deployed": 22063,
+    "archived": 6491
+  },
+  {
+    "pair": 3,
+    "variant": "full",
+    "deployed": 28554,
+    "archived": 0
+  },
+  {
+    "pair": 3,
+    "variant": "private",
+    "deployed": 22063,
+    "archived": 6491
+  }
+]

@@ -1,5 +1,7 @@
 # Compiled startup on Linux
 
+See [signed dependency map results](SIGNED_MAPS.md) for the production CLI comparison, including compilation costs.
+
 See [private dependency map measurements](PRIVATE_MAPS.md) for fresh and reused JIT launches and stack trace compatibility.
 
 See the [CRM initialization profile](CRM_INIT.md) for runtime extraction and module load timings.
