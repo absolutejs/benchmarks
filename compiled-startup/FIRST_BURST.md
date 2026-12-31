@@ -1,5 +1,7 @@
 # Concurrent first requests and CRM peak memory on Linux
 
+See the [CRM initialization profile](CRM_INIT.md) for runtime extraction and module load timings.
+
 Both AOT formats finished the first wave sooner and reached a lower process peak RSS than JIT in every matched round. For eight concurrent mixed requests the standalone AOT median was 86.69 ms and 98.79 MiB, compared with 1,995.54 ms and 287.57 MiB for JIT. This measures a listening server receiving its first HTTP traffic. It excludes process startup through listen, shared-runtime verification and the production network.
 
 ## Results

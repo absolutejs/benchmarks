@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Run in a fresh disposable directory.
 set -euo pipefail
+bench=$(dirname "$(realpath "$0")")
 examples=$(realpath "$1")
 archive=$(realpath "$2")
 sha256sum -c <<SUMS
@@ -20,13 +21,14 @@ for mode in jit aot; do
     dest=jit
     if [[ $mode == aot ]]; then dest=after1; fi
     cp -a template crm
-    mv modules crm/node_modules
+    if [[ ${PROFILE_CRM_INIT:-0} == 1 ]]; then cp -a modules crm/node_modules; else mv modules crm/node_modules; fi
+    if [[ ${PROFILE_CRM_INIT:-0} == 1 ]]; then python3 -B "$bench/crm_init_probe.py" crm; fi
     (cd crm && bun node_modules/@absolutejs/absolute/dist/cli/index.js compile src/backend/server.ts \
         --outdir dist --outfile "../$dest/site" --"$mode") >"$dest/build.log" 2>&1
     for page in html htmx; do
         test -s "crm/dist/_prerendered/$page.html"
         test ! -e "crm/dist/_prerendered/$page.guarded"
     done
-    mv crm/node_modules modules
+    if [[ ${PROFILE_CRM_INIT:-0} != 1 ]]; then mv crm/node_modules modules; fi
     mv crm "$dest/tree"
 done

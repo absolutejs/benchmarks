@@ -52,12 +52,12 @@ def request(conn, path, barrier):
 
 
 @contextlib.contextmanager
-def launch(root, mode, result):
+def launch(root, mode, result, logs=None, runtime_tmp=None):
     with tempfile.TemporaryDirectory() as cwd, tempfile.TemporaryFile() as log:
         with socket.socket() as sock:
             sock.bind(("127.0.0.1", 0))
             port = sock.getsockname()[1]
-        env = dict(HOME=cwd, TMPDIR=cwd, PORT=str(port), NODE_ENV="production",
+        env = dict(HOME=cwd, TMPDIR=runtime_tmp or cwd, PORT=str(port), NODE_ENV="production",
                    TELEMETRY_OFF="1", ABSOLUTE_ASSET_ARCHIVE_DIR=str(Path(cwd)/"assets"))
         if mode in ("auto", "sync"):
             env["CRM_PROBE_GC"] = mode
@@ -96,6 +96,8 @@ def launch(root, mode, result):
             stop(proc)
             log.seek(0)
             output = log.read()
+            if logs is not None:
+                logs.append(output)
             if mode in ("auto", "sync"):
                 if output.count(b"crm-first-policy=") != 1 or f"crm-first-policy={mode}".encode() not in output:
                     raise ValueError(output[-600:])
