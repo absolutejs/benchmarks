@@ -1,5 +1,7 @@
 # Compiled startup on Linux
 
+See [local PAAS edge cutover](PAAS_AOT.md) for signed test pins, replica loss and rollback across both Linux AOT formats.
+
 See [isolated Linux AOT deployments](CLEAN_HOST.md) for host libraries, writable paths and concurrent verified launches.
 
 See [post-import collection under sustained traffic](ASYNC_GC.md) for private-map JIT comparisons of automatic, async and sync modes.

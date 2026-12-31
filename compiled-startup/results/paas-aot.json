@@ -1,0 +1,113 @@
+{
+  "revision": "20b53244513ab3f33af1e6cc249c1f677b41e679",
+  "results": {
+    "standalone": {
+      "rejected": [
+        "wrong-key",
+        "pin-change",
+        "cross-release",
+        "environment"
+      ],
+      "checks": {
+        "blue": 8,
+        "wrong-key": 1,
+        "pin-change": 1,
+        "cross-release": 1,
+        "environment": 1,
+        "cutover": 48,
+        "green": 8,
+        "rollback": 48,
+        "manual": 8,
+        "promote": 8,
+        "survivor": 8,
+        "automatic": 8,
+        "restored": 8
+      },
+      "releases": {
+        "blue": {
+          "project": "11111111-1111-4111-8111-111111111111",
+          "release": "blue",
+          "environment": "linux-local",
+          "mode": "standalone",
+          "source": "5a31b95c1607bb3ec90fbde60c92fc8aa1e8983650efc93586265fd2b6f4523a",
+          "config": "67b8cf36d9761124b31e032fe9b7abf12c14c3bc3737f6b3097be9264b18883b",
+          "lock": "af60f8e9430000e4198dfb4044e266e9d77fd6574e3051807813dc575bafbe8c",
+          "launcher": "a27d1595a6e7c2ab11bee4cef51dd295973fd923d11127d162130989177e601d",
+          "runtime": "3e2f17786366c9f8e5a77288d5d269693b71be5fec49e7da24d3e4deccc65436",
+          "manifest": "b9c93b3124e8ed3d92dd942aee90167f3285ff6953e65996474140088796b880"
+        },
+        "green": {
+          "project": "11111111-1111-4111-8111-111111111111",
+          "release": "green",
+          "environment": "linux-local",
+          "mode": "standalone",
+          "source": "9606b228e4a1c221e091ea21ae0177872932cb42fcd106856a85e3f6e15d1c77",
+          "config": "67b8cf36d9761124b31e032fe9b7abf12c14c3bc3737f6b3097be9264b18883b",
+          "lock": "af60f8e9430000e4198dfb4044e266e9d77fd6574e3051807813dc575bafbe8c",
+          "launcher": "a27d1595a6e7c2ab11bee4cef51dd295973fd923d11127d162130989177e601d",
+          "runtime": "3e2f17786366c9f8e5a77288d5d269693b71be5fec49e7da24d3e4deccc65436",
+          "manifest": "3c185740b27630ff575869be27b0fe0e3390c8e4aa96ff8d28f7f58cbf1ede13"
+        }
+      },
+      "fixture_public_key": "f299c25049a1f09050a5b043d84cc5f524db416db092428313483359c08b05d2",
+      "signatures": {
+        "blue": "5c650a302eb13ce7af5146ede297171464c4c1d3da3dfcd78c8f9f62b2785538e0eabef007f852b2e04162fb651d94a07d14f092f81f76739aaf93681a14450e",
+        "green": "dda5ac6b9db8b1d016e2448d3f36e32e7b3a1f9770c697ffe606d6b2c281176a7ed84d8dc3c64b701384b7773e7beaf3adf62ae8b86091f2de2087594c229c07"
+      }
+    },
+    "shared": {
+      "rejected": [
+        "wrong-key",
+        "pin-change",
+        "cross-release",
+        "environment"
+      ],
+      "checks": {
+        "blue": 8,
+        "wrong-key": 1,
+        "pin-change": 1,
+        "cross-release": 1,
+        "environment": 1,
+        "cutover": 48,
+        "green": 8,
+        "rollback": 48,
+        "manual": 8,
+        "promote": 8,
+        "survivor": 8,
+        "automatic": 8,
+        "restored": 8
+      },
+      "releases": {
+        "blue": {
+          "project": "11111111-1111-4111-8111-111111111111",
+          "release": "blue",
+          "environment": "linux-local",
+          "mode": "shared",
+          "source": "5a31b95c1607bb3ec90fbde60c92fc8aa1e8983650efc93586265fd2b6f4523a",
+          "config": "67b8cf36d9761124b31e032fe9b7abf12c14c3bc3737f6b3097be9264b18883b",
+          "lock": "af60f8e9430000e4198dfb4044e266e9d77fd6574e3051807813dc575bafbe8c",
+          "launcher": "a27d1595a6e7c2ab11bee4cef51dd295973fd923d11127d162130989177e601d",
+          "runtime": "3e2f17786366c9f8e5a77288d5d269693b71be5fec49e7da24d3e4deccc65436",
+          "manifest": "b9c93b3124e8ed3d92dd942aee90167f3285ff6953e65996474140088796b880"
+        },
+        "green": {
+          "project": "11111111-1111-4111-8111-111111111111",
+          "release": "green",
+          "environment": "linux-local",
+          "mode": "shared",
+          "source": "9606b228e4a1c221e091ea21ae0177872932cb42fcd106856a85e3f6e15d1c77",
+          "config": "67b8cf36d9761124b31e032fe9b7abf12c14c3bc3737f6b3097be9264b18883b",
+          "lock": "af60f8e9430000e4198dfb4044e266e9d77fd6574e3051807813dc575bafbe8c",
+          "launcher": "a27d1595a6e7c2ab11bee4cef51dd295973fd923d11127d162130989177e601d",
+          "runtime": "3e2f17786366c9f8e5a77288d5d269693b71be5fec49e7da24d3e4deccc65436",
+          "manifest": "3c185740b27630ff575869be27b0fe0e3390c8e4aa96ff8d28f7f58cbf1ede13"
+        }
+      },
+      "fixture_public_key": "79454cee1b198ddd383702f9e0b9280802ca83e4501de95059ce59c165bebf9e",
+      "signatures": {
+        "blue": "baa5bc1282b945cd3568d84197f27ee9dbaa468fad546ae158bca6bdef8bd49ba9fa919eb2f416725886ef9e6f83e90569fbe1dfb237702cde74e79c6135cb0e",
+        "green": "d414438132f957b4f62391de1ee3f7743ed17fc33b13943ae26fff3e08a68e2e91152ae00c333cbed1133b5f1514867892649b46987e7966b5af3e7c79d6810e"
+      }
+    }
+  }
+}
