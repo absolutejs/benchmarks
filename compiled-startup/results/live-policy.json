@@ -1,0 +1,644 @@
+[
+  {
+    "routes": 3,
+    "mixed": false,
+    "scans": 16667,
+    "samples": [
+      {
+        "scanAndLookupNs": 6846.686086278274,
+        "snapshotAndLookupNs": 619.1841963160737,
+        "lookupNs": 7.42354
+      },
+      {
+        "scanAndLookupNs": 6771.769664606708,
+        "snapshotAndLookupNs": 477.8347633047339,
+        "lookupNs": 7.39689
+      },
+      {
+        "scanAndLookupNs": 6279.051598968021,
+        "snapshotAndLookupNs": 729.454970900582,
+        "lookupNs": 9.77192
+      },
+      {
+        "scanAndLookupNs": 6057.404631907362,
+        "snapshotAndLookupNs": 551.8054838903222,
+        "lookupNs": 14.14537
+      },
+      {
+        "scanAndLookupNs": 6174.175616487671,
+        "snapshotAndLookupNs": 463.665026699466,
+        "lookupNs": 9.58735
+      },
+      {
+        "scanAndLookupNs": 5617.442551148977,
+        "snapshotAndLookupNs": 520.7209455810884,
+        "lookupNs": 6.26488
+      },
+      {
+        "scanAndLookupNs": 6500.838963220735,
+        "snapshotAndLookupNs": 459.15665686686265,
+        "lookupNs": 5.90683
+      },
+      {
+        "scanAndLookupNs": 6381.806623867523,
+        "snapshotAndLookupNs": 797.6855462890742,
+        "lookupNs": 14.6401
+      },
+      {
+        "scanAndLookupNs": 7523.278274434511,
+        "snapshotAndLookupNs": 608.7920441591168,
+        "lookupNs": 5.98401
+      },
+      {
+        "scanAndLookupNs": 6254.641327173456,
+        "snapshotAndLookupNs": 417.0881382372352,
+        "lookupNs": 6.91715
+      },
+      {
+        "scanAndLookupNs": 5561.589608207836,
+        "snapshotAndLookupNs": 645.0923981520369,
+        "lookupNs": 6.21886
+      },
+      {
+        "scanAndLookupNs": 6252.955300893982,
+        "snapshotAndLookupNs": 665.2429351412972,
+        "lookupNs": 13.56244
+      },
+      {
+        "scanAndLookupNs": 6064.0356392872145,
+        "snapshotAndLookupNs": 704.6993460130798,
+        "lookupNs": 5.81858
+      },
+      {
+        "scanAndLookupNs": 6461.133677326454,
+        "snapshotAndLookupNs": 765.0898782024359,
+        "lookupNs": 13.24358
+      },
+      {
+        "scanAndLookupNs": 5371.160316793664,
+        "snapshotAndLookupNs": 423.49451010979783,
+        "lookupNs": 5.89743
+      },
+      {
+        "scanAndLookupNs": 5106.853962920742,
+        "snapshotAndLookupNs": 437.9552408951821,
+        "lookupNs": 5.99
+      },
+      {
+        "scanAndLookupNs": 5126.288894222115,
+        "snapshotAndLookupNs": 423.04385912281754,
+        "lookupNs": 7.0058
+      },
+      {
+        "scanAndLookupNs": 5216.088798224036,
+        "snapshotAndLookupNs": 549.0284394312114,
+        "lookupNs": 12.29253
+      },
+      {
+        "scanAndLookupNs": 6188.160736785264,
+        "snapshotAndLookupNs": 539.689746205076,
+        "lookupNs": 5.81293
+      },
+      {
+        "scanAndLookupNs": 5275.535969280614,
+        "snapshotAndLookupNs": 428.68236635267294,
+        "lookupNs": 5.68846
+      }
+    ]
+  },
+  {
+    "routes": 3,
+    "mixed": true,
+    "scans": 16667,
+    "samples": [
+      {
+        "scanAndLookupNs": 7219.176096478071,
+        "snapshotAndLookupNs": 530.9255414891702,
+        "lookupNs": 8.65121
+      },
+      {
+        "scanAndLookupNs": 6662.304673906522,
+        "snapshotAndLookupNs": 620.510109797804,
+        "lookupNs": 17.21028
+      },
+      {
+        "scanAndLookupNs": 8226.022439551209,
+        "snapshotAndLookupNs": 555.9878802423951,
+        "lookupNs": 13.05422
+      },
+      {
+        "scanAndLookupNs": 7891.172076558469,
+        "snapshotAndLookupNs": 813.0893382132357,
+        "lookupNs": 14.91732
+      },
+      {
+        "scanAndLookupNs": 8775.762764744704,
+        "snapshotAndLookupNs": 568.9283614327713,
+        "lookupNs": 14.91954
+      },
+      {
+        "scanAndLookupNs": 8190.566148677027,
+        "snapshotAndLookupNs": 641.9496010079798,
+        "lookupNs": 14.02583
+      },
+      {
+        "scanAndLookupNs": 10673.704925901482,
+        "snapshotAndLookupNs": 770.009959800804,
+        "lookupNs": 15.62088
+      },
+      {
+        "scanAndLookupNs": 8742.809923801524,
+        "snapshotAndLookupNs": 883.8414831703366,
+        "lookupNs": 16.88574
+      },
+      {
+        "scanAndLookupNs": 10075.056878862422,
+        "snapshotAndLookupNs": 658.0193196136078,
+        "lookupNs": 15.9523
+      },
+      {
+        "scanAndLookupNs": 9487.47801043979,
+        "snapshotAndLookupNs": 787.4069718605627,
+        "lookupNs": 15.9889
+      },
+      {
+        "scanAndLookupNs": 9780.87520249595,
+        "snapshotAndLookupNs": 749.9912401751965,
+        "lookupNs": 14.24612
+      },
+      {
+        "scanAndLookupNs": 9938.603407931842,
+        "snapshotAndLookupNs": 590.2512149757005,
+        "lookupNs": 13.39673
+      },
+      {
+        "scanAndLookupNs": 8115.27509449811,
+        "snapshotAndLookupNs": 582.8632627347453,
+        "lookupNs": 9.0183
+      },
+      {
+        "scanAndLookupNs": 9440.17381652367,
+        "snapshotAndLookupNs": 732.2470750584988,
+        "lookupNs": 17.03761
+      },
+      {
+        "scanAndLookupNs": 10354.80008399832,
+        "snapshotAndLookupNs": 796.7036659266814,
+        "lookupNs": 17.32965
+      },
+      {
+        "scanAndLookupNs": 9034.62326753465,
+        "snapshotAndLookupNs": 686.079978400432,
+        "lookupNs": 10.04025
+      },
+      {
+        "scanAndLookupNs": 7996.097198056039,
+        "snapshotAndLookupNs": 759.3652126957461,
+        "lookupNs": 10.42641
+      },
+      {
+        "scanAndLookupNs": 7420.550908981821,
+        "snapshotAndLookupNs": 658.4897102057959,
+        "lookupNs": 9.68446
+      },
+      {
+        "scanAndLookupNs": 6656.785204295914,
+        "snapshotAndLookupNs": 431.30317393652126,
+        "lookupNs": 7.47414
+      },
+      {
+        "scanAndLookupNs": 7802.308153836923,
+        "snapshotAndLookupNs": 478.90238195236094,
+        "lookupNs": 8.01312
+      }
+    ]
+  },
+  {
+    "routes": 131,
+    "mixed": false,
+    "scans": 382,
+    "samples": [
+      {
+        "scanAndLookupNs": 251585.87958115182,
+        "snapshotAndLookupNs": 24606.71727748691,
+        "lookupNs": 8.8373
+      },
+      {
+        "scanAndLookupNs": 279713.6858638743,
+        "snapshotAndLookupNs": 22778.324607329843,
+        "lookupNs": 7.1978
+      },
+      {
+        "scanAndLookupNs": 261496.95287958116,
+        "snapshotAndLookupNs": 23013.143979057593,
+        "lookupNs": 9.61542
+      },
+      {
+        "scanAndLookupNs": 233141.24869109946,
+        "snapshotAndLookupNs": 19495.298429319373,
+        "lookupNs": 9.77163
+      },
+      {
+        "scanAndLookupNs": 229265.29842931937,
+        "snapshotAndLookupNs": 18587.384816753925,
+        "lookupNs": 11.77611
+      },
+      {
+        "scanAndLookupNs": 233185.37696335078,
+        "snapshotAndLookupNs": 23429.777486910996,
+        "lookupNs": 6.29676
+      },
+      {
+        "scanAndLookupNs": 257930.1544502618,
+        "snapshotAndLookupNs": 18790.94502617801,
+        "lookupNs": 6.7344
+      },
+      {
+        "scanAndLookupNs": 232923.1335078534,
+        "snapshotAndLookupNs": 17724.99738219895,
+        "lookupNs": 10.86164
+      },
+      {
+        "scanAndLookupNs": 275149.59162303666,
+        "snapshotAndLookupNs": 27273.361256544504,
+        "lookupNs": 7.14746
+      },
+      {
+        "scanAndLookupNs": 300518.41361256543,
+        "snapshotAndLookupNs": 29545.65183246073,
+        "lookupNs": 8.31949
+      },
+      {
+        "scanAndLookupNs": 265639.1910994764,
+        "snapshotAndLookupNs": 19101.458115183246,
+        "lookupNs": 7.40303
+      },
+      {
+        "scanAndLookupNs": 289372.59162303666,
+        "snapshotAndLookupNs": 30909.146596858638,
+        "lookupNs": 14.3647
+      },
+      {
+        "scanAndLookupNs": 306014.6623036649,
+        "snapshotAndLookupNs": 23960.78010471204,
+        "lookupNs": 13.61693
+      },
+      {
+        "scanAndLookupNs": 324624.06544502615,
+        "snapshotAndLookupNs": 47345.46858638743,
+        "lookupNs": 15.99927
+      },
+      {
+        "scanAndLookupNs": 311073.5287958115,
+        "snapshotAndLookupNs": 26536.484293193716,
+        "lookupNs": 14.89312
+      },
+      {
+        "scanAndLookupNs": 282350.33246073296,
+        "snapshotAndLookupNs": 21376.90837696335,
+        "lookupNs": 7.6264
+      },
+      {
+        "scanAndLookupNs": 275974.387434555,
+        "snapshotAndLookupNs": 26171.777486910996,
+        "lookupNs": 6.94527
+      },
+      {
+        "scanAndLookupNs": 245309.95287958116,
+        "snapshotAndLookupNs": 18533.94502617801,
+        "lookupNs": 8.01826
+      },
+      {
+        "scanAndLookupNs": 282062.9109947644,
+        "snapshotAndLookupNs": 20447.468586387433,
+        "lookupNs": 11.01354
+      },
+      {
+        "scanAndLookupNs": 280828.67277486913,
+        "snapshotAndLookupNs": 33265.92931937173,
+        "lookupNs": 12.04644
+      }
+    ]
+  },
+  {
+    "routes": 131,
+    "mixed": true,
+    "scans": 382,
+    "samples": [
+      {
+        "scanAndLookupNs": 268289.32984293194,
+        "snapshotAndLookupNs": 17793.25392670157,
+        "lookupNs": 7.31332
+      },
+      {
+        "scanAndLookupNs": 248327.49214659687,
+        "snapshotAndLookupNs": 36471.40837696335,
+        "lookupNs": 9.76553
+      },
+      {
+        "scanAndLookupNs": 246313.31413612564,
+        "snapshotAndLookupNs": 28700.403141361257,
+        "lookupNs": 6.25303
+      },
+      {
+        "scanAndLookupNs": 236678.5890052356,
+        "snapshotAndLookupNs": 20453.793193717276,
+        "lookupNs": 6.63373
+      },
+      {
+        "scanAndLookupNs": 293466.8507853403,
+        "snapshotAndLookupNs": 19182.366492146597,
+        "lookupNs": 12.26362
+      },
+      {
+        "scanAndLookupNs": 243924.8664921466,
+        "snapshotAndLookupNs": 20714.005235602093,
+        "lookupNs": 6.36619
+      },
+      {
+        "scanAndLookupNs": 242191.64136125654,
+        "snapshotAndLookupNs": 18752.505235602093,
+        "lookupNs": 10.28824
+      },
+      {
+        "scanAndLookupNs": 247644.47643979057,
+        "snapshotAndLookupNs": 18065.05497382199,
+        "lookupNs": 6.09098
+      },
+      {
+        "scanAndLookupNs": 248943.41623036648,
+        "snapshotAndLookupNs": 13633.175392670157,
+        "lookupNs": 8.83654
+      },
+      {
+        "scanAndLookupNs": 221297.78010471203,
+        "snapshotAndLookupNs": 20391.86387434555,
+        "lookupNs": 12.15185
+      },
+      {
+        "scanAndLookupNs": 239174.48167539266,
+        "snapshotAndLookupNs": 19040.70942408377,
+        "lookupNs": 9.85366
+      },
+      {
+        "scanAndLookupNs": 272498.29057591624,
+        "snapshotAndLookupNs": 26582.667539267015,
+        "lookupNs": 13.2945
+      },
+      {
+        "scanAndLookupNs": 273025.17277486913,
+        "snapshotAndLookupNs": 18027.960732984295,
+        "lookupNs": 6.94254
+      },
+      {
+        "scanAndLookupNs": 297270.58638743457,
+        "snapshotAndLookupNs": 20562.109947643978,
+        "lookupNs": 10.95549
+      },
+      {
+        "scanAndLookupNs": 251778.7120418848,
+        "snapshotAndLookupNs": 20168.821989528795,
+        "lookupNs": 6.98789
+      },
+      {
+        "scanAndLookupNs": 326288.36649214657,
+        "snapshotAndLookupNs": 30286.892670157067,
+        "lookupNs": 14.33272
+      },
+      {
+        "scanAndLookupNs": 282826.9659685864,
+        "snapshotAndLookupNs": 24330.387434554974,
+        "lookupNs": 13.68546
+      },
+      {
+        "scanAndLookupNs": 328663.3429319372,
+        "snapshotAndLookupNs": 24372.34816753927,
+        "lookupNs": 6.59638
+      },
+      {
+        "scanAndLookupNs": 291811.47643979057,
+        "snapshotAndLookupNs": 30769.458115183246,
+        "lookupNs": 13.82587
+      },
+      {
+        "scanAndLookupNs": 368230.56020942406,
+        "snapshotAndLookupNs": 20639.905759162302,
+        "lookupNs": 10.6538
+      }
+    ]
+  },
+  {
+    "routes": 1027,
+    "mixed": false,
+    "scans": 49,
+    "samples": [
+      {
+        "scanAndLookupNs": 3296556.5306122447,
+        "snapshotAndLookupNs": 275539.5918367347,
+        "lookupNs": 7.03197
+      },
+      {
+        "scanAndLookupNs": 3393013.5306122447,
+        "snapshotAndLookupNs": 267810.02040816325,
+        "lookupNs": 6.61826
+      },
+      {
+        "scanAndLookupNs": 3215141.387755102,
+        "snapshotAndLookupNs": 284602.71428571426,
+        "lookupNs": 13.89846
+      },
+      {
+        "scanAndLookupNs": 3247007.93877551,
+        "snapshotAndLookupNs": 405471.44897959183,
+        "lookupNs": 11.05258
+      },
+      {
+        "scanAndLookupNs": 3261843.0408163266,
+        "snapshotAndLookupNs": 391659.8163265306,
+        "lookupNs": 7.69339
+      },
+      {
+        "scanAndLookupNs": 3218701.3673469387,
+        "snapshotAndLookupNs": 311354.3469387755,
+        "lookupNs": 6.5867
+      },
+      {
+        "scanAndLookupNs": 3473467.326530612,
+        "snapshotAndLookupNs": 309999.5306122449,
+        "lookupNs": 6.62099
+      },
+      {
+        "scanAndLookupNs": 3264304.5918367347,
+        "snapshotAndLookupNs": 312152.48979591834,
+        "lookupNs": 13.93297
+      },
+      {
+        "scanAndLookupNs": 3258915.836734694,
+        "snapshotAndLookupNs": 278154.2448979592,
+        "lookupNs": 8.55043
+      },
+      {
+        "scanAndLookupNs": 3182362.4081632653,
+        "snapshotAndLookupNs": 245642.14285714287,
+        "lookupNs": 7.35784
+      },
+      {
+        "scanAndLookupNs": 3604199.2448979593,
+        "snapshotAndLookupNs": 333297.4081632653,
+        "lookupNs": 11.84398
+      },
+      {
+        "scanAndLookupNs": 3323457.06122449,
+        "snapshotAndLookupNs": 342047.0408163265,
+        "lookupNs": 7.20812
+      },
+      {
+        "scanAndLookupNs": 3140444.714285714,
+        "snapshotAndLookupNs": 382358.5306122449,
+        "lookupNs": 6.87262
+      },
+      {
+        "scanAndLookupNs": 3505491.9591836734,
+        "snapshotAndLookupNs": 407881.55102040817,
+        "lookupNs": 9.42105
+      },
+      {
+        "scanAndLookupNs": 3985058.387755102,
+        "snapshotAndLookupNs": 381487.4693877551,
+        "lookupNs": 7.58033
+      },
+      {
+        "scanAndLookupNs": 4179650.0408163266,
+        "snapshotAndLookupNs": 401935.55102040817,
+        "lookupNs": 14.28626
+      },
+      {
+        "scanAndLookupNs": 4202570.632653061,
+        "snapshotAndLookupNs": 349729.36734693876,
+        "lookupNs": 14.55432
+      },
+      {
+        "scanAndLookupNs": 3633966.4897959186,
+        "snapshotAndLookupNs": 311834.20408163266,
+        "lookupNs": 15.74037
+      },
+      {
+        "scanAndLookupNs": 4077522.8571428573,
+        "snapshotAndLookupNs": 405535.1836734694,
+        "lookupNs": 9.89558
+      },
+      {
+        "scanAndLookupNs": 3568043.3061224488,
+        "snapshotAndLookupNs": 290068,
+        "lookupNs": 13.19915
+      }
+    ]
+  },
+  {
+    "routes": 1027,
+    "mixed": true,
+    "scans": 49,
+    "samples": [
+      {
+        "scanAndLookupNs": 3744048.3673469387,
+        "snapshotAndLookupNs": 316240.97959183675,
+        "lookupNs": 15.57761
+      },
+      {
+        "scanAndLookupNs": 3629603.0408163266,
+        "snapshotAndLookupNs": 275205.8775510204,
+        "lookupNs": 8.51354
+      },
+      {
+        "scanAndLookupNs": 3051885.1428571427,
+        "snapshotAndLookupNs": 265954.1224489796,
+        "lookupNs": 9.70701
+      },
+      {
+        "scanAndLookupNs": 3097020.9795918367,
+        "snapshotAndLookupNs": 372340.4081632653,
+        "lookupNs": 12.65258
+      },
+      {
+        "scanAndLookupNs": 3196775.4693877553,
+        "snapshotAndLookupNs": 316939.63265306124,
+        "lookupNs": 10.96571
+      },
+      {
+        "scanAndLookupNs": 3115917.9795918367,
+        "snapshotAndLookupNs": 191429.77551020408,
+        "lookupNs": 6.75392
+      },
+      {
+        "scanAndLookupNs": 2878717.163265306,
+        "snapshotAndLookupNs": 277353.9591836735,
+        "lookupNs": 8.05615
+      },
+      {
+        "scanAndLookupNs": 3272349.2448979593,
+        "snapshotAndLookupNs": 246861.26530612246,
+        "lookupNs": 10.32114
+      },
+      {
+        "scanAndLookupNs": 2902151,
+        "snapshotAndLookupNs": 227175.04081632654,
+        "lookupNs": 6.07626
+      },
+      {
+        "scanAndLookupNs": 2978056.6938775512,
+        "snapshotAndLookupNs": 286292.4081632653,
+        "lookupNs": 6.02561
+      },
+      {
+        "scanAndLookupNs": 2795582.0408163266,
+        "snapshotAndLookupNs": 233958.44897959183,
+        "lookupNs": 9.81792
+      },
+      {
+        "scanAndLookupNs": 2945914,
+        "snapshotAndLookupNs": 285197.10204081633,
+        "lookupNs": 6.14133
+      },
+      {
+        "scanAndLookupNs": 3084346.897959184,
+        "snapshotAndLookupNs": 249355.04081632654,
+        "lookupNs": 7.74371
+      },
+      {
+        "scanAndLookupNs": 2864084.8571428573,
+        "snapshotAndLookupNs": 302072.0612244898,
+        "lookupNs": 11.63257
+      },
+      {
+        "scanAndLookupNs": 2913788.9183673467,
+        "snapshotAndLookupNs": 300830.8367346939,
+        "lookupNs": 6.37016
+      },
+      {
+        "scanAndLookupNs": 2968411.2040816327,
+        "snapshotAndLookupNs": 221298.8775510204,
+        "lookupNs": 8.9434
+      },
+      {
+        "scanAndLookupNs": 2972461.1428571427,
+        "snapshotAndLookupNs": 260789.44897959183,
+        "lookupNs": 6.36744
+      },
+      {
+        "scanAndLookupNs": 3036598.9591836734,
+        "snapshotAndLookupNs": 221598.57142857142,
+        "lookupNs": 9.0669
+      },
+      {
+        "scanAndLookupNs": 2860940.836734694,
+        "snapshotAndLookupNs": 294147.1632653061,
+        "lookupNs": 7.96632
+      },
+      {
+        "scanAndLookupNs": 3064241.897959184,
+        "snapshotAndLookupNs": 240085.6530612245,
+        "lookupNs": 9.40322
+      }
+    ]
+  }
+]

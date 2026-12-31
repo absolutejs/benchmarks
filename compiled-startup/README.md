@@ -1,5 +1,7 @@
 # Compiled startup on Linux
 
+See [live guard measurements](LIVE_GUARD.md) for the cost of route inspection and fallback.
+
 See [captured page measurements](PAGE_COST.md) and the [typed application graph proposal](APPLICATION_GRAPH.md).
 
 Measure a complete dynamic response separately from the time the socket accepts connections. The two workloads are the four-framework mixed-island page and the CRM example's in-memory recent contacts endpoint. They run locally with no production credentials. See [the first results](RESULTS.md).
