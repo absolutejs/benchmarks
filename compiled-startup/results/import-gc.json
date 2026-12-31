@@ -1,0 +1,906 @@
+{
+  "builds": [
+    {
+      "pair": 0,
+      "variant": "full",
+      "seconds": 22.8,
+      "peak_kib": 790052,
+      "sha256": "2550d9bd125f3ff0116ca02b8ae8904cacf4b74c4c19ec35e7c821064b5a8d1f",
+      "binary": 226646456,
+      "diagnostics": 0
+    },
+    {
+      "pair": 0,
+      "variant": "private",
+      "seconds": 34.75,
+      "peak_kib": 799700,
+      "sha256": "d27bb46a94f2a18ccc651c1c719f9a8e99d4a41f88ad42d8881106405fd21669",
+      "binary": 208243128,
+      "diagnostics": 12440119
+    },
+    {
+      "pair": 1,
+      "variant": "full",
+      "seconds": 23.82,
+      "peak_kib": 779820,
+      "sha256": "006cef5802fde3c10f2804df2fbac8d441aca2361d5c80753b53ae89ced98389",
+      "binary": 226646456,
+      "diagnostics": 0
+    },
+    {
+      "pair": 1,
+      "variant": "private",
+      "seconds": 25.86,
+      "peak_kib": 752584,
+      "sha256": "f34a66b904991cc10946dcbf33856af52e1ea4e6f2f9c0c0d6c4f435de7be9bf",
+      "binary": 208243128,
+      "diagnostics": 12440028
+    }
+  ],
+  "rows": [
+    {
+      "pair": 0,
+      "variant": "full",
+      "first": "auto",
+      "turn": 0,
+      "mode": "auto",
+      "peak_kib": 271188,
+      "client_ns": 3025813522
+    },
+    {
+      "pair": 0,
+      "variant": "full",
+      "first": "auto",
+      "turn": 1,
+      "mode": "auto",
+      "peak_kib": 190656,
+      "client_ns": 837687784
+    },
+    {
+      "pair": 0,
+      "variant": "full",
+      "first": "auto",
+      "turn": 2,
+      "mode": "sync",
+      "peak_kib": 186824,
+      "client_ns": 803972880
+    },
+    {
+      "pair": 0,
+      "variant": "full",
+      "first": "sync",
+      "turn": 0,
+      "mode": "sync",
+      "peak_kib": 253536,
+      "client_ns": 3176986007
+    },
+    {
+      "pair": 0,
+      "variant": "full",
+      "first": "sync",
+      "turn": 1,
+      "mode": "sync",
+      "peak_kib": 185696,
+      "client_ns": 999725301
+    },
+    {
+      "pair": 0,
+      "variant": "full",
+      "first": "sync",
+      "turn": 2,
+      "mode": "auto",
+      "peak_kib": 190040,
+      "client_ns": 757639131
+    },
+    {
+      "pair": 0,
+      "variant": "private",
+      "first": "sync",
+      "turn": 0,
+      "mode": "sync",
+      "peak_kib": 226760,
+      "client_ns": 2620445487
+    },
+    {
+      "pair": 0,
+      "variant": "private",
+      "first": "sync",
+      "turn": 1,
+      "mode": "sync",
+      "peak_kib": 181140,
+      "client_ns": 1150494760
+    },
+    {
+      "pair": 0,
+      "variant": "private",
+      "first": "sync",
+      "turn": 2,
+      "mode": "auto",
+      "peak_kib": 205736,
+      "client_ns": 911361858
+    },
+    {
+      "pair": 0,
+      "variant": "private",
+      "first": "auto",
+      "turn": 0,
+      "mode": "auto",
+      "peak_kib": 253736,
+      "client_ns": 2855246183
+    },
+    {
+      "pair": 0,
+      "variant": "private",
+      "first": "auto",
+      "turn": 1,
+      "mode": "auto",
+      "peak_kib": 189032,
+      "client_ns": 736299039
+    },
+    {
+      "pair": 0,
+      "variant": "private",
+      "first": "auto",
+      "turn": 2,
+      "mode": "sync",
+      "peak_kib": 180060,
+      "client_ns": 703119839
+    },
+    {
+      "pair": 1,
+      "variant": "full",
+      "first": "sync",
+      "turn": 0,
+      "mode": "sync",
+      "peak_kib": 249016,
+      "client_ns": 3234274631
+    },
+    {
+      "pair": 1,
+      "variant": "full",
+      "first": "sync",
+      "turn": 1,
+      "mode": "sync",
+      "peak_kib": 186628,
+      "client_ns": 849379178
+    },
+    {
+      "pair": 1,
+      "variant": "full",
+      "first": "sync",
+      "turn": 2,
+      "mode": "auto",
+      "peak_kib": 191352,
+      "client_ns": 784595435
+    },
+    {
+      "pair": 1,
+      "variant": "full",
+      "first": "auto",
+      "turn": 0,
+      "mode": "auto",
+      "peak_kib": 272420,
+      "client_ns": 3213013548
+    },
+    {
+      "pair": 1,
+      "variant": "full",
+      "first": "auto",
+      "turn": 1,
+      "mode": "auto",
+      "peak_kib": 187360,
+      "client_ns": 946755424
+    },
+    {
+      "pair": 1,
+      "variant": "full",
+      "first": "auto",
+      "turn": 2,
+      "mode": "sync",
+      "peak_kib": 187620,
+      "client_ns": 819182657
+    },
+    {
+      "pair": 1,
+      "variant": "private",
+      "first": "auto",
+      "turn": 0,
+      "mode": "auto",
+      "peak_kib": 250432,
+      "client_ns": 2382670651
+    },
+    {
+      "pair": 1,
+      "variant": "private",
+      "first": "auto",
+      "turn": 1,
+      "mode": "auto",
+      "peak_kib": 204472,
+      "client_ns": 757850308
+    },
+    {
+      "pair": 1,
+      "variant": "private",
+      "first": "auto",
+      "turn": 2,
+      "mode": "sync",
+      "peak_kib": 181068,
+      "client_ns": 738622573
+    },
+    {
+      "pair": 1,
+      "variant": "private",
+      "first": "sync",
+      "turn": 0,
+      "mode": "sync",
+      "peak_kib": 228892,
+      "client_ns": 2669799830
+    },
+    {
+      "pair": 1,
+      "variant": "private",
+      "first": "sync",
+      "turn": 1,
+      "mode": "sync",
+      "peak_kib": 180364,
+      "client_ns": 775053980
+    },
+    {
+      "pair": 1,
+      "variant": "private",
+      "first": "sync",
+      "turn": 2,
+      "mode": "auto",
+      "peak_kib": 206368,
+      "client_ns": 737468561
+    },
+    {
+      "pair": 2,
+      "variant": "private",
+      "first": "sync",
+      "turn": 0,
+      "mode": "sync",
+      "peak_kib": 224468,
+      "client_ns": 2538710248
+    },
+    {
+      "pair": 2,
+      "variant": "private",
+      "first": "sync",
+      "turn": 1,
+      "mode": "sync",
+      "peak_kib": 180860,
+      "client_ns": 748791226
+    },
+    {
+      "pair": 2,
+      "variant": "private",
+      "first": "sync",
+      "turn": 2,
+      "mode": "auto",
+      "peak_kib": 201940,
+      "client_ns": 716508806
+    },
+    {
+      "pair": 2,
+      "variant": "private",
+      "first": "auto",
+      "turn": 0,
+      "mode": "auto",
+      "peak_kib": 250752,
+      "client_ns": 2389022035
+    },
+    {
+      "pair": 2,
+      "variant": "private",
+      "first": "auto",
+      "turn": 1,
+      "mode": "auto",
+      "peak_kib": 176204,
+      "client_ns": 676731261
+    },
+    {
+      "pair": 2,
+      "variant": "private",
+      "first": "auto",
+      "turn": 2,
+      "mode": "sync",
+      "peak_kib": 180012,
+      "client_ns": 752962582
+    },
+    {
+      "pair": 2,
+      "variant": "full",
+      "first": "auto",
+      "turn": 0,
+      "mode": "auto",
+      "peak_kib": 240472,
+      "client_ns": 2899494874
+    },
+    {
+      "pair": 2,
+      "variant": "full",
+      "first": "auto",
+      "turn": 1,
+      "mode": "auto",
+      "peak_kib": 189388,
+      "client_ns": 818887461
+    },
+    {
+      "pair": 2,
+      "variant": "full",
+      "first": "auto",
+      "turn": 2,
+      "mode": "sync",
+      "peak_kib": 185512,
+      "client_ns": 758538200
+    },
+    {
+      "pair": 2,
+      "variant": "full",
+      "first": "sync",
+      "turn": 0,
+      "mode": "sync",
+      "peak_kib": 253856,
+      "client_ns": 2978548403
+    },
+    {
+      "pair": 2,
+      "variant": "full",
+      "first": "sync",
+      "turn": 1,
+      "mode": "sync",
+      "peak_kib": 184924,
+      "client_ns": 761575565
+    },
+    {
+      "pair": 2,
+      "variant": "full",
+      "first": "sync",
+      "turn": 2,
+      "mode": "auto",
+      "peak_kib": 189852,
+      "client_ns": 732128316
+    },
+    {
+      "pair": 3,
+      "variant": "private",
+      "first": "auto",
+      "turn": 0,
+      "mode": "auto",
+      "peak_kib": 252048,
+      "client_ns": 2637830294
+    },
+    {
+      "pair": 3,
+      "variant": "private",
+      "first": "auto",
+      "turn": 1,
+      "mode": "auto",
+      "peak_kib": 177412,
+      "client_ns": 689383520
+    },
+    {
+      "pair": 3,
+      "variant": "private",
+      "first": "auto",
+      "turn": 2,
+      "mode": "sync",
+      "peak_kib": 179800,
+      "client_ns": 709339899
+    },
+    {
+      "pair": 3,
+      "variant": "private",
+      "first": "sync",
+      "turn": 0,
+      "mode": "sync",
+      "peak_kib": 230492,
+      "client_ns": 2331003555
+    },
+    {
+      "pair": 3,
+      "variant": "private",
+      "first": "sync",
+      "turn": 1,
+      "mode": "sync",
+      "peak_kib": 179432,
+      "client_ns": 766887256
+    },
+    {
+      "pair": 3,
+      "variant": "private",
+      "first": "sync",
+      "turn": 2,
+      "mode": "auto",
+      "peak_kib": 205796,
+      "client_ns": 733033395
+    },
+    {
+      "pair": 3,
+      "variant": "full",
+      "first": "sync",
+      "turn": 0,
+      "mode": "sync",
+      "peak_kib": 250740,
+      "client_ns": 2926315963
+    },
+    {
+      "pair": 3,
+      "variant": "full",
+      "first": "sync",
+      "turn": 1,
+      "mode": "sync",
+      "peak_kib": 186708,
+      "client_ns": 815258015
+    },
+    {
+      "pair": 3,
+      "variant": "full",
+      "first": "sync",
+      "turn": 2,
+      "mode": "auto",
+      "peak_kib": 191468,
+      "client_ns": 821265339
+    },
+    {
+      "pair": 3,
+      "variant": "full",
+      "first": "auto",
+      "turn": 0,
+      "mode": "auto",
+      "peak_kib": 255912,
+      "client_ns": 3040413104
+    },
+    {
+      "pair": 3,
+      "variant": "full",
+      "first": "auto",
+      "turn": 1,
+      "mode": "auto",
+      "peak_kib": 192876,
+      "client_ns": 833752732
+    },
+    {
+      "pair": 3,
+      "variant": "full",
+      "first": "auto",
+      "turn": 2,
+      "mode": "sync",
+      "peak_kib": 187424,
+      "client_ns": 788168945
+    },
+    {
+      "pair": 4,
+      "variant": "full",
+      "first": "sync",
+      "turn": 0,
+      "mode": "sync",
+      "peak_kib": 250076,
+      "client_ns": 2966421552
+    },
+    {
+      "pair": 4,
+      "variant": "full",
+      "first": "sync",
+      "turn": 1,
+      "mode": "sync",
+      "peak_kib": 185536,
+      "client_ns": 794885782
+    },
+    {
+      "pair": 4,
+      "variant": "full",
+      "first": "sync",
+      "turn": 2,
+      "mode": "auto",
+      "peak_kib": 192240,
+      "client_ns": 730007279
+    },
+    {
+      "pair": 4,
+      "variant": "full",
+      "first": "auto",
+      "turn": 0,
+      "mode": "auto",
+      "peak_kib": 259424,
+      "client_ns": 2764106034
+    },
+    {
+      "pair": 4,
+      "variant": "full",
+      "first": "auto",
+      "turn": 1,
+      "mode": "auto",
+      "peak_kib": 190624,
+      "client_ns": 821038314
+    },
+    {
+      "pair": 4,
+      "variant": "full",
+      "first": "auto",
+      "turn": 2,
+      "mode": "sync",
+      "peak_kib": 185748,
+      "client_ns": 747326945
+    },
+    {
+      "pair": 4,
+      "variant": "private",
+      "first": "auto",
+      "turn": 0,
+      "mode": "auto",
+      "peak_kib": 243460,
+      "client_ns": 2301689041
+    },
+    {
+      "pair": 4,
+      "variant": "private",
+      "first": "auto",
+      "turn": 1,
+      "mode": "auto",
+      "peak_kib": 189228,
+      "client_ns": 701571123
+    },
+    {
+      "pair": 4,
+      "variant": "private",
+      "first": "auto",
+      "turn": 2,
+      "mode": "sync",
+      "peak_kib": 180208,
+      "client_ns": 743640276
+    },
+    {
+      "pair": 4,
+      "variant": "private",
+      "first": "sync",
+      "turn": 0,
+      "mode": "sync",
+      "peak_kib": 227012,
+      "client_ns": 2377375348
+    },
+    {
+      "pair": 4,
+      "variant": "private",
+      "first": "sync",
+      "turn": 1,
+      "mode": "sync",
+      "peak_kib": 179092,
+      "client_ns": 746171572
+    },
+    {
+      "pair": 4,
+      "variant": "private",
+      "first": "sync",
+      "turn": 2,
+      "mode": "auto",
+      "peak_kib": 206292,
+      "client_ns": 726846631
+    },
+    {
+      "pair": 5,
+      "variant": "full",
+      "first": "auto",
+      "turn": 0,
+      "mode": "auto",
+      "peak_kib": 256592,
+      "client_ns": 2657611734
+    },
+    {
+      "pair": 5,
+      "variant": "full",
+      "first": "auto",
+      "turn": 1,
+      "mode": "auto",
+      "peak_kib": 193180,
+      "client_ns": 835123965
+    },
+    {
+      "pair": 5,
+      "variant": "full",
+      "first": "auto",
+      "turn": 2,
+      "mode": "sync",
+      "peak_kib": 187572,
+      "client_ns": 767997501
+    },
+    {
+      "pair": 5,
+      "variant": "full",
+      "first": "sync",
+      "turn": 0,
+      "mode": "sync",
+      "peak_kib": 250708,
+      "client_ns": 2996054795
+    },
+    {
+      "pair": 5,
+      "variant": "full",
+      "first": "sync",
+      "turn": 1,
+      "mode": "sync",
+      "peak_kib": 186764,
+      "client_ns": 799267042
+    },
+    {
+      "pair": 5,
+      "variant": "full",
+      "first": "sync",
+      "turn": 2,
+      "mode": "auto",
+      "peak_kib": 192912,
+      "client_ns": 780491660
+    },
+    {
+      "pair": 5,
+      "variant": "private",
+      "first": "sync",
+      "turn": 0,
+      "mode": "sync",
+      "peak_kib": 225088,
+      "client_ns": 2580796154
+    },
+    {
+      "pair": 5,
+      "variant": "private",
+      "first": "sync",
+      "turn": 1,
+      "mode": "sync",
+      "peak_kib": 179704,
+      "client_ns": 755154345
+    },
+    {
+      "pair": 5,
+      "variant": "private",
+      "first": "sync",
+      "turn": 2,
+      "mode": "auto",
+      "peak_kib": 188964,
+      "client_ns": 711858647
+    },
+    {
+      "pair": 5,
+      "variant": "private",
+      "first": "auto",
+      "turn": 0,
+      "mode": "auto",
+      "peak_kib": 272844,
+      "client_ns": 2359247613
+    },
+    {
+      "pair": 5,
+      "variant": "private",
+      "first": "auto",
+      "turn": 1,
+      "mode": "auto",
+      "peak_kib": 206188,
+      "client_ns": 736207867
+    },
+    {
+      "pair": 5,
+      "variant": "private",
+      "first": "auto",
+      "turn": 2,
+      "mode": "sync",
+      "peak_kib": 179244,
+      "client_ns": 707041653
+    },
+    {
+      "pair": 6,
+      "variant": "private",
+      "first": "auto",
+      "turn": 0,
+      "mode": "auto",
+      "peak_kib": 239240,
+      "client_ns": 2275197228
+    },
+    {
+      "pair": 6,
+      "variant": "private",
+      "first": "auto",
+      "turn": 1,
+      "mode": "auto",
+      "peak_kib": 205776,
+      "client_ns": 786869570
+    },
+    {
+      "pair": 6,
+      "variant": "private",
+      "first": "auto",
+      "turn": 2,
+      "mode": "sync",
+      "peak_kib": 180856,
+      "client_ns": 762821480
+    },
+    {
+      "pair": 6,
+      "variant": "private",
+      "first": "sync",
+      "turn": 0,
+      "mode": "sync",
+      "peak_kib": 228776,
+      "client_ns": 2252067293
+    },
+    {
+      "pair": 6,
+      "variant": "private",
+      "first": "sync",
+      "turn": 1,
+      "mode": "sync",
+      "peak_kib": 179600,
+      "client_ns": 773477264
+    },
+    {
+      "pair": 6,
+      "variant": "private",
+      "first": "sync",
+      "turn": 2,
+      "mode": "auto",
+      "peak_kib": 205080,
+      "client_ns": 716617121
+    },
+    {
+      "pair": 6,
+      "variant": "full",
+      "first": "sync",
+      "turn": 0,
+      "mode": "sync",
+      "peak_kib": 252924,
+      "client_ns": 2596272453
+    },
+    {
+      "pair": 6,
+      "variant": "full",
+      "first": "sync",
+      "turn": 1,
+      "mode": "sync",
+      "peak_kib": 184368,
+      "client_ns": 840269019
+    },
+    {
+      "pair": 6,
+      "variant": "full",
+      "first": "sync",
+      "turn": 2,
+      "mode": "auto",
+      "peak_kib": 190116,
+      "client_ns": 730848914
+    },
+    {
+      "pair": 6,
+      "variant": "full",
+      "first": "auto",
+      "turn": 0,
+      "mode": "auto",
+      "peak_kib": 255460,
+      "client_ns": 2913654210
+    },
+    {
+      "pair": 6,
+      "variant": "full",
+      "first": "auto",
+      "turn": 1,
+      "mode": "auto",
+      "peak_kib": 189360,
+      "client_ns": 793961057
+    },
+    {
+      "pair": 6,
+      "variant": "full",
+      "first": "auto",
+      "turn": 2,
+      "mode": "sync",
+      "peak_kib": 184256,
+      "client_ns": 798240029
+    },
+    {
+      "pair": 7,
+      "variant": "private",
+      "first": "sync",
+      "turn": 0,
+      "mode": "sync",
+      "peak_kib": 228192,
+      "client_ns": 2091977251
+    },
+    {
+      "pair": 7,
+      "variant": "private",
+      "first": "sync",
+      "turn": 1,
+      "mode": "sync",
+      "peak_kib": 180208,
+      "client_ns": 969153054
+    },
+    {
+      "pair": 7,
+      "variant": "private",
+      "first": "sync",
+      "turn": 2,
+      "mode": "auto",
+      "peak_kib": 205760,
+      "client_ns": 859044443
+    },
+    {
+      "pair": 7,
+      "variant": "private",
+      "first": "auto",
+      "turn": 0,
+      "mode": "auto",
+      "peak_kib": 274408,
+      "client_ns": 2157118145
+    },
+    {
+      "pair": 7,
+      "variant": "private",
+      "first": "auto",
+      "turn": 1,
+      "mode": "auto",
+      "peak_kib": 205436,
+      "client_ns": 781195028
+    },
+    {
+      "pair": 7,
+      "variant": "private",
+      "first": "auto",
+      "turn": 2,
+      "mode": "sync",
+      "peak_kib": 179020,
+      "client_ns": 766408233
+    },
+    {
+      "pair": 7,
+      "variant": "full",
+      "first": "auto",
+      "turn": 0,
+      "mode": "auto",
+      "peak_kib": 263728,
+      "client_ns": 2392600560
+    },
+    {
+      "pair": 7,
+      "variant": "full",
+      "first": "auto",
+      "turn": 1,
+      "mode": "auto",
+      "peak_kib": 192288,
+      "client_ns": 879080992
+    },
+    {
+      "pair": 7,
+      "variant": "full",
+      "first": "auto",
+      "turn": 2,
+      "mode": "sync",
+      "peak_kib": 187444,
+      "client_ns": 819480103
+    },
+    {
+      "pair": 7,
+      "variant": "full",
+      "first": "sync",
+      "turn": 0,
+      "mode": "sync",
+      "peak_kib": 252152,
+      "client_ns": 3391884223
+    },
+    {
+      "pair": 7,
+      "variant": "full",
+      "first": "sync",
+      "turn": 1,
+      "mode": "sync",
+      "peak_kib": 184796,
+      "client_ns": 1190911799
+    },
+    {
+      "pair": 7,
+      "variant": "full",
+      "first": "sync",
+      "turn": 2,
+      "mode": "auto",
+      "peak_kib": 190072,
+      "client_ns": 1085529411
+    }
+  ]
+}

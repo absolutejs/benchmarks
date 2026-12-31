@@ -1,5 +1,7 @@
 # Compiled startup on Linux
 
+See [minimal post-import GC measurements](IMPORT_GC.md) for fresh starts and restarts without heap profiling.
+
 See [CRM heap and allocator measurements](RESTART_HEAP.md) for the effect of synchronous collection on restart peaks.
 
 See [Linux restart memory](RESTART_RSS.md) for anonymous and file-backed RSS with private maps.

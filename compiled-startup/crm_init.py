@@ -39,9 +39,9 @@ def parse(log, width, cold):
     return dict(marks=marks, inflate_ns=decode[0] if cold else 0)
 
 
-def profile(root, mode, paths, tmp, cold, *, instrumented=True):
+def profile(root, mode, paths, tmp, cold, *, instrumented=True, heap_gc=None):
     result, logs = {}, []
-    with launch(root, mode, result, logs, tmp) as (_, port), ThreadPoolExecutor(len(paths)) as pool:
+    with launch(root, mode, result, logs, tmp, heap_gc=heap_gc) as (_, port), ThreadPoolExecutor(len(paths)) as pool:
         clients = [http.client.HTTPConnection("127.0.0.1", port, timeout=20) for _ in paths]
         try:
             for client in clients:

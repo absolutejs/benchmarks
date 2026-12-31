@@ -19,12 +19,16 @@ crmSample("ready");
 """
 
 
-def instrument(modules):
+def instrument(modules, *, minimal=False):
     compiler, = (modules/"@absolutejs/absolute/dist/cli").glob("compile-*.js")
     # Bun may hard-link this file to its global cache.
     source = compiler.read_bytes()
     compiler.unlink()
     compiler.write_bytes(source)
+    if minimal:
+        token = "const mod = await SERVER_MODULE(runtimeDir);"
+        replace(compiler, token, token+' if (process.env.CRM_HEAP_GC === "sync") Bun.gc(true);')
+        return
     token = "const server = Bun.serve({"
     replace(compiler, token, PROBE + token)
     token = "const { configPath, runtimeDir } = await materializeRuntimeFiles();"
@@ -47,4 +51,4 @@ def instrument(modules):
 
 
 if __name__ == "__main__":
-    instrument(Path(sys.argv[1]))
+    instrument(Path(sys.argv[1]), minimal=sys.argv[2:] == ["--minimal"])

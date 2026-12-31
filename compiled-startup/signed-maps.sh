@@ -18,7 +18,10 @@ openssl genpkey -algorithm ed25519 -out key.pem
 openssl pkey -in key.pem -pubout -out trusted.pem
 cli=node_modules/@absolutejs/absolute/dist/cli/index.js
 rounds=(0 1 2 3)
-if [[ ${CRM_RESTART_HEAP:-0} == 1 ]]; then
+if [[ ${CRM_RESTART_HEAP:-0} == minimal ]]; then
+    python3 -B "$(dirname "$(realpath "$0")")/restart_heap_probe.py" modules --minimal
+    rounds=(0 1)
+elif [[ ${CRM_RESTART_HEAP:-0} == 1 ]]; then
     python3 -B "$(dirname "$(realpath "$0")")/restart_heap_probe.py" modules
     rounds=(0 1)
 fi
