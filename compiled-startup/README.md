@@ -1,5 +1,7 @@
 # Compiled startup on Linux
 
+See [JIT route inspection and garbage collection](GUARD_GC.md) for the first-response cost of requesting collection.
+
 See [JIT memory after warmup and idle](GUARD_MEMORY.md) for paired Linux memory snapshots.
 
 See [live guard measurements](LIVE_GUARD.md) for the cost of route inspection and fallback.

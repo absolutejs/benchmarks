@@ -1,5 +1,7 @@
 # JIT memory after public page requests
 
+The [collection timing follow-up](GUARD_GC.md) tests when the memory increase occurs and whether requesting collection helps.
+
 ## Longer public traffic
 
 The previous 92-request result caught a transient increase in anonymous memory. The fixed build used a median 16.14 MiB more resident memory at that checkpoint in this rerun. The gap shrank to 0.09 MiB at 4,096 requests and 0.06 MiB after five idle seconds. Keep the live guard check. These measurements show no sustained increase of the original magnitude.

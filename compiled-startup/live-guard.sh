@@ -16,6 +16,11 @@ mkdir -m700 "$out"
 export TELEMETRY_OFF=1 ABSOLUTE_BUILD_WORKERS=2
 unset GUARD
 revisions=(fixed old)
+if [[ ${PROFILE_GC:-0} == 1 ]]; then
+    test "${ROUTE_PROBE:-0}" = 0
+    profiler=$(realpath "$(dirname "$0")/guard_gc_probe.py")
+    JIT_ONLY=1
+fi
 if [[ ${ROUTE_PROBE:-0} == 1 ]]; then
     revisions=(old)
     probe=$(realpath "$(dirname "$0")/route_probe.py")
@@ -23,6 +28,7 @@ if [[ ${ROUTE_PROBE:-0} == 1 ]]; then
 fi
 for rev in "${revisions[@]}"; do
     tar -xzf "${!rev}" --strip-components=1 package/dist
+    if [[ ${PROFILE_GC:-0} == 1 ]]; then python3 -B "$profiler" dist "$rev"; fi
     if [[ ${ROUTE_PROBE:-0} == 1 ]]; then python3 -B "$probe" dist; fi
     mkdir "$out/$rev"
     modes=(jit aot)
