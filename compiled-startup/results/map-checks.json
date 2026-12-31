@@ -1,0 +1,28 @@
+{
+  "archive_sha256": "4b75e41a38dfbc0aba65fa8db50446a476e6b8cdc67d49d7706decb2259e191b",
+  "archive_bytes": 16329856,
+  "binary": "5838654ca4f46bb955fc1a459998a77c3586598ad59348aaf1f55621c73f700d",
+  "removed": 6491,
+  "kept": 22063,
+  "removed_bytes": 64662821,
+  "full": [
+    "js",
+    6,
+    25
+  ],
+  "private": [
+    "js",
+    6,
+    25
+  ],
+  "offline": [
+    "ts",
+    8,
+    23
+  ],
+  "restored": [
+    "js",
+    6,
+    25
+  ]
+}

@@ -52,13 +52,15 @@ def request(conn, path, barrier):
 
 
 @contextlib.contextmanager
-def launch(root, mode, result, logs=None, runtime_tmp=None):
+def launch(root, mode, result, logs=None, runtime_tmp=None, stack_probe=False):
     with tempfile.TemporaryDirectory() as cwd, tempfile.TemporaryFile() as log:
         with socket.socket() as sock:
             sock.bind(("127.0.0.1", 0))
             port = sock.getsockname()[1]
         env = dict(HOME=cwd, TMPDIR=runtime_tmp or cwd, PORT=str(port), NODE_ENV="production",
                    TELEMETRY_OFF="1", ABSOLUTE_ASSET_ARCHIVE_DIR=str(Path(cwd)/"assets"))
+        if stack_probe:
+            env["CRM_MAP_STACK"] = "1"
         if mode in ("auto", "sync"):
             env["CRM_PROBE_GC"] = mode
             cmd = [root/"probe/site"]

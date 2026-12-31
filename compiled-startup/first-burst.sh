@@ -17,6 +17,7 @@ sed -i '/export default defineConfig({/a\  static: { routes: ["/html", "/htmx"] 
 cd ..
 mv crm template
 mv template/node_modules modules
+if [[ ${CRM_PREPARE_ONLY:-0} == 1 ]]; then exit 0; fi
 for mode in jit aot; do
     dest=jit
     if [[ $mode == aot ]]; then dest=after1; fi

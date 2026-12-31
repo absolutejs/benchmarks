@@ -1,5 +1,7 @@
 # Compiled startup on Linux
 
+See [private dependency map measurements](PRIVATE_MAPS.md) for fresh and reused JIT launches and stack trace compatibility.
+
 See the [CRM initialization profile](CRM_INIT.md) for runtime extraction and module load timings.
 
 See [CRM peak memory and concurrent first requests](FIRST_BURST.md) for a comparison across JIT and both AOT formats.

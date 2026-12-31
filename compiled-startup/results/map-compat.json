@@ -1,0 +1,19 @@
+{
+  "full": "188c99f64d12666e02f7e0885e9dec3a1ba5cd7d4cd36a352db9694b489bd722",
+  "full_node": [
+    "ts",
+    8,
+    23
+  ],
+  "private": "5838654ca4f46bb955fc1a459998a77c3586598ad59348aaf1f55621c73f700d",
+  "private_node": [
+    "js",
+    6,
+    25
+  ],
+  "restored_node": [
+    "ts",
+    8,
+    23
+  ]
+}

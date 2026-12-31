@@ -1,5 +1,7 @@
 # First-request initialization in compiled CRM servers
 
+See [private dependency map measurements](PRIVATE_MAPS.md) for fresh and reused JIT launches and stack trace compatibility.
+
 **JIT spent most of its first request extracting the runtime.** In the eight-client mixed workload, the median first wave took 2,117 ms. Runtime setup took 1,543 ms, including 1,528 ms inside extraction. After restart with the extracted files available, the same wave took 587 ms. The median paired saving was 1,544 ms across six rounds. All six improved.
 
 ## Mixed first wave
