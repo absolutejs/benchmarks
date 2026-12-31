@@ -1,5 +1,7 @@
 # Compiled startup on Linux
 
+See [isolated Linux AOT deployments](CLEAN_HOST.md) for host libraries, writable paths and concurrent verified launches.
+
 See [post-import collection under sustained traffic](ASYNC_GC.md) for private-map JIT comparisons of automatic, async and sync modes.
 
 See [minimal post-import GC measurements](IMPORT_GC.md) for fresh starts and restarts without heap profiling.

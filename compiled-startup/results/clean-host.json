@@ -1,0 +1,144 @@
+{
+  "crm": {
+    "manifest": {
+      "arch": "x64",
+      "mode": "aot",
+      "platform": "linux",
+      "runtime": {
+        "modules": "147",
+        "revision": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+        "sha256": "3e2f17786366c9f8e5a77288d5d269693b71be5fec49e7da24d3e4deccc65436",
+        "version": "1.5.0+absolute.1"
+      },
+      "schemaVersion": 2,
+      "shared": {
+        "file": "site.aot",
+        "sha256": "451bb78d28005a7b5be101508bb23c34dad8bb7b31158667639f4b9d9cc709b8"
+      },
+      "standalone": {
+        "file": "site",
+        "sha256": "a0ed70d567ac3e0f34b0e519cda9e8800c7ec521c289a922f37f8c4052d538d2"
+      }
+    },
+    "pin": "467198f7f910939f07078a9f238101684c67cbd54c2ce951864951bb92817d74",
+    "standalone": [
+      {
+        "stage": "cold",
+        "processes": 2,
+        "files": 234,
+        "bytes": 19694003,
+        "assets": 55
+      },
+      {
+        "stage": "reuse",
+        "processes": 2,
+        "files": 234,
+        "bytes": 19694003,
+        "assets": 55
+      },
+      {
+        "stage": "frozen",
+        "processes": 2,
+        "files": 234,
+        "bytes": 19694003,
+        "assets": 55
+      }
+    ],
+    "shared": [
+      {
+        "stage": "cold",
+        "processes": 2,
+        "files": 234,
+        "bytes": 19694003,
+        "assets": 55
+      },
+      {
+        "stage": "reuse",
+        "processes": 2,
+        "files": 234,
+        "bytes": 19694003,
+        "assets": 55
+      },
+      {
+        "stage": "frozen",
+        "processes": 2,
+        "files": 234,
+        "bytes": 19694003,
+        "assets": 55
+      }
+    ],
+    "rejected": [
+      "manifest",
+      "program"
+    ]
+  },
+  "native": {
+    "manifest": {
+      "arch": "x64",
+      "mode": "aot",
+      "platform": "linux",
+      "runtime": {
+        "modules": "147",
+        "revision": "9749a871ac9f4fec0bc51eea60116890314e5e37",
+        "sha256": "3e2f17786366c9f8e5a77288d5d269693b71be5fec49e7da24d3e4deccc65436",
+        "version": "1.5.0+absolute.1"
+      },
+      "schemaVersion": 2,
+      "shared": {
+        "file": "compiled-server.aot",
+        "sha256": "c9c5e41e6c2ea1461677efe3b797eb4d30b93c82c3ba318f16be85efd57da44a"
+      },
+      "standalone": {
+        "file": "compiled-server",
+        "sha256": "dd3aed7d372928228166b503ebeda7959b5b372b8b3449de9aba00a4dcadb784"
+      }
+    },
+    "pin": "8321ec2527e43d04cfeb05abfe872f9935ffae3016882cdf2b64b054ec997c2c",
+    "standalone": [
+      {
+        "stage": "cold",
+        "processes": 1,
+        "files": 85,
+        "bytes": 6395372,
+        "assets": 20
+      },
+      {
+        "stage": "reuse",
+        "processes": 1,
+        "files": 85,
+        "bytes": 6395372,
+        "assets": 20
+      },
+      {
+        "stage": "frozen",
+        "processes": 1,
+        "files": 85,
+        "bytes": 6395372,
+        "assets": 20
+      }
+    ],
+    "shared": [
+      {
+        "stage": "cold",
+        "processes": 1,
+        "files": 85,
+        "bytes": 6395372,
+        "assets": 20
+      },
+      {
+        "stage": "reuse",
+        "processes": 1,
+        "files": 85,
+        "bytes": 6395372,
+        "assets": 20
+      },
+      {
+        "stage": "frozen",
+        "processes": 1,
+        "files": 85,
+        "bytes": 6395372,
+        "assets": 20
+      }
+    ]
+  }
+}
