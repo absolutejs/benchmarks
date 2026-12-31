@@ -1,5 +1,7 @@
 # Compiled startup on Linux
 
+See [CRM heap and allocator measurements](RESTART_HEAP.md) for the effect of synchronous collection on restart peaks.
+
 See [Linux restart memory](RESTART_RSS.md) for anonymous and file-backed RSS with private maps.
 
 See [signed dependency map results](SIGNED_MAPS.md) for the production CLI comparison, including compilation costs.

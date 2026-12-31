@@ -17,7 +17,12 @@ mv crm template/crm
 openssl genpkey -algorithm ed25519 -out key.pem
 openssl pkey -in key.pem -pubout -out trusted.pem
 cli=node_modules/@absolutejs/absolute/dist/cli/index.js
-for round in 0 1 2 3; do
+rounds=(0 1 2 3)
+if [[ ${CRM_RESTART_HEAP:-0} == 1 ]]; then
+    python3 -B "$(dirname "$(realpath "$0")")/restart_heap_probe.py" modules
+    rounds=(0 1)
+fi
+for round in "${rounds[@]}"; do
     order=(full private)
     if (( round % 2 )); then order=(private full); fi
     for variant in "${order[@]}"; do

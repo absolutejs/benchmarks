@@ -23,9 +23,9 @@ def snapshot(pid):
                 shared=s["RssShmem"], hwm=s["VmHWM"])
 
 
-def wave(folder, tmp, paths):
+def wave(folder, tmp, paths, *, logs=None, heap_gc=None):
     result = {}
-    with launch(folder, "jit", result, runtime_tmp=tmp) as (pid, port), ThreadPoolExecutor(len(paths)) as pool:
+    with launch(folder, "jit", result, logs, runtime_tmp=tmp, heap_gc=heap_gc) as (pid, port), ThreadPoolExecutor(len(paths)) as pool:
         clients = [http.client.HTTPConnection("127.0.0.1", port, timeout=20) for _ in paths]
         try:
             for client in clients:
@@ -47,7 +47,7 @@ def wave(folder, tmp, paths):
         finally:
             for client in clients:
                 client.close()
-        time.sleep(.5)
+        time.sleep(.65 if heap_gc else .5)
         result["idle"] = memory(pid)
     return result
 

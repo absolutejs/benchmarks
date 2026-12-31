@@ -14,8 +14,8 @@ BUILDS = 4
 ROUNDS = 2 * BUILDS
 
 
-def builds(root):
-    for i in range(BUILDS):
+def builds(root, count=BUILDS):
+    for i in range(count):
         for variant in VARIANTS:
             folder = root/str(i)/variant
             binary = folder/"jit/site"
