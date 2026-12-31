@@ -39,9 +39,9 @@ def record(folder,mode):
                 manifest=digest(folder/"release/site.aot.json"))
 
 
-def authorize(folder,mode,expected,key,signature):
+def authorize(folder,mode,expected,key,signature,*,identity=record):
     key.verify(signature,encode(expected))
-    if expected != record(folder,mode):
+    if expected != identity(folder,mode):
         raise ValueError("wrong deployment context")
     manifest = json.loads((folder/"release/site.aot.json").read_bytes())
     if manifest["runtime"]["sha256"] != expected["runtime"]:
@@ -135,25 +135,31 @@ def transition(front,blue,green,reverse,change):
         return future.result()
 
 
-def trial(paas,apps,mode):
+def trial(paas,apps,mode,*,identity=record,launcher=None,readiness=ready):
     signing = Ed25519PrivateKey.generate()
     key = signing.public_key()
-    records = {color:record(apps/color,mode) for color in ("blue","green")}
+    records = {color:identity(apps/color,mode) for color in ("blue","green")}
     signatures = {c:signing.sign(encode(r)) for c,r in records.items()}
     other_env = dict(records["green"],environment="other")
     other_sig = signing.sign(encode(other_env))
+    substitutions = []
+    if "image" in records["green"]:
+        swapped = dict(records["green"],image=records["blue"]["image"])
+        substitutions.append(("image-swap",swapped,key,signing.sign(encode(swapped))))
     del signing
     with tempfile.TemporaryDirectory() as tmp, ExitStack() as stack:
         root = Path(tmp)
         state = root/"edge.json"
         def start(color,scope):
-            pin = authorize(apps/color,mode,records[color],key,signatures[color])
+            pin = authorize(apps/color,mode,records[color],key,signatures[color],identity=identity)
+            if launcher is not None:
+                return scope.enter_context(launcher(records[color],pin))
             scratch = root/color
             for directory in ("tmp","assets"):
                 (scratch/directory).mkdir(parents=True,exist_ok=True)
             return scope.enter_context(server(apps/color,mode,pin,scratch))
         blue = start("blue",stack)
-        ready(blue)
+        readiness(blue)
         prior = [blue[1]]
         checks = {}
         with edge(paas,state) as (control,front):
@@ -164,9 +170,9 @@ def trial(paas,apps,mode):
                 ("wrong-key",records["green"],Ed25519PrivateKey.generate().public_key(),signatures["green"]),
                 ("pin-change",dict(records["green"],manifest="0"*64),key,signatures["green"]),
                 ("cross-release",records["blue"],key,signatures["blue"]),
-                ("environment",other_env,key,other_sig)]:
+                ("environment",other_env,key,other_sig),*substitutions]:
                 try:
-                    authorize(apps/"green",mode,expected,verifier,sig)
+                    authorize(apps/"green",mode,expected,verifier,sig,identity=identity)
                 except (InvalidSignature,ValueError):
                     rejected.append(label)
                 else:
@@ -175,7 +181,7 @@ def trial(paas,apps,mode):
             a,b = stack.enter_context(ExitStack()),stack.enter_context(ExitStack())
             replicas = [start("green",a),start("green",b)]
             for s in replicas:
-                ready(s)
+                readiness(s)
             ports = [s[1] for s in replicas]
             checks["cutover"] = transition(front,prior,ports,False,lambda:control("put",ports,2))
             checks["green"] = traffic(front,"green",ports)

@@ -1,0 +1,14 @@
+FROM ubuntu@sha256:fe81560990fae86dc4743202b2cb4d3df98d0bcf949173cecef15ce1127ef852 AS base
+WORKDIR /app
+ENV HOME=/tmp TMPDIR=/tmp ABSOLUTE_ASSET_ARCHIVE_DIR=/assets NODE_ENV=production TELEMETRY_OFF=1
+USER 1001:1001
+
+FROM base AS standalone
+COPY --chmod=0555 site /app/site
+ENTRYPOINT ["/app/site"]
+
+FROM base AS shared
+COPY --chmod=0555 bun /runtime/bun
+COPY cli/ /runtime/cli/
+COPY --chmod=0444 site.aot site.aot.json /app/
+ENTRYPOINT ["/runtime/bun","--no-env-file","/runtime/cli/index.js","run-aot","--manifest","/app/site.aot.json","--runtime","/runtime/bun","--sha256"]

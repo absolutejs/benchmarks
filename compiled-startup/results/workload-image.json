@@ -1,0 +1,215 @@
+{
+  "revision": "20b53244513ab3f33af1e6cc249c1f677b41e679",
+  "layers": {
+    "standalone": [
+      [
+        "sha256:bec87777bc2fb2edcdf9af11df1531469e7df911309c1413082b18fcb8610278",
+        "sha256:16fcf316d87fe08c192ace667eb5c6e693ff261c68ba808bb6bd9a83060e2d3b",
+        "sha256:604b375a7e12c7437063303cbf75fe70476a5d7752499a1e641119c5291aba73"
+      ],
+      [
+        "sha256:bec87777bc2fb2edcdf9af11df1531469e7df911309c1413082b18fcb8610278",
+        "sha256:16fcf316d87fe08c192ace667eb5c6e693ff261c68ba808bb6bd9a83060e2d3b",
+        "sha256:cde1496550def9c9474bdd3ad62efe125d24d1e22e49d1609a0e5fd2f218fa5a"
+      ]
+    ],
+    "shared": [
+      [
+        "sha256:bec87777bc2fb2edcdf9af11df1531469e7df911309c1413082b18fcb8610278",
+        "sha256:16fcf316d87fe08c192ace667eb5c6e693ff261c68ba808bb6bd9a83060e2d3b",
+        "sha256:d2245053cd561c63bb7ace821c03999f26f2951a0f18118652996e4316632af7",
+        "sha256:13d866e84ca32d0932768e032449a90db17f2349e4fafdac724ec324c23f6a5e",
+        "sha256:65146a5246ab7c48ec9dd8f2585477c5a91d4c937a3cfe5615b4fe4287995516"
+      ],
+      [
+        "sha256:bec87777bc2fb2edcdf9af11df1531469e7df911309c1413082b18fcb8610278",
+        "sha256:16fcf316d87fe08c192ace667eb5c6e693ff261c68ba808bb6bd9a83060e2d3b",
+        "sha256:d2245053cd561c63bb7ace821c03999f26f2951a0f18118652996e4316632af7",
+        "sha256:13d866e84ca32d0932768e032449a90db17f2349e4fafdac724ec324c23f6a5e",
+        "sha256:8448208bff92b23bafb80c8682a506cacb1d71a7917cbd28e34be284f97a5b27"
+      ]
+    ]
+  },
+  "results": {
+    "standalone": {
+      "rejected": [
+        "wrong-key",
+        "pin-change",
+        "cross-release",
+        "environment",
+        "image-swap"
+      ],
+      "checks": {
+        "blue": 8,
+        "wrong-key": 1,
+        "pin-change": 1,
+        "cross-release": 1,
+        "environment": 1,
+        "image-swap": 1,
+        "cutover": 48,
+        "green": 8,
+        "rollback": 48,
+        "manual": 8,
+        "promote": 8,
+        "survivor": 8,
+        "automatic": 8,
+        "restored": 8
+      },
+      "releases": {
+        "blue": {
+          "project": "11111111-1111-4111-8111-111111111111",
+          "release": "blue",
+          "environment": "linux-local-docker",
+          "mode": "standalone",
+          "source": "5a31b95c1607bb3ec90fbde60c92fc8aa1e8983650efc93586265fd2b6f4523a",
+          "config": "67b8cf36d9761124b31e032fe9b7abf12c14c3bc3737f6b3097be9264b18883b",
+          "lock": "af60f8e9430000e4198dfb4044e266e9d77fd6574e3051807813dc575bafbe8c",
+          "launcher": "a27d1595a6e7c2ab11bee4cef51dd295973fd923d11127d162130989177e601d",
+          "runtime": "3e2f17786366c9f8e5a77288d5d269693b71be5fec49e7da24d3e4deccc65436",
+          "manifest": "d6658d3388d715eb9e6c81070cb1fde7088d3948c190b1e845ea27ccb79ee710",
+          "image": "sha256:886e30d36a09a2ffe6ca082275c38dd721c262b34b2a4f3b4c30074826d9db05",
+          "base": "sha256:d9b8c34d61a9b9a3c44cab883d7d2f2619d674966ab520186f799cf32e3e0377",
+          "limits": [
+            "--pull=never",
+            "--read-only",
+            "--cap-drop=ALL",
+            "--security-opt=no-new-privileges",
+            "--user=1001:1001",
+            "--memory=512m",
+            "--cpus=1",
+            "--pids-limit=512",
+            "--init",
+            "--tmpfs",
+            "/tmp:rw,nosuid,nodev,exec,size=256m,mode=1777",
+            "--tmpfs",
+            "/assets:rw,nosuid,nodev,noexec,size=32m,uid=1001,gid=1001,mode=0700"
+          ]
+        },
+        "green": {
+          "project": "11111111-1111-4111-8111-111111111111",
+          "release": "green",
+          "environment": "linux-local-docker",
+          "mode": "standalone",
+          "source": "9606b228e4a1c221e091ea21ae0177872932cb42fcd106856a85e3f6e15d1c77",
+          "config": "67b8cf36d9761124b31e032fe9b7abf12c14c3bc3737f6b3097be9264b18883b",
+          "lock": "af60f8e9430000e4198dfb4044e266e9d77fd6574e3051807813dc575bafbe8c",
+          "launcher": "a27d1595a6e7c2ab11bee4cef51dd295973fd923d11127d162130989177e601d",
+          "runtime": "3e2f17786366c9f8e5a77288d5d269693b71be5fec49e7da24d3e4deccc65436",
+          "manifest": "3c4826021bbf913536c7631e8025b2698339367f58c407bf0a796beebe09073b",
+          "image": "sha256:f6ca0359ed7410045f7555b4841c94deeaed5b2c0d00a516229b39024387c115",
+          "base": "sha256:d9b8c34d61a9b9a3c44cab883d7d2f2619d674966ab520186f799cf32e3e0377",
+          "limits": [
+            "--pull=never",
+            "--read-only",
+            "--cap-drop=ALL",
+            "--security-opt=no-new-privileges",
+            "--user=1001:1001",
+            "--memory=512m",
+            "--cpus=1",
+            "--pids-limit=512",
+            "--init",
+            "--tmpfs",
+            "/tmp:rw,nosuid,nodev,exec,size=256m,mode=1777",
+            "--tmpfs",
+            "/assets:rw,nosuid,nodev,noexec,size=32m,uid=1001,gid=1001,mode=0700"
+          ]
+        }
+      },
+      "fixture_public_key": "dbfdd736f0c647109715a09121308e99ef797fa113af52591395062055e98cd4",
+      "signatures": {
+        "blue": "6a093bbb04d53751700f73fd537e60990e09626973edf25dd05422364c6554c072112471d2a7af4aee656a209513005498015cc9ce4d8e7b714b31a84063e00e",
+        "green": "b75d71cd2f7f9c238cdaf2f57b7c2d3adb0f647eb42e75a63ea28d590840526fa99755770c383bd3833abd27417061fcdc9a90b7d28fa14c8a773d43b07c4507"
+      }
+    },
+    "shared": {
+      "rejected": [
+        "wrong-key",
+        "pin-change",
+        "cross-release",
+        "environment",
+        "image-swap"
+      ],
+      "checks": {
+        "blue": 8,
+        "wrong-key": 1,
+        "pin-change": 1,
+        "cross-release": 1,
+        "environment": 1,
+        "image-swap": 1,
+        "cutover": 48,
+        "green": 8,
+        "rollback": 48,
+        "manual": 8,
+        "promote": 8,
+        "survivor": 8,
+        "automatic": 8,
+        "restored": 8
+      },
+      "releases": {
+        "blue": {
+          "project": "11111111-1111-4111-8111-111111111111",
+          "release": "blue",
+          "environment": "linux-local-docker",
+          "mode": "shared",
+          "source": "5a31b95c1607bb3ec90fbde60c92fc8aa1e8983650efc93586265fd2b6f4523a",
+          "config": "67b8cf36d9761124b31e032fe9b7abf12c14c3bc3737f6b3097be9264b18883b",
+          "lock": "af60f8e9430000e4198dfb4044e266e9d77fd6574e3051807813dc575bafbe8c",
+          "launcher": "a27d1595a6e7c2ab11bee4cef51dd295973fd923d11127d162130989177e601d",
+          "runtime": "3e2f17786366c9f8e5a77288d5d269693b71be5fec49e7da24d3e4deccc65436",
+          "manifest": "d6658d3388d715eb9e6c81070cb1fde7088d3948c190b1e845ea27ccb79ee710",
+          "image": "sha256:a93aa5dcbbd1e3ee8b4f33748b9339aa3827c076d3de6ac7f70a4d3fbf3c74d9",
+          "base": "sha256:d9b8c34d61a9b9a3c44cab883d7d2f2619d674966ab520186f799cf32e3e0377",
+          "limits": [
+            "--pull=never",
+            "--read-only",
+            "--cap-drop=ALL",
+            "--security-opt=no-new-privileges",
+            "--user=1001:1001",
+            "--memory=512m",
+            "--cpus=1",
+            "--pids-limit=512",
+            "--init",
+            "--tmpfs",
+            "/tmp:rw,nosuid,nodev,exec,size=256m,mode=1777",
+            "--tmpfs",
+            "/assets:rw,nosuid,nodev,noexec,size=32m,uid=1001,gid=1001,mode=0700"
+          ]
+        },
+        "green": {
+          "project": "11111111-1111-4111-8111-111111111111",
+          "release": "green",
+          "environment": "linux-local-docker",
+          "mode": "shared",
+          "source": "9606b228e4a1c221e091ea21ae0177872932cb42fcd106856a85e3f6e15d1c77",
+          "config": "67b8cf36d9761124b31e032fe9b7abf12c14c3bc3737f6b3097be9264b18883b",
+          "lock": "af60f8e9430000e4198dfb4044e266e9d77fd6574e3051807813dc575bafbe8c",
+          "launcher": "a27d1595a6e7c2ab11bee4cef51dd295973fd923d11127d162130989177e601d",
+          "runtime": "3e2f17786366c9f8e5a77288d5d269693b71be5fec49e7da24d3e4deccc65436",
+          "manifest": "3c4826021bbf913536c7631e8025b2698339367f58c407bf0a796beebe09073b",
+          "image": "sha256:249e4f7e0830b2d0ea968667aa345baa36e5266ddb7128832f0273ab65c97e67",
+          "base": "sha256:d9b8c34d61a9b9a3c44cab883d7d2f2619d674966ab520186f799cf32e3e0377",
+          "limits": [
+            "--pull=never",
+            "--read-only",
+            "--cap-drop=ALL",
+            "--security-opt=no-new-privileges",
+            "--user=1001:1001",
+            "--memory=512m",
+            "--cpus=1",
+            "--pids-limit=512",
+            "--init",
+            "--tmpfs",
+            "/tmp:rw,nosuid,nodev,exec,size=256m,mode=1777",
+            "--tmpfs",
+            "/assets:rw,nosuid,nodev,noexec,size=32m,uid=1001,gid=1001,mode=0700"
+          ]
+        }
+      },
+      "fixture_public_key": "0f5c9bad9a535ffda4619315a00f00de51e76942a47c8bc26e5f6867f53ab5ae",
+      "signatures": {
+        "blue": "f0127c4769e8bfa7d9dddcfa2a8ff92e33757429da69509527fa61920aa95ad5e75a1b3ecab05c05a5006ea95e71c8eddb8603afe9b4d4c3a5e75c3c607c860b",
+        "green": "e84cdb0d25a56fe4eca8e4becb34850df295908cdcc9db8eb232429c4ffad4abed2c28ed24957e9b02f1270e57c5355cb80859c4cc1f60e536c2f5013ee50205"
+      }
+    }
+  }
+}

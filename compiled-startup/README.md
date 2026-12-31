@@ -1,5 +1,7 @@
 # Compiled startup on Linux
 
+See [local glibc workload images](WORKLOAD_IMAGE.md) for Docker admission, read-only execution and PAAS edge rollback.
+
 See [local PAAS edge cutover](PAAS_AOT.md) for signed test pins, replica loss and rollback across both Linux AOT formats.
 
 See [isolated Linux AOT deployments](CLEAN_HOST.md) for host libraries, writable paths and concurrent verified launches.
