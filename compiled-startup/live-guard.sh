@@ -15,10 +15,19 @@ SUMS
 mkdir -m700 "$out"
 export TELEMETRY_OFF=1 ABSOLUTE_BUILD_WORKERS=2
 unset GUARD
-for rev in fixed old; do
+revisions=(fixed old)
+if [[ ${ROUTE_PROBE:-0} == 1 ]]; then
+    revisions=(old)
+    probe=$(realpath "$(dirname "$0")/route_probe.py")
+    JIT_ONLY=1
+fi
+for rev in "${revisions[@]}"; do
     tar -xzf "${!rev}" --strip-components=1 package/dist
+    if [[ ${ROUTE_PROBE:-0} == 1 ]]; then python3 -B "$probe" dist; fi
     mkdir "$out/$rev"
-    for mode in jit aot; do
+    modes=(jit aot)
+    if [[ ${JIT_ONLY:-0} == 1 ]]; then modes=(jit); fi
+    for mode in "${modes[@]}"; do
         site=$(mktemp -d "$out/build.XXXXXXXX")
         ln -s "$root/node_modules" "$site/node_modules"
         cd "$site"

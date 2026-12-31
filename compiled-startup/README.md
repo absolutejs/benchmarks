@@ -1,5 +1,7 @@
 # Compiled startup on Linux
 
+See [JIT memory after warmup and idle](GUARD_MEMORY.md) for paired Linux memory snapshots.
+
 See [live guard measurements](LIVE_GUARD.md) for the cost of route inspection and fallback.
 
 See [captured page measurements](PAGE_COST.md) and the [typed application graph proposal](APPLICATION_GRAPH.md).

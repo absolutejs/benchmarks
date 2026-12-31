@@ -1,5 +1,7 @@
 # Live guard costs on Linux x64
 
+The [longer JIT follow-up](GUARD_MEMORY.md) separates the temporary RSS increase from idle memory and isolates the Elysia route read.
+
 **Keep the guard check. Investigate JIT memory first.** The fixed public build used more resident memory after warm requests in every JIT pair. A cached decision took about 10 ns in isolation. Replacing the lookup is unlikely to materially improve a millisecond-scale HTTP response.
 
 ## First guarded request after a public page
