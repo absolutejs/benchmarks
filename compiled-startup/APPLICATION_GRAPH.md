@@ -1,0 +1,26 @@
+# Typed application graph for AbsoluteJS
+
+Proposed compiler design against [541e5c1e](https://github.com/absolutejs/absolutejs/tree/541e5c1e56a7eddc1d90e2889b05e74bd49d5cb6). The [reference contract](application-graph.ts) and [tests](application-graph.test.ts) exercise module registry generation only. No application or public package API changes.
+
+## Data flow
+
+1. In src/build/fileRoutes.ts, derive page records from the same FileRouteDefinition inputs that produce routeTree. Retain path patterns and framework-specific component, load, guard and action symbols. In routeMap.ts project the same records to paths and params. Keep original registration order including plugin scopes and middleware. Two registrations may share a path. Give each a stable ID based on normalized source, export and registration position within that source.
+2. Join explicit server registrations and ordered Elysia capture from src/cli/elysiaAot.ts. Match scope, method, path, hook sequence and registration ordinal. Represent uninspectable branches as opaque. Preserve runtime replay checks and drift fallback. Never infer policy from scanRouteRegistrations.ts or capture alone.
+3. Model request auth and process database pools as factory references with explicit dependencies. Keep credentials, connections, sessions and closures out of the graph. Reject eager dependency cycles and process factories retaining request objects. Resolve request dependencies per invocation. Preserve server function validation, WebSocket upgrade guards and per-connection state.
+4. After transforms, map source IDs to emitted modules. Join SSR and browser entries via compiledClientGraph.ts. Map Compute outputs and worker entrypoints to embeddedFilePlan.ts asset IDs and serverAot.ts worker switches. Bind native libraries to target and content digest. Preserve extraction, integrity checks, recovery and thread/process differences.
+5. Attach prerender captures by route ID, exact URL and locale, including partial and revalidation metadata. The production handler in src/core/prepare.ts owns request eligibility. Captures describe stored bytes. They confer no permission to skip middleware, authorization, data, form, cache or error handling. Keep existing public-file GET/HEAD handling separate. Unknown paths go to the application.
+6. Have compile.ts generate literal lazy imports for each target from the same validated graph. Preserve registration and dependency order. Sort unordered tables by stable ID, normalize separators and reject collisions. Give the browser only reachable client modules and safe metadata. Fail the build on missing compiled targets, unresolved symbols or files outside approved roots after realpath resolution. Share the resolved server graph between JIT and both AOT formats. Include schema, graph digest and transform versions in aotReuse.ts alongside existing source, configuration, target and runtime checks. Retain independent signed output and diagnostics verification.
+
+## Type boundaries
+
+Keep the graph serializable. Emit a companion TypeScript registry with literal keys and inferred loader return types. For a binding, index the awaited module type by the literal export name. Derive props, action input and response types from those declarations before JS lowering. Require a compile-time check against each framework adapter. Keep React JSX, Vue and Svelte virtual declarations, Angular component inputs and HTML/HTMX handlers distinct. Preserve source maps and original diagnostic locations. Ember remains paused.
+
+The package already maps root and framework subpaths to declarations. Keep graph internals private initially. Test packed consumers in bundler and NodeNext resolution with missing exports, wrong props, wrong action input and a client import of a server-only module as negative fixtures. Only add a type-only public subpath if external adapters need it. Do not expose the deployment schema as a stable app API.
+
+## Rollout and checks
+
+- First produce a read-only graph alongside routeTree. Compare routes, params, hooks and literal module reachability across repeated builds and reordered discovery. Report opaque scopes without changing execution. Keep Doctor analysis opt-in.
+- Then generate one server registry behind an experiment. Run copied-directory offline parity for all active frameworks, native libraries, workers, sockets, server functions and both deployment formats plus JIT. Include missing files, case collisions, guard rejection, POST, HEAD, route data, locale, ISR and partial rendering.
+- Use [page measurements](PAGE_COST.md) to prioritize profiling imports and cache-hit dispatch. Defer a dependency only when initialization order and side effects are proven safe. Repeat on mixed sites and compare first document, first API, public files, warm requests and RSS separately. Keep the production handler authoritative throughout.
+
+The fixture accepts trusted typed compiler inputs and emits a single internal registry. Its path grammar is deliberately narrow. It checks references and duplicates, without resolving filesystem links, analyzing service lifetimes, splitting targets or verifying framework exports. Those checks belong before production integration. Run bun test ./application-graph.test.ts and strict TypeScript checking with Bun types.

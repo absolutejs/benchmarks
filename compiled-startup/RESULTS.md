@@ -1493,3 +1493,5 @@ The API client test for an encoded slash failed in isolation on both the
 parent and fixed sources under Bun 1.4.4 and patched 1.5.0. Reproduce with
 `bun test ./tests/unit/client/apiClient.test.ts` in the framework checkout.
 Keep this open before release. Typecheck and client bundle isolation passed.
+
+See [captured page measurements](PAGE_COST.md) for first document, stylesheet, API, warm latency and RSS comparisons.
