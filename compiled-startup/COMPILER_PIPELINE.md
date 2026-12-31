@@ -214,3 +214,12 @@ server suites exercise ordinary production behavior separately.
 The first page request now initializes the application. Measure that
 cost separately from first asset and warm page responses before making
 performance claims. Windows and PAAS remain outside this run.
+
+The full framework unit suite ran on Bun 1.4.4 in a 4 GiB scope.
+Automatic worker selection yielded 4,728 passes, four skips and one
+failure. The Vue type cache worker test observed no background jobs.
+It passed in isolation. With `ABSOLUTE_BUILD_WORKERS=2`, the full rerun
+passed 4,729 tests with four skips. The cause of the intermittent
+worker behavior remains unconfirmed. Framework typecheck, formatting
+of the changed TypeScript files and client bundle isolation passed.
+Lint reported eight existing warnings and no errors on those files.
