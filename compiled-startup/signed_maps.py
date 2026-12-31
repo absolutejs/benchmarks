@@ -14,9 +14,9 @@ BUILDS = 4
 ROUNDS = 2 * BUILDS
 
 
-def builds(root, count=BUILDS):
+def builds(root, count=BUILDS, variants=VARIANTS):
     for i in range(count):
-        for variant in VARIANTS:
+        for variant in variants:
             folder = root/str(i)/variant
             binary = folder/"jit/site"
             seconds, peak = (folder/"time").read_text().split()

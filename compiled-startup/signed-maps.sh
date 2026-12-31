@@ -18,7 +18,10 @@ openssl genpkey -algorithm ed25519 -out key.pem
 openssl pkey -in key.pem -pubout -out trusted.pem
 cli=node_modules/@absolutejs/absolute/dist/cli/index.js
 rounds=(0 1 2 3)
-if [[ ${CRM_RESTART_HEAP:-0} == minimal ]]; then
+if [[ ${CRM_RESTART_HEAP:-0} == async ]]; then
+    python3 -B "$(dirname "$(realpath "$0")")/restart_heap_probe.py" modules --async-gc
+    rounds=(0 1)
+elif [[ ${CRM_RESTART_HEAP:-0} == minimal ]]; then
     python3 -B "$(dirname "$(realpath "$0")")/restart_heap_probe.py" modules --minimal
     rounds=(0 1)
 elif [[ ${CRM_RESTART_HEAP:-0} == 1 ]]; then
@@ -28,6 +31,7 @@ fi
 for round in "${rounds[@]}"; do
     order=(full private)
     if (( round % 2 )); then order=(private full); fi
+    if [[ ${CRM_RESTART_HEAP:-0} == async ]]; then order=(private); fi
     for variant in "${order[@]}"; do
         echo "Build $round $variant"
         dest="$round/$variant"
